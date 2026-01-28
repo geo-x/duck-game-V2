@@ -1,0 +1,233 @@
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+ width: 100vw;
+ height: 100vh; 
+ display: flex;  
+ justify-content: center;    
+ align-items: center;
+  
+}
+
+#canvas1 {
+    
+    position:relative;
+    width: 1920px;
+    height: 1080px;
+    background-color: rgb(195, 187, 187);
+    border: 4px solid rgb(0, 0, 0);
+} 
+
+.container {
+    position: relative; 
+    width: fit-content; /* Optional: keeps the div tight around the canvas */
+}
+
+#leftPath {
+    z-index: 2; /* SVG is on top */
+    fill: none;
+    stroke: rgb(25, 0, 255);
+    stroke-width: 1;
+   
+}
+
+#pauseButton {
+
+ /* Set position to absolute */
+    position: absolute; 
+    
+    /* Position it at the very top-left corner of its parent */
+    top: 50px;             
+    left: 1375px;            
+
+    width: 80px;         /* Example size for the child div */
+    height: 30px;
+    background-color: #ff440055; /* Orange color */
+    font-size: 12px;
+    font-weight: lighter;
+    color: white;
+    padding: 0px;
+    box-sizing: border-box; /* Ensures padding is included in width/height */
+    text-align: center;
+    border-radius: 10px;
+     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.gateNum{
+ position: absolute; 
+    
+    /* Position it at the very top-left corner of its parent */
+    top: 910px;             
+    left: 20px;            
+
+    width: 50px;         /* Example size for the child div */
+    height: 50px;
+    background-color: #0000009a; /* Orange color */
+    font-size: 22px;
+    font-weight: lighter;
+    color: white;
+    padding: 0px;
+    box-sizing: border-box; /* Ensures padding is included in width/height */
+    text-align: center;
+    border-radius: 25px;
+     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.9);
+
+
+
+
+
+}
+
+
+#K1{ 
+    /* Position it at the very top-left corner of its parent */
+    top: 910px;             
+    left: 20px;            
+}
+#K2{ 
+    /* Position it at the very top-left corner of its parent */
+    top: 990px;             
+    left: 48px;            
+}
+#K3{ 
+    /* Position it at the very top-left corner of its parent */
+    top: 990px;             
+    left: 1810px;            
+}
+#K4{ 
+    /* Position it at the very top-left corner of its parent */
+    top: 910px;             
+    left: 1840px;            
+}
+
+#G1{ 
+    /* Position it at the very top-left corner of its parent */
+    top: 995px;             
+    left: 471px; 
+    width: 20px;         /* Example size for the child div */
+    height: 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: #000000; /* Orange color */          
+}
+#G2{ 
+    /* Position it at the very top-left corner of its parent */
+     top: 995px;             
+    left: 735px; 
+    width: 20px;         /* Example size for the child div */
+    height: 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: #000000; /* Orange color */             
+}
+#G3{ 
+    /* Position it at the very top-left corner of its parent */
+    top: 995px;             
+    left: 1043px; 
+    width: 20px;         /* Example size for the child div */
+    height: 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: #000000; /* Orange color */             
+}
+#G4{ 
+    /* Position it at the very top-left corner of its parent */
+     top: 995px;             
+    left: 1352px; 
+    width: 20px;         /* Example size for the child div */
+    height: 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: #000000; /* Orange color */              
+}
+#gameScore{
+position: absolute; 
+top: 50px;             
+left:1000px; 
+font-size: 42px;
+}
+
+
+
+
+
+  /* Fixed 1980x1020 Canvas */
+        /* #keyboard-canvas {
+            position: relative;
+            width: 1980px;
+            height: 1020px;
+            background-color: #1a1a1a;
+            margin: 0 auto;
+            overflow: hidden;
+        } */
+
+        /* Global Button Styling */
+        button {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+             border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border 0.1s;
+            opacity: 1;
+            
+        }
+        
+        /* Radio button specific styles */
+        .radio-button {
+            border: 2px solid rgba(27, 25, 25, 0.5);
+        }
+        
+        .radio-button:hover {
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Radio button groups positioning */
+        #group-1 { /* A, S, D - Left side row 1 */ }
+        #group-2 { /* Z, X, C - Left side row 2 */ }
+        #group-3 { /* ,, ., / - Right side row 2 */ }
+        #group-4 { /* L, ;, ' - Right side row 1 */ }
+
+          /* Active Highlight */
+        button:active {
+            border: 3px solid yellow !important;
+            transform: translateY(2px);
+        }
+
+        /* Color Classes */
+        .red { background-color: rgb(225, 60, 60); }
+        .green { background-color: rgb(49, 208, 49); }
+        .blue { background-color: rgb(85, 41, 242); }
+
+        /* --- Left Side Layout (ASDZXC) --- */
+        #key-a { top: 900px; left: 75px; } /* Row 1 */
+        #key-s { top: 900px; left: 155px; }
+        #key-d { top: 900px; left: 235px; }
+        #key-z { top: 980px; left: 105px; } /* Row 2 (Staggered) */
+        #key-x { top: 980px; left: 185px; }
+        #key-c { top: 980px; left: 265px; }
+
+        /* --- Right Side Layout (,./L;') --- */
+        #key-l { top: 900px; left: 1600px; } /* Row 1 */
+        #key-semicolon { top: 900px; left: 1680px; }
+        #key-quote { top: 900px; left: 1760px; }
+        #key-comma { top: 980px; left: 1570px; } /* Row 2 (Staggered) */
+        #key-period { top: 980px; left: 1650px; }
+        #key-slash { top: 980px; left: 1730px; }
+
+        .active {
+             border: 3px solid yellow !important;
+            transform: translateY(3px);
+            box-shadow: 0 0 15px rgba(255, 255, 0, 0.6);
+        }
+        /* background-color: rgba(255, 165, 0, 0.8); Highlight color */
+        /* box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5); Pressed effect */
+        /* transform: scale(0.95); Shrink slightly */

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blank Canvas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+   
+    <div class="canvas container">
+    <canvas id="canvas1"></canvas>
+<button id="pauseButton">PAUSE</button>
+ <span id="gameScore">0000</span>
+
+<button id="K1" class="gateNum">1</button>
+<button id="K2" class="gateNum">2</button>
+<button id="K3" class="gateNum">3</button>
+<button id="K4" class="gateNum">4</button>
+
+<button id="G1" class="gateNum">1</button>
+<button id="G2" class="gateNum">2</button>
+<button id="G3" class="gateNum">3</button>
+<button id="G4" class="gateNum">4</button>
+
+
+    <!-- Set 1: A, S, D -->
+    <div class="radio-group" id="group-1">
+      <button class="radio-button red" id="key-a" data-group="1" data-key="a">A</button>
+      <button class="radio-button green" id="key-s" data-group="1" data-key="s">S</button>
+      <button class="radio-button blue" id="key-d" data-group="1" data-key="d">D</button>
+    </div>
+
+    <!-- Set 2: Z, X, C -->
+    <div class="radio-group" id="group-2">
+      <button class="radio-button red" id="key-z" data-group="2" data-key="z">Z</button>
+      <button class="radio-button green" id="key-x" data-group="2" data-key="x">X</button>
+      <button class="radio-button blue" id="key-c" data-group="2" data-key="c">C</button>
+    </div>
+
+    <!-- Set 3: ,, ., / -->
+    <div class="radio-group" id="group-3">
+      <button class="radio-button red" id="key-comma" data-group="3" data-key=",">,</button>
+      <button class="radio-button green" id="key-period" data-group="3" data-key=".">.</button>
+      <button class="radio-button blue" id="key-slash" data-group="3" data-key="/">/</button>
+    </div>
+
+    <!-- Set 4: L, ;, ' -->
+    <div class="radio-group" id="group-4">
+      <button class="radio-button red" id="key-l" data-group="4" data-key="l">L</button>
+      <button class="radio-button green" id="key-semicolon" data-group="4" data-key=";">;</button>
+      <button class="radio-button blue" id="key-quote" data-group="4" data-key="'">'</button>
+    </div>
+
+    </div>
+
+<div id="svg-container" style="display: none;">
+<svg >
+    <path id="leftPath"  d="M-69.708 25.756C331.88 111.63 256.735 237.33 254.452 305.157c-2.551 75.747 18.076 154.576 71.05 232.408 50.25 73.828 
+    139.268 118.392 176.864 201.245 49.926 110.028 21.302 393.448 21.302 393.448" />
+
+   <path id="leftCenterPath" d="M-69.708 25.756c401.588 85.874 337.456 205.28 335.173 273.108-2.55 75.747 10.21 165.59 63.184 243.421 87.36 128.352 
+   444.677 102.943 474.901 243.35 34.147 158.632 11.014 360.445 11.014 360.445" />
+
+   <path id="rightPath" d="M2014.95 46.71s-294.02-42.31-354.233 98.998c-56.012 131.446 128.238 125.931 61.097 285.678-82.608 196.547-298.26 
+   148.136-289.275 331.924 9.362 191.5-16.201 357.432-16.201 357.432"/>
+
+    <path id="rightCenterPath" d="M2002.364 46.71s-382.46-35.446-354.234 132.037c16.315 96.806 77.276 105.582 87.36 205.584 22.02 218.347-556.601 
+    127.491-607.144 312.815-49.29 180.728-11.66 420.45-11.66 420.45"/>
+    
+</svg>
+
+
+
+
+
+
+ </div>
+ 
+
+    
+
+
+  <script type="module" src="/script.js"></script>
+
+</body>
+</html>

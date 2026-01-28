@@ -1,0 +1,878 @@
+
+
+
+
+import { svgPathProperties } from "svg-path-properties";
+
+// Simple particle system for collision effects
+class CollisionParticle {
+    constructor(x, y,color) {
+        this.x = x;
+        this.y = y;
+        this.vx = (Math.random() - 0.5) * 8;
+        this.vy = (Math.random() - 0.5) * 8;
+        this.life = 1;
+        this.decay = 0.02;
+        this.size = Math.random() * 4 + 2;
+        this.color =color
+    }
+
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.2; // gravity
+        this.life -= this.decay;
+    }
+
+    draw(ctx) {
+        ctx.save();
+        ctx.globalAlpha = this.life;
+        //ctx.fillStyle = '#FFD700'; // Gold color
+        ctx.fillStyle= this.color
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    isDead() {
+        return this.life <= 0;
+    }
+}
+
+const collisionParticles = [];
+
+function handleCollisionEffect(x, y, color) {
+    // Create burst of particles
+
+    console.log(`the color that was passed to the particle function was ${color}`);
+
+    for (let i = 0; i < 20; i++) {
+        collisionParticles.push(new CollisionParticle(x, y, color));
+    }
+    console.log(`collisionParticlesArray is ${collisionParticles[0]}`); 
+}
+
+function updateCollisionParticles() {
+    for (let i = collisionParticles.length - 1; i >= 0; i--) {
+        collisionParticles[i].update();
+        collisionParticles[i].draw(ctx);
+        
+        if (collisionParticles[i].isDead()) {
+            collisionParticles.splice(i, 1);
+        }
+    }
+} 
+
+//Canvas setup
+
+
+const canvas = document.getElementById('canvas1');
+const ctx = canvas.getContext('2d');
+
+canvas.width = 1920;
+canvas.height = 1080;
+
+//pause button//////////////////////////////////////////////////
+let isRunning = true;
+const element = document.getElementById("myElement");
+
+function togglePause() {
+    isRunning = !isRunning; // Toggle the state
+    if (isRunning) {
+        // If unpaused, restart the loop
+        requestAnimationFrame(animate); 
+    }
+}
+
+document.getElementById("pauseButton").addEventListener("click", togglePause);
+/////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+////////////////////////////////////////////////////////////////
+//URLs for the duck GIFs
+const duckImageUrls = {
+  red: 'assetts/red_duck_idle.png',
+  green:'assetts/green_duck_idle.png',
+  blue:  'assetts/blue_duck_idle.png',
+  black: 'assetts/blk_duck_idle.png'
+};
+// const duckTypes = [{
+//   id: 'red',
+//   body: '#EF4444',
+//   img: duckImageUrls.red
+// }, {
+//   id: 'green',
+//   body: '#22C55E',
+//   img: duckImageUrls.green
+// }, {
+//   id: 'blue',
+//   body: '#3B82F6',
+//   img: duckImageUrls.blue
+// },
+// {
+//   id: 'black',
+//   body: '#000000',
+//   img: duckImageUrls.black
+// }
+
+// ];
+
+
+
+
+
+
+//Get the SVG path data strings from the HTML element
+const leftPath = document.getElementById('leftPath');
+const svgPathData1 = leftPath.getAttribute("d");
+
+
+const leftCenterPath = document.getElementById('leftCenterPath');
+const svgPathData2 = leftCenterPath.getAttribute("d");
+
+const rightPath = document.getElementById('rightPath');
+const svgPathData3 = rightPath.getAttribute("d");
+
+const rightCenterPath = document.getElementById('rightCenterPath');
+const svgPathData4 = rightCenterPath.getAttribute("d");
+ 
+
+
+var selectedSvg = svgPathData1;//set an initial value for first run
+
+//create a new path objects using the data defined in index html
+const pathL = new Path2D(svgPathData1);
+const pathLCenter = new Path2D(svgPathData2);
+
+const pathR = new Path2D(svgPathData3);
+const pathRCenter = new Path2D(svgPathData4);
+
+
+
+
+
+//Define SVG paths with numeric labels for convenience in randomizing and referencing
+const paths = {
+  1: svgPathData1,
+  2: svgPathData2,
+  3: svgPathData3,
+  4: svgPathData4,
+};
+
+/////////////////////////////////////////////////////////////////////
+function setRandomPath() {
+  // Get all keys (your numeric labels) from the paths object
+  const pathKeys = Object.keys(paths); // ['1', '2', '3', '4']
+
+  // Generate a random index
+  const randomIndex = Math.floor(Math.random() * pathKeys.length+1);
+
+//console.log(`The random path number is: ${randomIndex}`);
+selectedSvg = paths[randomIndex];
+//console.log(selectedSvg);
+
+return selectedSvg;
+
+}
+
+////////////////////////////////////////////////////////////////////
+// testing stuff
+
+const length= leftPath.getTotalLength();
+const pOnPath = leftPath.getPointAtLength(0);
+console.log(length);
+
+//console.log("indirect reference to path " + setRandomPath())
+//console.log("getPointAtLength "+pOnPath.x, pOnPath.y);
+
+
+const testPath = new svgPathProperties(setRandomPath());
+//console.log("testing the getPointAtLength function "+ testPath.getPointAtLength)
+
+
+
+
+
+// Duck class constructor///////////////////////////////////////////////
+class Duck {
+    constructor(assignedPath,x,y,color,width,height,velocity){
+        this.image = new Image();
+        this.image.src = duckImageUrls[color];
+        this.assignedPath = assignedPath;
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.width = width;
+        this.height = height;
+        this.velocity= velocity;//speed step size
+        this.distanceAlongPath = 0;
+        this.rotation = Math.PI; // Initialize at 180 degrees (Math.PI radians)
+        this.hasCollided = false; // Prevent multiple collisions for same duck
+
+        // this.angle = 0;
+        // this.distance=.5;
+    }
+    // duck functions/////////////////////////////////
+    draw() {
+        // Draw the duck image at the current position with rotation
+        if (this.image.complete) {
+            ctx.save();
+            ctx.translate(this.x, this.y); // Translate to duck position
+            ctx.rotate(this.rotation); // Apply rotation
+            ctx.drawImage(this.image, -5, 0, this.width, this.height); // Draw centered
+            ctx.restore();
+        }
+        //console.log("drawn");
+        //console.log(duckRect);
+    }
+
+
+    update(){
+
+       this.draw();
+  // Use a separate variable for distance along the path,
+  // increment it by a small step each frame (or by 'this.velocity' if it's a speed)
+  // Let's assume 'this.velocity' is the speed, so we track total distance.
+  this.distanceAlongPath += this.velocity; // Assuming 'distanceAlongPath' is added to the constructor
+
+  // Get the point at the *current* distance
+  const theSvgPath = new svgPathProperties(this.assignedPath);
+  const point = theSvgPath.getPointAtLength(this.distanceAlongPath); // Loop path
+ // const point = this.assignedPath.getPointAtLength(this.distanceAlongPath % this.assignedPath.getTotalLength()); // Loop path
+
+  this.x = point.x;  //this is to match the "scale factor" for the motion paths which are drawn 4 times bigger than the impoted raw svgs
+  this.y = point.y;
+  
+  // Get the tangent vector at current distance to align duck with path direction
+  const tangent = theSvgPath.getTangentAtLength(this.distanceAlongPath);
+  // Calculate angle from tangent and add 180 degrees (Math.PI)
+  this.rotation = Math.atan2(tangent.y, tangent.x) + Math.PI*1.5;
+   
+  
+  //temp so motion paths are visible
+drawPath(pathL);
+drawPath(pathLCenter); 
+drawPath(pathR);
+drawPath(pathRCenter);
+
+    }
+  
+    }// end of duck class definition
+ ////////////////////////////////////////////////////////////////////////////////
+ ////////////////////////////////////////////////////////////////////////////////
+
+
+    // Gate class constructor///////////////////////////////////////////////
+class Gate {
+    constructor(x,y,color,width,height,selected){
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.width = width;
+        this.height = height;
+        this.selected= selected;
+       
+    }
+
+// gate functions
+drawGate(){
+        ctx.beginPath();
+        ctx.rect(this.x,this.y,this.width,this.height)  
+        ctx.fillStyle = this.color;
+        ctx.fill();
+
+    //highlights gate when it's key is pressed
+    
+     if(this.selected=== true){                                          
+        ctx.strokeStyle = 'yellow'; // Border color
+        ctx.lineWidth = 3;     // Border width
+        ctx.strokeRect(this.x,this.y,this.width,this.height);
+     }
+
+        //console.log("is it selected " +this.color+ "   "+ this.selected)
+}
+
+}
+
+
+const gateArray = []; //not used yet
+
+const gateL = new Gate(465, 1000,'red',150,20,false);
+const gateLC= new Gate(730, 1000,'green',150,20,false);
+const gateRC= new Gate(1038, 1000,'blue',150,20, false);
+const gateR= new Gate(1350, 1000,'black',150,20, false);
+
+
+
+       
+    // array to hold spawned ducks before creating them
+  const duckArray = [];
+
+  // Game state tracking
+  let score = 0;
+  let strikes = 0;
+  const maxStrikes = 3;
+  let inning = 1;
+  
+
+
+
+
+
+// Collision detection function
+function checkCollisions(duck, index) {
+  // Skip collision check if duck already collided
+  if (duck.hasCollided) {
+    return false;
+  }
+
+  const gateThreshold = 980; // Y position where collision should be detected
+  const collisionMargin = 50; // Tolerance for collision detection
+
+  // Check if duck is in the collision zone (y between gateThreshold and gateThreshold + margin)
+  if (duck.y >= gateThreshold && duck.y <= gateThreshold + collisionMargin) {
+    
+    // Check if duck is at ANY gate zone
+    let collidedGate = null;
+    let gateName = null;
+
+    if (duck.x >= gateL.x && duck.x <= gateL.x + gateL.width) {
+      collidedGate = gateL;
+      gateName = 'LEFT';
+    } else if (duck.x >= gateLC.x && duck.x <= gateLC.x + gateLC.width) {
+      collidedGate = gateLC;
+      gateName = 'LEFT-CENTER';
+    } else if (duck.x >= gateRC.x && duck.x <= gateRC.x + gateRC.width) {
+      collidedGate = gateRC;
+      gateName = 'RIGHT-CENTER';
+    } else if (duck.x >= gateR.x && duck.x <= gateR.x + gateR.width) {
+      collidedGate = gateR;
+      gateName = 'RIGHT';
+    }
+
+    // If duck collided with a gate
+    if (collidedGate) {
+      console.log(`🎯 Collision detected: ${duck.color} duck at ${gateName} gate (${collidedGate.color}) at x=${Math.round(duck.x)}, y=${Math.round(duck.y)}`);
+
+      // Mark duck as collided to prevent multiple collisions
+      duck.hasCollided = true;
+      
+      // Check if duck color matches gate color
+      if (duck.color === collidedGate.color) {
+        // SUCCESS! Colors match - continue off screen, don't remove yet
+        const pointsEarned = duck.color === 'black' ? 10 : 5;
+        score += pointsEarned;
+        console.log(`✅ SUCCESS! ${duck.color} duck passed through ${collidedGate.color} gate. Score +${pointsEarned}. Total: ${score}`);
+        console.log(`Innings ${inning} - Score: ${score}`);
+        // DON'T remove - let duck continue until off screen
+
+        //update scoreboard
+        const gameScore = document.getElementById('gameScore');
+        gameScore.textContent = String(score).padStart(4, '0');
+
+       
+
+
+
+        return true; // Collision handled, but duck stays in array
+
+        
+
+      } else {
+        // FAIL! Colors don't match - remove immediately
+        handleCollision(duck.x, duck.y, duck.color);
+        strikes++;
+        console.log(`❌ WRONG COLOR! ${duck.color} duck hit ${collidedGate.color} gate!`);
+        console.log(`Innings ${inning} - Score: ${score}`);
+        console.log(`Strike ${strikes}/${maxStrikes}`);
+        duckArray.splice(index, 1);
+        
+        // Check if game over
+        if (strikes >= maxStrikes) {
+          console.log('🏁 GAME OVER! Final Score: ' + score);
+          // You can add game over logic here
+        } else {
+          inning++;
+        }
+        return true; // Collision handled
+      }
+    }
+  }
+  return false; // No collision
+}
+
+// Global spawn speed variable (in milliseconds)
+let spawnSpeed = 4000;
+let spawnIntervalId = null;
+
+// Helper function to spawn a single duck
+function spawnOneDuck() {
+  const colors = ['red', 'green', 'blue', 'black'];
+  const randomIndex = Math.floor(Math.random() * colors.length);
+  const randomColor = colors[randomIndex];
+
+  const assignedPath = setRandomPath();
+  const x = -100;
+  const y = -100;  // draw first duck off screen
+  const color = randomColor;
+  const width = 25;
+  const height = 65;
+  const velocity = 2;
+  const distanceAlongPath = 0;
+
+  duckArray.push(new Duck(assignedPath, x, y, color, width, height, velocity, distanceAlongPath));
+}
+
+// Main spawn function
+function spawnDucks() {
+  // Spawn first duck immediately (no delay)
+  spawnOneDuck();
+  
+  // Set up interval for subsequent ducks with spawnSpeed
+  spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
+}
+
+// Optional: Function to change spawn speed dynamically
+function changeSpawnSpeed(newSpeed) {
+  spawnSpeed = newSpeed;
+  // Clear old interval and create new one so the change takes effect
+  clearInterval(spawnIntervalId);
+  spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
+  console.log(`Spawn speed changed to ${newSpeed}ms`);
+}
+
+
+
+  /////////////////////////////////////////////////////////////////////////////////////
+ ////////////////////////////////////////////////////////////////////////////////////// 
+
+
+
+
+
+
+
+ 
+function drawStaticElements() {
+    // Draw bridges and gates (these stay on top of ducks)
+    ctx.drawImage(bridgeLeft, 247, 470, 215, 215*0.951742); // aspect 0.951742
+    ctx.drawImage(bridgeRight, 1629, 223, 195, 195*0.951742); // aspect 0.951742
+    
+    
+    gateL.drawGate();
+    gateLC.drawGate();
+    gateRC.drawGate();
+    gateR.drawGate();
+
+    ctx.drawImage(gateGirder, 450,990,192,47); // girder gate 1
+    ctx.drawImage(gateGirder, 715,990,192,47); //girder gate 2
+    ctx.drawImage(gateGirder, 1023,990,192,47); //girder gate 3
+    ctx.drawImage(gateGirder, 1335,990,192,47); //girder gate 4
+}
+
+function animate() {
+    if (!isRunning) {
+        return;
+    }
+
+    requestAnimationFrame(animate);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(background, 0, 0, canvas.width, canvas.height);
+
+    // Draw all ducks first (bottom layer)
+    for (let i = 0; i < duckArray.length; i++) {
+        const duck = duckArray[i];
+        duck.draw();
+        duck.update();
+
+        // Check for collisions with gates
+        if (checkCollisions(duck, i)) {
+            i--; //i-- decrements i to check the new element at the same index.
+            continue;
+        }
+
+        if (duck.y > canvas.height) {
+            console.log('remove duck at index:', i);
+            duckArray.splice(i, 1); //duckArray.splice(i, 1) removes one element at the current index i
+            i--; //i-- decrements i to check the new element at the same index.
+        }
+    }
+    
+    // Update and draw collision particles
+    updateCollisionParticles();
+    
+    // Draw static elements after ducks (top layer)
+    drawStaticElements();
+}
+
+
+
+// setup background
+const background = new Image();
+background.src = "assetts/test_background.png";
+
+//setup left bridge
+const bridgeLeft = new Image();
+bridgeLeft.src = "assetts/bridge left.png";
+
+//setup right bridge
+const bridgeRight = new Image();
+bridgeRight.src = "assetts/bridge right.png";
+
+const gateGirder = new Image();
+gateGirder.src ="assetts/gate_girder.png";
+
+
+
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////
+// this function sets up the guide paths on the canvas from svgs defined in the html file
+function drawPath(canvasPath){
+
+// 2. Save the current canvas state (important for transformations)
+ctx.save();
+const scaleFactor = 1;
+
+// 3. Apply the scaling transformation to the context
+ctx.scale(scaleFactor, scaleFactor); // Scales everything drawn *after* this call
+ctx.translate(0,0); // -30 is to offset svg paths to better match canvas 
+
+// 4. (Optional) Set styling properties for the fill or stroke
+ctx.fillStyle = "transparent"; // Red fill color
+ctx.strokeStyle = "#000000"; // Black stroke color
+ctx.lineWidth = 0.1; // Stroke width
+
+// 5. Fill or stroke the path on the canvas
+ ctx.fill(canvasPath); // Fills the shape defined by the path
+ctx.stroke(canvasPath); // Draws the outline of the path
+
+// 5. Restore the context to its state before scaling (optional, good practice)
+ctx.restore();
+//console.log("done")
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////
+//function to draw the initial gates 
+
+
+
+//calls function above to set up motion curves for ducks
+drawPath(pathL);
+drawPath(pathLCenter); 
+drawPath(pathR);
+drawPath(pathRCenter);
+
+// Draw initial state of bridges and gates before animation loop starts
+ctx.drawImage(background, 0, 0, canvas.width, canvas.height);
+drawStaticElements();
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+spawnDucks();
+
+animate();
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+////////////////////////button ids /////////////////////////////
+
+// Map keys to button IDs
+const keyToButton = {
+  'a': 'key-a',
+  's': 'key-s',
+  'd': 'key-d',
+  'z': 'key-z',
+  'x': 'key-x',
+  'c': 'key-c',
+  ',': 'key-comma',
+  '.': 'key-period',
+  '/': 'key-slash',
+  'l': 'key-l',
+  ';': 'key-semicolon',
+  "'": 'key-quote'
+};
+
+// Track the last selected button in each group
+const selectedInGroup = {
+  '1': null,
+  '2': null,
+  '3': null,
+  '4': null
+};
+
+// Track which keys are currently held down
+const keysPressed = new Set();
+
+// Track the last pressed key in each group
+const lastPressedKey = {
+  '1': null,
+  '2': null,
+  '3': null,
+  '4': null
+};
+
+// Track if all 3 buttons in a group are currently selected (persisting state)
+const tripleSelected = {
+  '1': false,
+  '2': false,
+  '3': false,
+  '4': false
+};
+
+// Define button groups with their keys
+const buttonGroups = {
+  '1': ['a', 's', 'd'],
+  '2': ['z', 'x', 'c'],
+  '3': [',', '.', '/'],
+  '4': ['l', ';', "'"]
+};
+
+// Define color mapping for each group
+// Index 0 = red, 1 = green, 2 = blue, 3 = black (all keys pressed)
+const gateColorMap = {
+  '1': { keys: ['a', 's', 'd'], gate: gateL, colors: ['red', 'green', 'blue'] },
+  '2': { keys: ['z', 'x', 'c'], gate: gateLC, colors: ['red', 'green', 'blue'] },
+  '3': { keys: [',', '.', '/'], gate: gateRC, colors: ['red', 'green', 'blue'] },
+  '4': { keys: ['l', ';', "'"], gate: gateR, colors: ['red', 'green', 'blue'] }
+};
+
+// Track which keys are pressed for each group (to detect when all are pressed)
+const groupKeysPressed = {
+  '1': new Set(),
+  '2': new Set(),
+  '3': new Set(),
+  '4': new Set()
+};
+
+// Function to update gate color based on pressed keys in a group
+function updateGateColor(group) {
+  const mapping = gateColorMap[group];
+  const gate = mapping.gate;
+  const pressedKeys = groupKeysPressed[group];
+  
+  // Check if all keys in the group are pressed
+  if (mapping.keys.every(key => pressedKeys.has(key))) {
+    gate.color = 'black';
+    gate.selected = true;
+  } else if (pressedKeys.size > 0) {
+    // Find which key was pressed and set color accordingly
+    for (let i = 0; i < mapping.keys.length; i++) {
+      if (pressedKeys.has(mapping.keys[i])) {
+        gate.color = mapping.colors[i];
+        gate.selected = true;
+        break; // Use the first pressed key's color
+      }
+    }
+  } else {
+    // No keys pressed - deselect
+    gate.selected = false;
+  }
+}
+
+// Check if all buttons in a group are pressed
+function areAllButtonsPressed(group) {
+  const keys = buttonGroups[group];
+  return keys.every(key => keysPressed.has(key));
+}
+
+// Update active states for a group based on which keys are pressed
+function updateGroupActive(group) {
+  const keys = buttonGroups[group];
+  const allPressed = areAllButtonsPressed(group);
+  
+  if (allPressed) {
+    // All three pressed: add active to all buttons and mark as triple selected
+    keys.forEach(key => {
+      const buttonId = keyToButton[key];
+      const button = document.getElementById(buttonId);
+      button.classList.add('active');
+    });
+    tripleSelected[group] = true;
+  } else if (tripleSelected[group]) {
+    // Triple was selected but not all keys pressed now - keep the triple selected
+    keys.forEach(key => {
+      const buttonId = keyToButton[key];
+      const button = document.getElementById(buttonId);
+      button.classList.add('active');
+    });
+  } else {
+    // Not all pressed and not triple selected: remove active from all, then add to last pressed
+    keys.forEach(key => {
+      const buttonId = keyToButton[key];
+      const button = document.getElementById(buttonId);
+      button.classList.remove('active');
+    });
+    
+    // Add active to the last pressed key in this group
+    if (lastPressedKey[group]) {
+      const buttonId = keyToButton[lastPressedKey[group]];
+      const button = document.getElementById(buttonId);
+      button.classList.add('active');
+      selectedInGroup[group] = button;
+
+console.log(` the button id of this key =${buttonId}`);
+console.log(`button = document.getElementById(buttonId); = ${button}`);
+
+
+    }
+  }
+}
+
+// Initialize radio button behavior
+const radioButtons = document.querySelectorAll('.radio-button');
+
+radioButtons.forEach(button => {
+  button.addEventListener('click', (e) => {
+    const group = button.dataset.group;
+    
+    // Deselect previous button in this group
+    if (selectedInGroup[group]) {
+      selectedInGroup[group].classList.remove('active');
+    }
+    
+    // Select current button
+    button.classList.add('active');
+    selectedInGroup[group] = button;
+  });
+});
+
+// Keyboard support with multi-key detection
+document.addEventListener('keydown', (e) => {
+  const key = e.key.toLowerCase();
+  const buttonId = keyToButton[key];
+  
+  if (buttonId) {
+    const button = document.getElementById(buttonId);
+    if (button && button.classList.contains('radio-button')) {
+      const group = button.dataset.group;
+      
+      // If triple was selected and new key pressed, clear it
+      if (tripleSelected[group] && keysPressed.size === 0) {
+        tripleSelected[group] = false;
+      }
+      
+      if (!keysPressed.has(key)) {
+        keysPressed.add(key);
+        groupKeysPressed[group].add(key);
+        lastPressedKey[group] = key;
+        updateGroupActive(group);
+        updateGateColor(group);
+      }
+    }
+  }
+});
+
+document.addEventListener('keyup', (e) => {
+  const key = e.key.toLowerCase();
+  const buttonId = keyToButton[key];
+  
+  if (buttonId) {
+    const button = document.getElementById(buttonId);
+    if (button && button.classList.contains('radio-button')) {
+      keysPressed.delete(key);
+      const group = button.dataset.group;
+      groupKeysPressed[group].delete(key);
+      
+      // If triple was selected, persist the black gate state
+      if (tripleSelected[group]) {
+        const mapping = gateColorMap[group];
+        const gate = mapping.gate;
+        gate.color = 'black';
+        gate.selected = false; // Remove the highlight border when keys are released
+        
+        const keys = buttonGroups[group];
+        keys.forEach(k => {
+          const btnId = keyToButton[k];
+          const btn = document.getElementById(btnId);
+          btn.classList.add('active');
+        });
+      } else {
+        // Update gate color after key release
+        updateGateColor(group);
+        
+        if (keysPressed.size > 0) {
+          // Still have other keys pressed
+          updateGroupActive(group);
+        } else {
+          // No keys pressed - show last selected or nothing
+          const keys = buttonGroups[group];
+          keys.forEach(k => {
+            const btnId = keyToButton[k];
+            const btn = document.getElementById(btnId);
+            btn.classList.remove('active');
+          });
+          
+          if (selectedInGroup[group]) {
+            selectedInGroup[group].classList.add('active');
+          }
+        }
+      }
+    }
+  }
+});
+
+
+
+
+//// default initial button selections to relflect current gate selections /////////////////////////////
+
+
+/////////////////////// a => red gate 1 /////////
+const keyA = document.getElementById('key-a');
+keyA.classList.add('active');
+
+/////////////////////// x => green gate 2 /////////
+const keyX = document.getElementById('key-x');
+keyX.classList.add('active');
+
+/////////////////////// single quote => blue gate 3 /////////
+
+const keySlash = document.getElementById('key-slash');
+keySlash.classList.add('active');
+
+
+/////////////////////// 3 buttons down comma, period, slash  black gate 4 /////////
+
+const keyL = document.getElementById('key-l');
+keyL.classList.add('active');
+
+const keySemicolon = document.getElementById('key-semicolon');
+keySemicolon.classList.add('active');
+
+const keyQuote = document.getElementById('key-quote');
+keyQuote.classList.add('active');
+
+
+////////////////////////////////////////////////////////
+
+// Inside your collision detection function:
+function handleCollision(collisionX, collisionY,color) {
+    // Trigger the particle effect
+    handleCollisionEffect(collisionX, collisionY,color);
+}
