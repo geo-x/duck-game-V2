@@ -90,7 +90,24 @@ function togglePause() {
     }
 }
 
+
+
+
+function replay() {  
+  
+  console.log('Replay button clicked');
+  hiScore = score > hiScore ? score : hiScore;
+  playAgainButton.style.display = 'none';
+  gameOverPopUp.style.display = 'none';
+  strikes = 0;
+  score = 0;
+   gameScore.textContent = String(score).padStart(4, '0');
+  inning = 1;
+}
+
 document.getElementById("pauseButton").addEventListener("click", togglePause);
+document.getElementById("playAgainButton").addEventListener("click", replay);
+
 /////////////////////////////////////////////////////////////////
 
 
@@ -335,9 +352,9 @@ const gateR= new Gate(1350, 1000,'black',150,20, false);
   // Game state tracking
   let score = 0;
   let strikes = 0;
-  const maxStrikes = 3;
+ let maxStrikes = 3;
   let inning = 1;
-  
+  let hiScore = 0;
 
 
 
@@ -416,6 +433,7 @@ function checkCollisions(duck, index) {
           console.log('🏁 GAME OVER! Final Score: ' + score);
           // You can add game over logic here
           gameOverPopUp.style.display = 'block';
+          playAgainButton.style.display = 'block';
         } else {
           inning++;
         }

@@ -404,3 +404,24 @@ button:active {
   color: white;
   display: none;
 }
+
+#playAgainButton {
+  position: absolute;
+
+  /* Position it at the very top-left corner of its parent */
+  top: 650px;
+  left: 1030px;
+
+  width: 150px; /* Example size for the child div */
+  height: 50px;
+  background-color: #141414c3; /* Orange color */
+  font-size: 16px;
+  font-weight: lighter;
+  color: white;
+  padding: 0px;
+  box-sizing: border-box; /* Ensures padding is included in width/height */
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  display: none;
+}
