@@ -80,7 +80,7 @@ const gameOverPopUp = document.getElementById('gameOverImage');
 
 //pause button//////////////////////////////////////////////////
 let isRunning = true;
-const element = document.getElementById("myElement");
+//const element = document.getElementById("myElement");
 
 function togglePause() {
     isRunning = !isRunning; // Toggle the state
@@ -96,13 +96,19 @@ function togglePause() {
 function replay() {  
   
   console.log('Replay button clicked');
-  hiScore = score > hiScore ? score : hiScore;
-  playAgainButton.style.display = 'none';
-  gameOverPopUp.style.display = 'none';
-  strikes = 0;
-  score = 0;
-   gameScore.textContent = String(score).padStart(4, '0');
-  inning = 1;
+  hiScore = score > hiScore ? score : hiScore;              // Update hiScore if current score is higher
+  playAgainButton.style.display = 'none';                   // Hide play again button
+  gameOverPopUp.style.display = 'none';                     // Hide game over popup
+                                                            // Reset score 
+  gameScore.textContent = String(score).padStart(4, '0');   // Update scoreboard
+  inning = 1; 
+                                            
+  isRunning = true;  
+  requestAnimationFrame(animate);                            //  Reset animation loop flag, restart loop
+  duckArray.length = 0;                                     // Clear existing ducks
+  strikes = 0;                                              // Reset strikes
+  score = 0;    
+  console.log(`Hi Score is now: ${hiScore}`);
 }
 
 document.getElementById("pauseButton").addEventListener("click", togglePause);
@@ -432,8 +438,9 @@ function checkCollisions(duck, index) {
         if (strikes >= maxStrikes) {
           console.log('🏁 GAME OVER! Final Score: ' + score);
           // You can add game over logic here
-          gameOverPopUp.style.display = 'block';
-          playAgainButton.style.display = 'block';
+          gameOverPopUp.style.display = 'block';     // Show game over popup
+          playAgainButton.style.display = 'block';  // Show play again button
+          isRunning = false;                     // Stop the game loop
         } else {
           inning++;
         }
