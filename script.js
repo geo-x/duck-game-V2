@@ -111,7 +111,7 @@ document.getElementById("pauseButton").addEventListener("click", togglePause);
 //URLs for the duck GIFs
 const duckImageUrls = {
   red: 'assetts/red_duck_idle.png',
-  green:'assetts/green_duck_idle.png',
+  lime:'assetts/green_duck_idle.png',
   blue:  'assetts/blue_duck_idle.png',
   black: 'assetts/blk_duck_idle.png'
 };
@@ -120,9 +120,9 @@ const duckImageUrls = {
 //   body: '#EF4444',
 //   img: duckImageUrls.red
 // }, {
-//   id: 'green',
+//   id: 'lime',
 //   body: '#22C55E',
-//   img: duckImageUrls.green
+//   img: duckImageUrls.lime
 // }, {
 //   id: 'blue',
 //   body: '#3B82F6',
@@ -317,7 +317,7 @@ drawGate(){
 const gateArray = []; //not used yet
 
 const gateL = new Gate(465, 1000,'red',150,20,false);
-const gateLC= new Gate(730, 1000,'green',150,20,false);
+const gateLC= new Gate(730, 1000,'lime',150,20,false);
 const gateRC= new Gate(1038, 1000,'blue',150,20, false);
 const gateR= new Gate(1350, 1000,'black',150,20, false);
 
@@ -426,7 +426,7 @@ let spawnIntervalId = null;
 
 // Helper function to spawn a single duck
 function spawnOneDuck() {
-  const colors = ['red', 'green', 'blue', 'black'];
+  const colors = ['red', 'lime', 'blue', 'black'];
   const randomIndex = Math.floor(Math.random() * colors.length);
   const randomColor = colors[randomIndex];
 
@@ -658,12 +658,12 @@ const buttonGroups = {
 };
 
 // Define color mapping for each group
-// Index 0 = red, 1 = green, 2 = blue, 3 = black (all keys pressed)
+// Index 0 = red, 1 = lime, 2 = blue, 3 = black (all keys pressed)
 const gateColorMap = {
-  '1': { keys: ['a', 's', 'd'], gate: gateL, colors: ['red', 'green', 'blue'] },
-  '2': { keys: ['z', 'x', 'c'], gate: gateLC, colors: ['red', 'green', 'blue'] },
-  '3': { keys: [',', '.', '/'], gate: gateRC, colors: ['red', 'green', 'blue'] },
-  '4': { keys: ['l', ';', "'"], gate: gateR, colors: ['red', 'green', 'blue'] }
+  '1': { keys: ['a', 's', 'd'], gate: gateL, colors: ['red', 'lime', 'blue'] },
+  '2': { keys: ['z', 'x', 'c'], gate: gateLC, colors: ['red', 'lime', 'blue'] },
+  '3': { keys: [',', '.', '/'], gate: gateRC, colors: ['red', 'lime', 'blue'] },
+  '4': { keys: ['l', ';', "'"], gate: gateR, colors: ['red', 'lime', 'blue'] }
 };
 
 // Track which keys are pressed for each group (to detect when all are pressed)
@@ -851,7 +851,7 @@ document.addEventListener('keyup', (e) => {
 const keyA = document.getElementById('key-a');
 keyA.classList.add('active');
 
-/////////////////////// x => green gate 2 /////////
+/////////////////////// x => lime gate 2 /////////
 const keyX = document.getElementById('key-x');
 keyX.classList.add('active');
 
