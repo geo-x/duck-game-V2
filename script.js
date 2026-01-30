@@ -4,7 +4,8 @@
 
 import { svgPathProperties } from "svg-path-properties";
 
-// Simple particle system for collision effects
+////////////////////////////////////////////////////////////////////
+// Simple particle system for collision effects ///////////////////
 class CollisionParticle {
     constructor(x, y,color) {
         this.x = x;
@@ -64,7 +65,8 @@ function updateCollisionParticles() {
     }
 } 
 
-//Canvas setup
+/////////////////////////////////////////////////////////////////
+//Canvas setup /////////////////////////////////////////////////
 
 
 const canvas = document.getElementById('canvas1');
@@ -72,6 +74,9 @@ const ctx = canvas.getContext('2d');
 
 canvas.width = 1920;
 canvas.height = 1080;
+
+const gameOverPopUp = document.getElementById('gameOverImage');
+
 
 //pause button//////////////////////////////////////////////////
 let isRunning = true;
@@ -410,6 +415,7 @@ function checkCollisions(duck, index) {
         if (strikes >= maxStrikes) {
           console.log('🏁 GAME OVER! Final Score: ' + score);
           // You can add game over logic here
+          gameOverPopUp.style.display = 'block';
         } else {
           inning++;
         }
@@ -880,3 +886,4 @@ function handleCollision(collisionX, collisionY,color) {
     // Trigger the particle effect
     handleCollisionEffect(collisionX, collisionY,color);
 }
+
