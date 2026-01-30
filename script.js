@@ -477,6 +477,7 @@ function drawStaticElements() {
     ctx.drawImage(bridgeLeft, 247, 470, 215, 215*0.951742); // aspect 0.951742
     ctx.drawImage(bridgeRight, 1629, 223, 195, 195*0.951742); // aspect 0.951742
     
+    ctx.drawImage(scoreBoardBck, 380, 0, 250*2.9, 100*2.9); //scoreboard background
     
     gateL.drawGate();
     gateLC.drawGate();
@@ -540,6 +541,9 @@ bridgeRight.src = "assetts/bridge right.png";
 
 const gateGirder = new Image();
 gateGirder.src ="assetts/gate_girder.png";
+
+const scoreBoardBck = new Image();
+scoreBoardBck.src = "assetts/scoreBoardBck.png";
 
 
 

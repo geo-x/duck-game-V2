@@ -1,3 +1,5 @@
+@import url('https://cdn.jsdelivr.net/gh/dejan/DSEG7@master/dist/DSEG7ClassicMini-BoldFont.css');
+
 * { 
     margin: 0;
     padding: 0;
@@ -56,16 +58,145 @@ body {
     border-radius: 10px;
      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
 }
+.mainNumbers{
+        position: absolute; 
+        font-family: 'DSEG7 Modern Mini', sans-serif;
+        
+}
+
+
+
+#gameScore{
+
+    position: absolute; 
+   top: 72px;             
+    left:922px; 
+    font-size: 26px;        
+    color: rgb(238, 243, 236);
+} 
+
+
+
+.scoreBoardLabels{
+        position: absolute; 
+        font-family: "Orbitron", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 600;
+        font-style: normal;
+        letter-spacing: 5px;      
+}
+
+#scoreLabel{
+    position: absolute;
+    top: 80px;             
+    left: 790px; 
+    font-size: 18px;         
+}
+
+#strikesLabel{
+    position: absolute;
+    top: 125px;             
+    left: 766px; 
+    font-size: 18px;         
+}
+
+ #game1Label {
+    position: absolute;
+    top: 170px;             
+    left: 845px; 
+    font-size: 15px;
+     letter-spacing: 3px;          
+}
+
+#game2Label{
+    position: absolute;
+    top: 200px;             
+    left: 845px; 
+    font-size: 15px;  
+     letter-spacing: 3px;         
+    }
+
+#game3Label{
+    position: absolute;
+    top: 230px;             
+    left: 845px; 
+    font-size: 15px;         
+     letter-spacing: 3px;         
+    }
+
+#game3{
+    position: absolute;
+    top: 245px;             
+    left: 780px; 
+    font-size: 18px;         
+    }
+
+
+.boxes{
+        position: absolute; 
+        background-color: #0d0c0c9a; /* Orange color */
+        padding: 10px;
+        box-sizing: border-box; /* Ensures padding is included in width/height */
+        text-align: center;
+        border-radius: 5px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#scoreBox{
+    position: absolute;
+     top: 65px;             
+    left:900px; 
+    width: 120px;         
+    height: 40px;
+    
+}
+
+#strk1Box{
+    position: absolute;
+     top: 120px;             
+    left:900px; 
+    width: 30px;         
+    height: 30px;
+    
+}
+#strk2Box{
+    position: absolute;
+     top: 120px;             
+    left:945px; 
+    width: 30px;         
+    height: 30px;   
+}
+
+#strk3Box{
+    position: absolute;
+     top: 120px;             
+    left:990px; 
+    width: 30px;         
+    height: 30px;   
+}   
+
+#game1Box{
+    position: absolute;
+     top: 165px;             
+    left:945px; 
+    width: 75px;         
+    height: 30px;   
+}   
+
+#game2Box{
+    position: absolute;
+     top: 202px;             
+    left:945px; 
+    width: 75px;         
+    height: 30px;   
+}
+
 
 .gateNum{
  position: absolute; 
     
-    /* Position it at the very top-left corner of its parent */
-    top: 910px;             
-    left: 20px;            
-
-    width: 50px;         /* Example size for the child div */
-    height: 50px;
+   
+   
     background-color: #0000009a; /* Orange color */
     font-size: 22px;
     font-weight: lighter;
@@ -74,7 +205,7 @@ body {
     box-sizing: border-box; /* Ensures padding is included in width/height */
     text-align: center;
     border-radius: 25px;
-     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.9);
 
 
 
@@ -144,12 +275,7 @@ body {
     font-size: 15px;
     background-color: #000000; /* Orange color */              
 }
-#gameScore{
-position: absolute; 
-top: 50px;             
-left:1000px; 
-font-size: 42px;
-}
+
 
 
 

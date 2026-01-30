@@ -5,23 +5,68 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blank Canvas</title>
     <link rel="stylesheet" href="styles.css">
+
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net">
+
+
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+
+   <style>
+/* dseg7-modern-mini-latin-400-normal */
+@font-face {
+  font-family: 'DSEG7 Modern Mini';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/dseg7-modern-mini@latest/latin-400-normal.woff2) format('woff2'),
+       url(https://cdn.jsdelivr.net/fontsource/fonts/dseg7-modern-mini@latest/latin-400-normal.woff) format('woff');
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Orbitron:wght@400..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
 </head>
 <body>
    
     <div class="canvas container">
     <canvas id="canvas1"></canvas>
 <button id="pauseButton">PAUSE</button>
- <span id="gameScore">0000</span>
 
-<button id="K1" class="gateNum">1</button>
-<button id="K2" class="gateNum">2</button>
-<button id="K3" class="gateNum">3</button>
-<button id="K4" class="gateNum">4</button>
 
-<button id="G1" class="gateNum">1</button>
-<button id="G2" class="gateNum">2</button>
-<button id="G3" class="gateNum">3</button>
-<button id="G4" class="gateNum">4</button>
+<div class = "boxes" id="scoreBox">   </div>
+<div class = "mainNumbers" id="gameScore">0000</div>
+<div class ="scoreBoardLabels" id="scoreLabel">SCORE</div>
+
+<div class = "boxes" id="strk1Box">   </div>
+<div class = "boxes" id="strk2Box">   </div>
+<div class = "boxes" id="strk3Box">   </div>
+<div class ="scoreBoardLabels" id="strikesLabel">STRIKES</div>
+
+
+<div class = "boxes" id="game1Box">   </div>
+<div class = "boxes" id="game2Box">   </div>
+<div class = "boxes" id="game3Box">   </div>
+
+<div class ="mainNumbers" id="game1Score">0000</div>
+<div class ="mainNumbers" id="game2Score">0000</div>
+<div class ="mainNumbers" id="game3Score">0000</div>
+
+
+<div class ="scoreBoardLabels" id="game1Label">GAME 1</div>
+<div class ="scoreBoardLabels" id="game2Label">GAME 2</div> 
+<div class ="scoreBoardLabels" id="game3Label">GAME 3</div> 
+
+
+<button class="gateNum" id="K1" >1</button>
+<button class="gateNum" id="K2" >2</button>
+<button class="gateNum" id="K3" >3</button>
+<button class="gateNum" id="K4" >4</button>
+
+<button class="gateNum" id="G1" >1</button>
+<button class="gateNum" id="G2" >2</button>
+<button class="gateNum" id="G3" >3</button>
+<button class="gateNum" id="G4" >4</button>
 
 
     <!-- Set 1: A, S, D -->
