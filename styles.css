@@ -74,6 +74,28 @@ body {
   color: rgb(238, 243, 236);
 }
 
+#inn1Score {
+  position: absolute;
+  top: 165px;
+  left: 952px;
+  font-size: 20px;
+  color: rgb(238, 243, 236);
+}
+#inn2Score {
+  position: absolute;
+  top: 200px;
+  left: 952px;
+  font-size: 20px;
+  color: rgb(238, 243, 236);
+}
+#inn3Score {
+  position: absolute;
+  top: 235px;
+  left: 952px;
+  font-size: 20px;
+  color: rgb(238, 243, 236);
+}
+
 .scoreBoardLabels {
   position: absolute;
   font-family: "Orbitron", sans-serif;

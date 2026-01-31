@@ -421,10 +421,16 @@ function checkCollisions(duck, index) {
         // DON'T remove - let duck continue until off screen
 
         //update scoreboard
+
         const gameScore = document.getElementById('gameScore');
         gameScore.textContent = String(score).padStart(4, '0');
-        //  const gameHiScore = document.getElementById('gameHiScore');
-        // gameHiScore.textContent = String(score).padStart(4, '0');
+
+        
+       
+        
+        inn1Score.textContent = String(score).padStart(4, '0');
+
+
 
        
 
@@ -446,8 +452,8 @@ function checkCollisions(duck, index) {
         // Check if game over
         if (strikes >= maxStrikes) {
           console.log('🏁 GAME OVER! Final Score: ' + score);
-          // You can add game over logic here //////////////////////////////////////////////////
-          //////////////////////////////////////////////////////////////////////////////////////
+          // You can add game over logic here ///////////////////////////////////////////////////////
+          ///////////////////////////////////////////////////////////////////////////////////////////
           gameOverPopUp.style.display = 'block';     // Show game over popup
           playAgainButton.style.display = 'block';  // Show play again button
           
