@@ -182,6 +182,7 @@ body {
   left: 900px;
   width: 30px;
   height: 30px;
+  display: block;
 }
 #strk2Box {
   position: absolute;
@@ -189,6 +190,7 @@ body {
   left: 945px;
   width: 30px;
   height: 30px;
+  display: block;
 }
 
 #strk3Box {
@@ -440,6 +442,54 @@ button:active {
   background-color: #f52a2a;
   color: white;
   display: none;
+}
+
+#strike1Image {
+  position: absolute;
+  top: 110px;
+  left: 888px;
+  height: 50px;
+  width: 50px;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(101, 246, 110, 0.1);
+  padding: 0px;
+  background-color: none;
+  color: white;
+  display: none;
+  z-index: 3;
+}
+
+#strike2Image {
+  position: absolute;
+  top: 110px;
+  left: 932px;
+  height: 50px;
+  width: 50px;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(101, 246, 110, 0.1);
+  padding: 0px;
+  background-color: none;
+  color: white;
+  display: none;
+  z-index: 3;
+}
+
+#strike3Image {
+  position: absolute;
+  top: 110px;
+  left: 976px;
+  height: 50px;
+  width: 50px;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(101, 246, 110, 0.1);
+  padding: 0px;
+  background-color: none;
+  color: white;
+  display: none;
+  z-index: 3;
 }
 
 #playAgainButton {

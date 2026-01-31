@@ -76,6 +76,15 @@ canvas.width = 1920;
 canvas.height = 1080;
 
 const gameOverPopUp = document.getElementById('gameOverImage');
+const strike1Image = document.getElementById('strike1Image');
+const strike2Image = document.getElementById('strike2Image'); 
+const strike3Image = document.getElementById('strike3Image');
+
+const strkBox1 = document.getElementById('strk1Box');
+const strkBox2 = document.getElementById('strk2Box');
+const strkBox3 = document.getElementById('strk3Box');
+
+
 
 
 //pause button//////////////////////////////////////////////////
@@ -99,28 +108,42 @@ function replay() {
               // Update hiScore if current score is higher
   playAgainButton.style.display = 'none';                   // Hide play again button
   gameOverPopUp.style.display = 'none';                     // Hide game over popup
-                                                            // Reset score 
- 
+  
+  
+  strkBox1.style.display = 'block';                         //reset/ show strike boxes
+   strkBox2.style.display = 'block'; 
+   strkBox3.style.display = 'block'; 
+
+  strike1Image.style.display = 'none';                      //reset/ hide strike images
+  strike2Image.style.display = 'none';
+  strike3Image.style.display = 'none';
                                             
   isRunning = true;  
   requestAnimationFrame(animate);                            //  Reset animation loop flag, restart loop
   duckArray.length = 0;  
   collisionParticles.length = 0;                             
   strikes = 0;                                               // Reset strikes
-  inning = strikes + 1;                                    // Reset inning                                             
+  inning = strikes + 1;                                      // Reset inning                                             
   hiScore = score > hiScore ? score : hiScore;               //check hiscore before zeroing score
-  score = 0;   
+  score = 0;                                                // Reset score
   gameScore.textContent = String(score).padStart(4, '0');   // Update scoreboard
    const gameHiScore = document.getElementById('gameHiScore');
   gameHiScore.textContent = String(hiScore).padStart(4, '0');   // Update scoreboard
 
-    inn1Score.textContent = String(0).padStart(4, '0');
+    inning1Score = 0; // Reset inning scores
+    inning2Score = 0;
+    inning3Score = 0;
+
+    inn1Score.textContent = String(0).padStart(4, '0'); //reset inning score displays
     inn2Score.textContent = String(0).padStart(4, '0');
     inn3Score.textContent = String(0).padStart(4, '0');
   
   console.log(`xxxxxxxxxxx Hi Score is now: ${hiScore}`);
   console.log(`xxxxxxxxxxxGame restarted. Score: ${score}, Strikes: ${strikes}, Inning: ${inning}`);
 }
+
+
+
 
 document.getElementById("pauseButton").addEventListener("click", togglePause);
 document.getElementById("playAgainButton").addEventListener("click", replay);
@@ -444,7 +467,7 @@ function checkCollisions(duck, index) {
         inn2Score.textContent = String(inning2Score).padStart(4, '0');
        
       }else{
-        inning3Score = score - inning2Score;
+        inning3Score = score - (inning1Score + inning2Score);
         inn3Score.textContent = String(inning3Score).padStart(4, '0');
       }
 
@@ -467,14 +490,37 @@ function checkCollisions(duck, index) {
         console.log(`Innings ${inning} - Score: ${score}`);
         console.log(`Strike ${strikes}/${maxStrikes}`);
         duckArray.splice(index, 1);
+
+          if(strikes ==1){
+          strkBox1.style.display = 'none';
+          strike1Image.style.display = 'block'; 
+          }
+
+          if(strikes ==2){
+          strkBox2.style.display = 'none';
+          strike2Image.style.display = 'block'; 
+          }
+
+          if(strikes ==3){
+          strkBox3.style.display = 'none';
+          strike3Image.style.display = 'block'; 
+          }
+
         
         // Check if game over
         if (strikes >= maxStrikes) {
           console.log('🏁 GAME OVER! Final Score: ' + score);
           // You can add game over logic here ///////////////////////////////////////////////////////
           ///////////////////////////////////////////////////////////////////////////////////////////
+
           gameOverPopUp.style.display = 'block';     // Show game over popup
           playAgainButton.style.display = 'block';  // Show play again button
+
+        
+
+
+          //strike2Image.style.display = 'block'; 
+          //strike3Image.style.display = 'block'; 
           
           isRunning = false;                     // Stop the game loop
         } else {
@@ -488,7 +534,7 @@ function checkCollisions(duck, index) {
 }
 
 // Global spawn speed variable (in milliseconds)
-let spawnSpeed = 1000;
+let spawnSpeed = 3000;
 let spawnIntervalId = null;
 
 // Helper function to spawn a single duck
