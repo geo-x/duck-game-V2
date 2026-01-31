@@ -113,6 +113,10 @@ function replay() {
   gameScore.textContent = String(score).padStart(4, '0');   // Update scoreboard
    const gameHiScore = document.getElementById('gameHiScore');
   gameHiScore.textContent = String(hiScore).padStart(4, '0');   // Update scoreboard
+
+    inn1Score.textContent = String(0).padStart(4, '0');
+    inn2Score.textContent = String(0).padStart(4, '0');
+    inn3Score.textContent = String(0).padStart(4, '0');
   
   console.log(`xxxxxxxxxxx Hi Score is now: ${hiScore}`);
   console.log(`xxxxxxxxxxxGame restarted. Score: ${score}, Strikes: ${strikes}, Inning: ${inning}`);
@@ -367,6 +371,10 @@ const gateR= new Gate(1350, 1000,'black',150,20, false);
   let strikes = 0;
  let maxStrikes = 3;
   let inning = 1;
+let inning1Score = 0;
+let inning2Score = 0;
+let inning3Score = 0;
+ 
   let hiScore = 0;
 
 
@@ -420,15 +428,26 @@ function checkCollisions(duck, index) {
         console.log(`Innings ${inning} - Score: ${score}`);
         // DON'T remove - let duck continue until off screen
 
-        //update scoreboard
+        //update scoreboard ///////////////////////////////////////////////////////////////////////////////////
 
         const gameScore = document.getElementById('gameScore');
         gameScore.textContent = String(score).padStart(4, '0');
 
         
-       
-        
+      
+        if (inning === 1) {
+        inning1Score = score;
         inn1Score.textContent = String(score).padStart(4, '0');
+        
+        }else if (inning === 2) {
+        inning2Score = score - inning1Score;
+        inn2Score.textContent = String(inning2Score).padStart(4, '0');
+       
+      }else{
+        inning3Score = score - inning2Score;
+        inn3Score.textContent = String(inning3Score).padStart(4, '0');
+      }
+
 
 
 
