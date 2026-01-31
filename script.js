@@ -96,7 +96,7 @@ function togglePause() {
 function replay() {  
   
   console.log('Replay button clicked');
-  hiScore = score > hiScore ? score : hiScore;              // Update hiScore if current score is higher
+              // Update hiScore if current score is higher
   playAgainButton.style.display = 'none';                   // Hide play again button
   gameOverPopUp.style.display = 'none';                     // Hide game over popup
                                                             // Reset score 
@@ -105,13 +105,17 @@ function replay() {
   isRunning = true;  
   requestAnimationFrame(animate);                            //  Reset animation loop flag, restart loop
   duckArray.length = 0;  
-  collisionParticles.length = 0;                                   
-  strikes = 0;                                              // Reset strikes
+  collisionParticles.length = 0;                             
+  strikes = 0;                                               // Reset strikes
+  inning = strikes + 1;                                    // Reset inning                                             
+  hiScore = score > hiScore ? score : hiScore;               //check hiscore before zeroing score
   score = 0;   
-   gameScore.textContent = String(score).padStart(4, '0');   // Update scoreboard
-  inning = 1;  
-  console.log(`Hi Score is now: ${hiScore}`);
-  console.log(`Game restarted. Score: ${score}, Strikes: ${strikes}, Inning: ${inning}`);
+  gameScore.textContent = String(score).padStart(4, '0');   // Update scoreboard
+   const gameHiScore = document.getElementById('gameHiScore');
+  gameHiScore.textContent = String(hiScore).padStart(4, '0');   // Update scoreboard
+  
+  console.log(`xxxxxxxxxxx Hi Score is now: ${hiScore}`);
+  console.log(`xxxxxxxxxxxGame restarted. Score: ${score}, Strikes: ${strikes}, Inning: ${inning}`);
 }
 
 document.getElementById("pauseButton").addEventListener("click", togglePause);
@@ -419,6 +423,8 @@ function checkCollisions(duck, index) {
         //update scoreboard
         const gameScore = document.getElementById('gameScore');
         gameScore.textContent = String(score).padStart(4, '0');
+        //  const gameHiScore = document.getElementById('gameHiScore');
+        // gameHiScore.textContent = String(score).padStart(4, '0');
 
        
 
