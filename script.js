@@ -100,15 +100,18 @@ function replay() {
   playAgainButton.style.display = 'none';                   // Hide play again button
   gameOverPopUp.style.display = 'none';                     // Hide game over popup
                                                             // Reset score 
-  gameScore.textContent = String(score).padStart(4, '0');   // Update scoreboard
-  inning = 1; 
+ 
                                             
   isRunning = true;  
   requestAnimationFrame(animate);                            //  Reset animation loop flag, restart loop
-  duckArray.length = 0;                                     // Clear existing ducks
+  duckArray.length = 0;  
+  collisionParticles.length = 0;                                   
   strikes = 0;                                              // Reset strikes
-  score = 0;    
+  score = 0;   
+   gameScore.textContent = String(score).padStart(4, '0');   // Update scoreboard
+  inning = 1;  
   console.log(`Hi Score is now: ${hiScore}`);
+  console.log(`Game restarted. Score: ${score}, Strikes: ${strikes}, Inning: ${inning}`);
 }
 
 document.getElementById("pauseButton").addEventListener("click", togglePause);
@@ -437,9 +440,11 @@ function checkCollisions(duck, index) {
         // Check if game over
         if (strikes >= maxStrikes) {
           console.log('🏁 GAME OVER! Final Score: ' + score);
-          // You can add game over logic here
+          // You can add game over logic here //////////////////////////////////////////////////
+          //////////////////////////////////////////////////////////////////////////////////////
           gameOverPopUp.style.display = 'block';     // Show game over popup
           playAgainButton.style.display = 'block';  // Show play again button
+          
           isRunning = false;                     // Stop the game loop
         } else {
           inning++;
@@ -452,7 +457,7 @@ function checkCollisions(duck, index) {
 }
 
 // Global spawn speed variable (in milliseconds)
-let spawnSpeed = 4000;
+let spawnSpeed = 1000;
 let spawnIntervalId = null;
 
 // Helper function to spawn a single duck
