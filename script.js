@@ -79,10 +79,20 @@ const gameOverPopUp = document.getElementById('gameOverImage');
 const strike1Image = document.getElementById('strike1Image');
 const strike2Image = document.getElementById('strike2Image'); 
 const strike3Image = document.getElementById('strike3Image');
+const playAgainButton = document.getElementById('playAgainButton');
 
 const strkBox1 = document.getElementById('strk1Box');
 const strkBox2 = document.getElementById('strk2Box');
 const strkBox3 = document.getElementById('strk3Box');
+
+// Initialize GSAP state for popup and button
+if (window.gsap) {
+  gsap.set(gameOverPopUp, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  gsap.set(playAgainButton, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  gsap.set(strike1Image, { opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  gsap.set(strike2Image, { opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  gsap.set(strike3Image, { opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+}
 
 
 
@@ -106,17 +116,43 @@ function replay() {
   
   console.log('Replay button clicked');
               // Update hiScore if current score is higher
-  playAgainButton.style.display = 'none';                   // Hide play again button
-  gameOverPopUp.style.display = 'none';                     // Hide game over popup
+  if (window.gsap) {
+    gsap.to(gameOverPopUp, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+      gameOverPopUp.style.pointerEvents = 'none';
+    }});
+    gsap.to(playAgainButton, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+      playAgainButton.style.pointerEvents = 'none';
+    }});
+  } else {
+    playAgainButton.style.opacity = '0';
+    gameOverPopUp.style.opacity = '0';
+    playAgainButton.style.pointerEvents = 'none';
+    gameOverPopUp.style.pointerEvents = 'none';
+  }
   
   
   strkBox1.style.display = 'block';                         //reset/ show strike boxes
    strkBox2.style.display = 'block'; 
    strkBox3.style.display = 'block'; 
 
-  strike1Image.style.display = 'none';                      //reset/ hide strike images
-  strike2Image.style.display = 'none';
-  strike3Image.style.display = 'none';
+  if (window.gsap) {
+    gsap.to(strike1Image, { duration: 0.2, opacity: 0, ease: 'power2.in', onComplete: () => {
+      strike1Image.style.pointerEvents = 'none';
+    }});
+    gsap.to(strike2Image, { duration: 0.2, opacity: 0, ease: 'power2.in', onComplete: () => {
+      strike2Image.style.pointerEvents = 'none';
+    }});
+    gsap.to(strike3Image, { duration: 0.2, opacity: 0, ease: 'power2.in', onComplete: () => {
+      strike3Image.style.pointerEvents = 'none';
+    }});
+  } else {
+    strike1Image.style.opacity = '0';
+    strike2Image.style.opacity = '0';
+    strike3Image.style.opacity = '0';
+    strike1Image.style.pointerEvents = 'none';
+    strike2Image.style.pointerEvents = 'none';
+    strike3Image.style.pointerEvents = 'none';
+  }
                                             
   isRunning = true;  
   requestAnimationFrame(animate);                            //  Reset animation loop flag, restart loop
@@ -491,19 +527,41 @@ function checkCollisions(duck, index) {
         console.log(`Strike ${strikes}/${maxStrikes}`);
         duckArray.splice(index, 1);
 
+        // Show strike duck head images and remove strike box place holders
           if(strikes ==1){
           strkBox1.style.display = 'none';
-          strike1Image.style.display = 'block'; 
+          if (window.gsap) {
+            gsap.to(strike1Image, { duration: 0.2, opacity: 1, ease: 'power2.out', onStart: () => {
+              strike1Image.style.pointerEvents = 'auto';
+            }});
+          } else {
+            strike1Image.style.opacity = '1';
+            strike1Image.style.pointerEvents = 'auto';
+          }
           }
 
           if(strikes ==2){
           strkBox2.style.display = 'none';
-          strike2Image.style.display = 'block'; 
+          if (window.gsap) {
+            gsap.to(strike2Image, { duration: 0.2, opacity: 1, ease: 'power2.out', onStart: () => {
+              strike2Image.style.pointerEvents = 'auto';
+            }});
+          } else {
+            strike2Image.style.opacity = '1';
+            strike2Image.style.pointerEvents = 'auto';
+          }
           }
 
           if(strikes ==3){
           strkBox3.style.display = 'none';
-          strike3Image.style.display = 'block'; 
+          if (window.gsap) {
+            gsap.to(strike3Image, { duration: 0.2, opacity: 1, ease: 'power2.out', onStart: () => {
+              strike3Image.style.pointerEvents = 'auto';
+            }});
+          } else {
+            strike3Image.style.opacity = '1';
+            strike3Image.style.pointerEvents = 'auto';
+          }
           }
 
         
@@ -513,8 +571,21 @@ function checkCollisions(duck, index) {
           // You can add game over logic here ///////////////////////////////////////////////////////
           ///////////////////////////////////////////////////////////////////////////////////////////
 
-          gameOverPopUp.style.display = 'block';     // Show game over popup
-          playAgainButton.style.display = 'block';  // Show play again button
+          if (window.gsap) {
+            gsap.set(gameOverPopUp, { scale: 0, opacity: 0, pointerEvents: 'none' });
+            gsap.set(playAgainButton, { scale: 0, opacity: 0, pointerEvents: 'none' });
+            gsap.to(gameOverPopUp, { duration: 0.5, scale: 1, opacity: 1, ease: 'back.out(1.7)', onStart: () => {
+              gameOverPopUp.style.pointerEvents = 'auto';
+            }});
+            gsap.to(playAgainButton, { duration: 0.4, scale: 1, opacity: 1, ease: 'back.out(1.7)', delay: 0.1, onStart: () => {
+              playAgainButton.style.pointerEvents = 'auto';
+            }});
+          } else {
+            gameOverPopUp.style.opacity = '1';
+            playAgainButton.style.opacity = '1';
+            gameOverPopUp.style.pointerEvents = 'auto';
+            playAgainButton.style.pointerEvents = 'auto';
+          }
 
         
 

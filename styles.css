@@ -252,12 +252,12 @@ body {
 #K3 {
   /* Position it at the very top-left corner of its parent */
   top: 990px;
-  left: 1810px;
+  left: 1790px;
 }
 #K4 {
   /* Position it at the very top-left corner of its parent */
   top: 910px;
-  left: 1840px;
+  left: 1820px;
 }
 
 #G1 {
@@ -441,7 +441,10 @@ button:active {
   padding: 0px;
   background-color: #f52a2a;
   color: white;
-  display: none;
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: 50% 50%;
+  pointer-events: none;
 }
 
 #strike1Image {
@@ -456,7 +459,10 @@ button:active {
   padding: 0px;
   background-color: none;
   color: white;
-  display: none;
+  opacity: 0;
+  transform: scale(1);
+  transform-origin: 50% 50%;
+  pointer-events: none;
   z-index: 3;
 }
 
@@ -472,7 +478,10 @@ button:active {
   padding: 0px;
   background-color: none;
   color: white;
-  display: none;
+  opacity: 0;
+  transform: scale(1);
+  transform-origin: 50% 50%;
+  pointer-events: none;
   z-index: 3;
 }
 
@@ -488,7 +497,10 @@ button:active {
   padding: 0px;
   background-color: none;
   color: white;
-  display: none;
+  opacity: 0;
+  transform: scale(1);
+  transform-origin: 50% 50%;
+  pointer-events: none;
   z-index: 3;
 }
 
@@ -510,5 +522,8 @@ button:active {
   text-align: center;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-  display: none;
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: 50% 50%;
+  pointer-events: none;
 }
