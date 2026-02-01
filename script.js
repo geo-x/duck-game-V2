@@ -89,9 +89,9 @@ const strkBox3 = document.getElementById('strk3Box');
 if (window.gsap) {
   gsap.set(gameOverPopUp, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
   gsap.set(playAgainButton, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
-  gsap.set(strike1Image, { opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
-  gsap.set(strike2Image, { opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
-  gsap.set(strike3Image, { opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  gsap.set(strike1Image, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  gsap.set(strike2Image, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  gsap.set(strike3Image, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
 }
 
 
@@ -531,7 +531,7 @@ function checkCollisions(duck, index) {
           if(strikes ==1){
           strkBox1.style.display = 'none';
           if (window.gsap) {
-            gsap.to(strike1Image, { duration: 0.2, opacity: 1, ease: 'power2.out', onStart: () => {
+            gsap.to(strike1Image, { duration: 0.3, scale: 1, opacity: 1, ease: 'back.out(1.7)', onStart: () => {
               strike1Image.style.pointerEvents = 'auto';
             }});
           } else {
@@ -543,7 +543,7 @@ function checkCollisions(duck, index) {
           if(strikes ==2){
           strkBox2.style.display = 'none';
           if (window.gsap) {
-            gsap.to(strike2Image, { duration: 0.2, opacity: 1, ease: 'power2.out', onStart: () => {
+            gsap.to(strike2Image, { duration: 0.3, scale: 1, opacity: 1, ease: 'back.out(1.7)', onStart: () => {
               strike2Image.style.pointerEvents = 'auto';
             }});
           } else {
@@ -555,7 +555,7 @@ function checkCollisions(duck, index) {
           if(strikes ==3){
           strkBox3.style.display = 'none';
           if (window.gsap) {
-            gsap.to(strike3Image, { duration: 0.2, opacity: 1, ease: 'power2.out', onStart: () => {
+            gsap.to(strike3Image, { duration: 0.3, scale: 1, opacity: 1, ease: 'back.out(1.7)', onStart: () => {
               strike3Image.style.pointerEvents = 'auto';
             }});
           } else {
@@ -577,9 +577,26 @@ function checkCollisions(duck, index) {
             gsap.to(gameOverPopUp, { duration: 0.5, scale: 1, opacity: 1, ease: 'back.out(1.7)', onStart: () => {
               gameOverPopUp.style.pointerEvents = 'auto';
             }});
-            gsap.to(playAgainButton, { duration: 0.4, scale: 1, opacity: 1, ease: 'back.out(1.7)', delay: 0.1, onStart: () => {
-              playAgainButton.style.pointerEvents = 'auto';
-            }});
+            gsap.to(playAgainButton, { 
+              duration: 0.4, 
+              scale: 1, 
+              opacity: 1, 
+              ease: 'back.out(1.7)', 
+              delay: 0.5,
+              onStart: () => {
+                playAgainButton.style.pointerEvents = 'auto';
+              },
+              onComplete: () => {
+                // Add wobble after fade-in
+                gsap.to(playAgainButton, { 
+                  rotation: 5, 
+                  duration: 0.1, 
+                  yoyo: true, 
+                  repeat: 3, 
+                  ease: 'power1.inOut' 
+                });
+              }
+            });
           } else {
             gameOverPopUp.style.opacity = '1';
             playAgainButton.style.opacity = '1';

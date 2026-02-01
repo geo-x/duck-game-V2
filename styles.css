@@ -460,7 +460,7 @@ button:active {
   background-color: none;
   color: white;
   opacity: 0;
-  transform: scale(1);
+  transform: scale(0);
   transform-origin: 50% 50%;
   pointer-events: none;
   z-index: 3;
@@ -479,7 +479,7 @@ button:active {
   background-color: none;
   color: white;
   opacity: 0;
-  transform: scale(1);
+  transform: scale(0);
   transform-origin: 50% 50%;
   pointer-events: none;
   z-index: 3;
@@ -498,9 +498,29 @@ button:active {
   background-color: none;
   color: white;
   opacity: 0;
-  transform: scale(1);
+  transform: scale(0);
   transform-origin: 50% 50%;
   pointer-events: none;
+  z-index: 3;
+}
+
+#duckHeadSBoard {
+  position: absolute;
+  top: 170px;
+  left: 410px;
+  height: 100px;
+  width: 100px;
+
+  z-index: 3;
+}
+
+#typeBoard {
+  position: absolute;
+  top: 175px;
+  left: 520px;
+  height: 80 * 0.9px;
+  width: 220 * 0.9px;
+
   z-index: 3;
 }
 
