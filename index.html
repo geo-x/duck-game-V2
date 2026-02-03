@@ -31,6 +31,26 @@
    
     <div class="canvas container">
     <canvas id="canvas1"></canvas>
+
+<!-- custom slider-------------------------------------------------->
+<div class="main-container">
+    
+        <svg style="transform: translate(-50px, 65px);" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" width="70">
+            <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="transparent">
+                <path stroke-width="4" fill="white" d="M8 9H5v6h3l5 4V5L8 9z"></path>
+                <path d="M18.5 8a3.657 5 0 010 8" class="low hidden"></path>
+                <path d="M23 6a2.657 6.5 0 010 12" class="medium hidden"></path>
+                <path d="M27 3a3.5 9.1 0 010 18" class="high hidden"></path>
+                <path d="M20 9L26 15M26 9L20 15" class="mute hidden"></path>
+            </g>
+        </svg>
+        <div class="field">
+            <input type="range" id="volume" value="50">
+        </div>
+    
+</div>
+<!-- custom slider-------------------------------------------------->
+
 <button id="pauseButton">PAUSE</button>
 
 <img class="duckHead" id="strike1Image" src="assetts/duck_head_strike.png" alt="X" >

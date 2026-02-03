@@ -3,6 +3,8 @@
 
 
 import { svgPathProperties } from "svg-path-properties";
+import { Howl, Howler } from 'howler';
+console.log(Howler);
 
 ////////////////////////////////////////////////////////////////////
 // Simple particle system for collision effects ///////////////////
@@ -25,7 +27,7 @@ class CollisionParticle {
         this.life -= this.decay;
     }
 
-    draw(ctx) {
+    draw(ctx) {  
         ctx.save();
         ctx.globalAlpha = this.life;
         //ctx.fillStyle = '#FFD700'; // Gold color
@@ -94,6 +96,16 @@ if (window.gsap) {
   gsap.set(strike3Image, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
 }
 
+/*---------------------------------------------sounds-------------------------------------------------*/
+const gateHitSound = new Howl({ 
+  src:['sounds/sfx_duck_trap1.mp3'], 
+  volume: 0.0,    
+});    
+
+const gameOverSound = new Howl({
+  src:['sounds/kitchen-timer.wav'], 
+  volume: 0.0,    
+});
 
 
 
@@ -474,7 +486,9 @@ function checkCollisions(duck, index) {
     // If duck collided with a gate
     if (collidedGate) {
       console.log(`🎯 Collision detected: ${duck.color} duck at ${gateName} gate (${collidedGate.color}) at x=${Math.round(duck.x)}, y=${Math.round(duck.y)}`);
+     
 
+    
       // Mark duck as collided to prevent multiple collisions
       duck.hasCollided = true;
       
@@ -509,11 +523,6 @@ function checkCollisions(duck, index) {
 
 
 
-
-       
-
-
-
         return true; // Collision handled, but duck stays in array
 
         
@@ -526,6 +535,7 @@ function checkCollisions(duck, index) {
         console.log(`Innings ${inning} - Score: ${score}`);
         console.log(`Strike ${strikes}/${maxStrikes}`);
         duckArray.splice(index, 1);
+        gateHitSound.play();
 
         // Show strike duck head images and remove strike box place holders
           if(strikes ==1){
@@ -605,10 +615,9 @@ function checkCollisions(duck, index) {
           }
 
         
+         gameOverSound.play(); //test sound
 
-
-          //strike2Image.style.display = 'block'; 
-          //strike3Image.style.display = 'block'; 
+          
           
           isRunning = false;                     // Stop the game loop
         } else {
@@ -1083,3 +1092,41 @@ function handleCollision(collisionX, collisionY,color) {
     handleCollisionEffect(collisionX, collisionY,color);
 }
 
+/*---------------------------------------volume slider-----------------------------------------*/
+
+const input = document.querySelector('input');
+const svg = document.querySelector('svg');
+const alls = Array.from(document.querySelectorAll('.low, .medium, .high, .mute'));
+let lastLevel = 50; // Remember the last non-zero level
+
+function updateVolDisplay(val) {
+  alls.forEach(elem => elem.classList.add('hidden'));
+  
+  if (val === 0) {
+    alls[3].classList.remove('hidden'); // Show mute icon
+  } else {
+    const level = val >= 70 ? 3 : (val >= 30 ? 2 : 1);
+    for (let i = 0; i < level; i++) {
+      alls[i].classList.remove('hidden');
+    }
+  }
+  
+  console.log(`Volume: ${val}`);
+  // TODO: Update Howler volume here
+  // Howler.volume(val / 100);
+}
+
+input.addEventListener('input', (e) => {
+  const val = parseInt(e.target.value);
+  if (val > 0) {
+    lastLevel = val; // Only update if not zero
+  }
+  updateVolDisplay(val);
+});
+
+svg.addEventListener('click', () => {
+  input.value = input.value === '0' ? lastLevel : 0;
+  updateVolDisplay(input.value);
+});
+
+updateVolDisplay(input.value);

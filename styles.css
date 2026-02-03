@@ -546,3 +546,14 @@ button:active {
   transform-origin: 50% 50%;
   pointer-events: none;
 }
+/*------------------------------------volume slider styling------------------------------------------*/
+.main-container {
+  position: absolute;
+  top: 400px;
+  left: 1170px;
+  width: 150px;
+}
+
+.hidden {
+  display: none;
+}
