@@ -26,14 +26,7 @@ body {
   position: relative;
   width: fit-content; /* Optional: keeps the div tight around the canvas */
 }
-
-#leftPath {
-  z-index: 2; /* SVG is on top */
-  fill: none;
-  stroke: rgb(25, 0, 255);
-  stroke-width: 1;
-}
-
+/*-----------------------------------------------pause button--------------------------------------------------*/
 #pauseButton {
   /* Set position to absolute */
   position: absolute;
@@ -54,10 +47,26 @@ body {
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
 }
+
+/*--------------score board group transforms except for strikes which are gsap controlled----------------------*/
 .mainNumbers {
   position: absolute;
   font-family: "DSEG7 Modern Mini", sans-serif;
 }
+.mainNumbers,
+.scoreBoardLabels,
+.boxes,
+.duckHead {
+  transform: translateY(-30px);
+}
+
+#hiScoreLabel,
+#hiScoreBox,
+#gameHiScore {
+  transform: translateX(-80px) translateY(70px);
+}
+
+/*--------------score board numbers--------------------------------------------------------------------------*/
 
 #gameScore {
   position: absolute;
@@ -96,6 +105,7 @@ body {
   color: rgb(238, 243, 236);
 }
 
+/*--------------score board labels--------------------------------------------------------------------------*/
 .scoreBoardLabels {
   position: absolute;
   font-family: "Orbitron", sans-serif;
@@ -150,6 +160,7 @@ body {
   letter-spacing: 3px;
 }
 
+/*--------------score board boxes--------------------------------------------------------------------------*/
 .boxes {
   position: absolute;
   background-color: #0d0c0c9a; /* Orange color */
@@ -225,6 +236,7 @@ body {
   height: 30px;
 }
 
+/*--------------gate numbers--------------------------------------------------------------------------*/
 .gateNum {
   position: absolute;
 
@@ -301,15 +313,7 @@ body {
   background-color: #000000; /* Orange color */
 }
 
-/* Fixed 1980x1020 Canvas */
-/* #keyboard-canvas {
-            position: relative;
-            width: 1980px;
-            height: 1020px;
-            background-color: #1a1a1a;
-            margin: 0 auto;
-            overflow: hidden;
-        } */
+/*------------------------------------keyboard styling------------------------------------------*/
 
 /* Global Button Styling */
 button {
@@ -423,33 +427,10 @@ button:active {
   transform: translateY(3px);
   box-shadow: 0 0 15px rgba(255, 255, 0, 0.6);
 }
-/* background-color: rgba(255, 165, 0, 0.8); Highlight color */
-/* box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5); Pressed effect */
-/* transform: scale(0.95); Shrink slightly */
-
-/* Style the main dialog container */
-
-#gameOverImage {
-  position: absolute;
-  top: 300px;
-  left: 660px;
-  height: 450px;
-  width: 600px;
-  border: none;
-  border-radius: 15px;
-  box-shadow: 0 4px 12px rgba(101, 246, 110, 0.1);
-  padding: 0px;
-  background-color: #f52a2a;
-  color: white;
-  opacity: 0;
-  transform: scale(0);
-  transform-origin: 50% 50%;
-  pointer-events: none;
-}
 
 #strike1Image {
   position: absolute;
-  top: 110px;
+  top: 80px;
   left: 888px;
   height: 50px;
   width: 50px;
@@ -468,7 +449,7 @@ button:active {
 
 #strike2Image {
   position: absolute;
-  top: 110px;
+  top: 80px;
   left: 932px;
   height: 50px;
   width: 50px;
@@ -487,7 +468,7 @@ button:active {
 
 #strike3Image {
   position: absolute;
-  top: 110px;
+  top: 80px;
   left: 976px;
   height: 50px;
   width: 50px;
@@ -504,26 +485,44 @@ button:active {
   z-index: 3;
 }
 
+/*--------------duck head graphic decoration score board --------------------------------------------------*/
 #duckHeadSBoard {
   position: absolute;
-  top: 170px;
-  left: 410px;
+  top: 20px;
+  left: 300px;
   height: 100px;
   width: 100px;
 
   z-index: 3;
 }
-
+/*--------------running type logo decoration score board --------------------------------------------------*/
 #typeBoard {
   position: absolute;
-  top: 175px;
-  left: 520px;
-  height: 80 * 0.9px;
-  width: 220 * 0.9px;
+  top: 20px;
+  left: 400px;
+  height: 100px;
+  width: 290px;
 
-  z-index: 3;
+  z-index: 1;
 }
-
+/*--------------game over image and play again button--------------------------------------------------*/
+#gameOverImage {
+  position: absolute;
+  top: 300px;
+  left: 660px;
+  height: 450px;
+  width: 600px;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(101, 246, 110, 0.1);
+  padding: 0px;
+  background-color: #f52a2a;
+  color: white;
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
 #playAgainButton {
   position: absolute;
 

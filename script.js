@@ -678,8 +678,9 @@ function drawStaticElements() {
     ctx.drawImage(bridgeLeft, 247, 470, 215, 215*0.951742); // aspect 0.951742
     ctx.drawImage(bridgeRight, 1629, 223, 195, 195*0.951742); // aspect 0.951742
     
-    ctx.drawImage(scoreBoardBck, 380, 0, 250*2.9, 100*2.9); //scoreboard background
-    
+    //ctx.drawImage(scoreBoardBck, 380, 0, 250*2.9, 100*2.9); //scoreboard background
+     //ctx.drawImage(scoreBoardBck, 440, 360, 200, 140); //hi score background
+
     gateL.drawGate();
     gateLC.drawGate();
     gateRC.drawGate();
@@ -730,7 +731,7 @@ function animate() {
 
 // setup background
 const background = new Image();
-background.src = "assetts/test_background.png";
+background.src = "assetts/test_background3.png"; // background base layer
 
 //setup left bridge
 const bridgeLeft = new Image();
