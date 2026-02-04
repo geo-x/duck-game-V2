@@ -522,9 +522,11 @@ button:active {
   transform: scale(0);
   transform-origin: 50% 50%;
   pointer-events: none;
+  z-index: 12;
 }
 #playAgainButton {
   position: absolute;
+  z-index: 13;
 
   /* Position it at the very top-left corner of its parent */
   top: 650px;
@@ -547,11 +549,27 @@ button:active {
   pointer-events: none;
 }
 /*------------------------------------volume slider styling------------------------------------------*/
-.main-container {
+.musicSlider {
   position: absolute;
   top: 400px;
   left: 1170px;
-  width: 150px;
+}
+
+.musicSlider svg {
+  position: relative;
+  z-index: 1;
+}
+
+.field {
+  position: relative;
+  z-index: 10;
+}
+
+.field input[type="range"] {
+  pointer-events: auto;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
 }
 
 .hidden {

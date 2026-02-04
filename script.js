@@ -1092,9 +1092,9 @@ function handleCollision(collisionX, collisionY,color) {
     handleCollisionEffect(collisionX, collisionY,color);
 }
 
-/*---------------------------------------volume slider-----------------------------------------*/
+/*---------------------------------------volume slider volumeMusic-----------------------------------------*/
 
-const input = document.querySelector('input');
+const input = document.getElementById('volumeMusic');
 const svg = document.querySelector('svg');
 const alls = Array.from(document.querySelectorAll('.low, .medium, .high, .mute'));
 let lastLevel = 50; // Remember the last non-zero level
@@ -1125,8 +1125,9 @@ input.addEventListener('input', (e) => {
 });
 
 svg.addEventListener('click', () => {
-  input.value = input.value === '0' ? lastLevel : 0;
-  updateVolDisplay(input.value);
+  const val = parseInt(input.value);
+  input.value = val === 0 ? lastLevel : 0;
+  updateVolDisplay(parseInt(input.value));
 });
 
 updateVolDisplay(input.value);
