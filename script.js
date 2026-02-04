@@ -97,6 +97,23 @@ if (window.gsap) {
 }
 
 /*---------------------------------------------sounds-------------------------------------------------*/
+
+/*-------------music-----------------------------------------------------------------------------------*/
+const musicLoop1 = new Howl({ 
+  src:['sounds/music/ambiduckstrous loop1.mp3'], 
+  volume: 0.5, 
+  loop: true,   
+});  
+const musicLoop2 = new Howl({
+  src:['sounds/music/ambiduckstrous loop2.mp3'],
+  volume: 0.5,  
+});  
+
+//musicLoop1.play();
+
+
+
+/*-----------SFX-------------------------------------------------------------------------*/
 const gateHitSound = new Howl({ 
   src:['sounds/SFX/sfx_duck_trap1.mp3'], 
   volume: 0.5,    
@@ -135,6 +152,11 @@ const pop5 = new Howl({
   src:['sounds/SFX/sfx_duck_mouthpop_5.mp3'],
   volume: 0.5,
 });
+
+
+/*---------------------------------------------sound groups for slider control-------------------------------------------*/
+const musicGroup = [musicLoop1, musicLoop2];
+const sfxGroup = [gateHitSound, gameOverSound, playAgain, pop1, pop2, pop3, pop4, pop5];
 
 /*---------------------------------------------pop sound cycling function-------------------------------------------*/
 const popSounds = [pop1, pop2, pop3, pop4, pop5];
@@ -231,7 +253,9 @@ function replay() {
     inn2Score.textContent = String(0).padStart(4, '0');
     inn3Score.textContent = String(0).padStart(4, '0');
 
-  playAgain.play();                                         //play sound
+  playAgain.play(); 
+  // musicLoop1.stop();                                 //stop music
+  // musicLoop1.play();                                        //play sound
   
   console.log(`xxxxxxxxxxx Hi Score is now: ${hiScore}`);
   console.log(`xxxxxxxxxxxGame restarted. Score: ${score}, Strikes: ${strikes}, Inning: ${inning}`);
@@ -665,7 +689,7 @@ function checkCollisions(duck, index) {
 
         
          gameOverSound.play(); //test sound
-
+          musicLoop1.fade(1, 0, 3000)
           
           
           isRunning = false;                     // Stop the game loop
@@ -1141,42 +1165,67 @@ function handleCollision(collisionX, collisionY,color) {
     handleCollisionEffect(collisionX, collisionY,color);
 }
 
-/*---------------------------------------volume slider volumeMusic-----------------------------------------*/
+/*---------------------------------------volume slider logic -----------------------------------------*/
 
-const input = document.getElementById('volumeMusic');
-const svg = document.querySelector('svg');
-const alls = Array.from(document.querySelectorAll('.low, .medium, .high, .mute'));
-let lastLevel = 50; // Remember the last non-zero level
+// Refactored to support multiple sliders with Howler group control
+function createVolumeSlider(inputId, howlGroup = null) {
+  const input = document.getElementById(inputId);
+  const container = input.closest('.musicSlider');
+  const svg = container.querySelector('svg');
+  const alls = Array.from(container.querySelectorAll('.low, .medium, .high, .mute'));
+  let lastLevel = 50;
 
-function updateVolDisplay(val) {
-  alls.forEach(elem => elem.classList.add('hidden'));
-  
-  if (val === 0) {
-    alls[3].classList.remove('hidden'); // Show mute icon
-  } else {
-    const level = val >= 70 ? 3 : (val >= 30 ? 2 : 1);
-    for (let i = 0; i < level; i++) {
-      alls[i].classList.remove('hidden');
+  function updateVolDisplay(val) {
+    alls.forEach(elem => elem.classList.add('hidden'));
+    
+    if (val === 0) {
+      alls[3].classList.remove('hidden'); // Show mute icon
+    } else {
+      const level = val >= 70 ? 3 : (val >= 30 ? 2 : 1);
+      for (let i = 0; i < level; i++) {
+        alls[i].classList.remove('hidden');
+      }
     }
+    
+    const normalizedVol = val / 100;
+    
+    // Update Howler group if provided
+    if (howlGroup) {
+      howlGroup.forEach(sound => sound.volume(normalizedVol));
+    }
+    
+    console.log(`${inputId} Volume: ${val}`);
+    
+    // Return the normalized volume for Howler (0.0 to 1.0)
+    return normalizedVol;
   }
-  
-  console.log(`Volume: ${val}`);
-  // TODO: Update Howler volume here
-  // Howler.volume(val / 100);
+
+  input.addEventListener('input', (e) => {
+    const val = parseInt(e.target.value);
+    if (val > 0) {
+      lastLevel = val;
+    }
+    updateVolDisplay(val);
+  });
+
+  svg.addEventListener('click', () => {
+    const val = parseInt(input.value);
+    input.value = val === 0 ? lastLevel : 0;
+    updateVolDisplay(parseInt(input.value));
+  });
+
+  updateVolDisplay(input.value);
+
+  // Return API to get/set volume
+  return {
+    getValue: () => parseInt(input.value) / 100,
+    setValue: (val) => {
+      input.value = Math.round(val * 100);
+      updateVolDisplay(input.value);
+    }
+  };
 }
 
-input.addEventListener('input', (e) => {
-  const val = parseInt(e.target.value);
-  if (val > 0) {
-    lastLevel = val; // Only update if not zero
-  }
-  updateVolDisplay(val);
-});
-
-svg.addEventListener('click', () => {
-  const val = parseInt(input.value);
-  input.value = val === 0 ? lastLevel : 0;
-  updateVolDisplay(parseInt(input.value));
-});
-
-updateVolDisplay(input.value);
+// Create sliders with their respective Howler groups
+const musicVolumeSlider = createVolumeSlider('volumeMusic', musicGroup);
+const sfxVolumeSlider = createVolumeSlider('volumeSFX', sfxGroup);
