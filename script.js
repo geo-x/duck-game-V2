@@ -98,14 +98,59 @@ if (window.gsap) {
 
 /*---------------------------------------------sounds-------------------------------------------------*/
 const gateHitSound = new Howl({ 
-  src:['sounds/sfx_duck_trap1.mp3'], 
-  volume: 0.0,    
+  src:['sounds/SFX/sfx_duck_trap1.mp3'], 
+  volume: 0.5,    
 });    
 
 const gameOverSound = new Howl({
-  src:['sounds/kitchen-timer.wav'], 
-  volume: 0.0,    
+  src:['sounds/SFX/kitchen-timer.wav'], 
+  volume: 0.5,    
 });
+
+const playAgain = new Howl({
+  src:['sounds/SFX/sfx_duck_quack1.mp3'], 
+  volume: 0.5,    
+});
+
+const pop1 = new Howl({
+  src:['sounds/SFX/sfx_duck_mouthpop_1.mp3'], 
+  volume: 0.5,    
+});
+
+const pop2 = new Howl({ 
+  src:['sounds/SFX/sfx_duck_mouthpop_2.mp3'], 
+  volume: 0.5,    
+});   
+
+const pop3 = new Howl({
+  src:['sounds/SFX/sfx_duck_mouthpop_3.mp3'], 
+  volume: 0.5,    
+});
+
+const pop4 = new Howl({   
+  src:['sounds/SFX/sfx_duck_mouthpop_4.mp3'],
+  volume: 0.5,
+});
+const pop5 = new Howl({
+  src:['sounds/SFX/sfx_duck_mouthpop_5.mp3'],
+  volume: 0.5,
+});
+
+/*---------------------------------------------pop sound cycling function-------------------------------------------*/
+const popSounds = [pop1, pop2, pop3, pop4, pop5];
+let currentIndex = 0;
+
+function playCycledPopSound() {
+    // 1. Create the audio object
+    const currentPopSound = popSounds[currentIndex];
+    
+    // 2. Play the sound
+    currentPopSound.play();
+    
+    // 3. Increment the index and cycle back to 0 if it reaches 5
+    currentIndex = (currentIndex + 1) % popSounds.length;
+}
+
 
 
 
@@ -185,6 +230,8 @@ function replay() {
     inn1Score.textContent = String(0).padStart(4, '0'); //reset inning score displays
     inn2Score.textContent = String(0).padStart(4, '0');
     inn3Score.textContent = String(0).padStart(4, '0');
+
+  playAgain.play();                                         //play sound
   
   console.log(`xxxxxxxxxxx Hi Score is now: ${hiScore}`);
   console.log(`xxxxxxxxxxxGame restarted. Score: ${score}, Strikes: ${strikes}, Inning: ${inning}`);
@@ -499,6 +546,8 @@ function checkCollisions(duck, index) {
         score += pointsEarned;
         console.log(`✅ SUCCESS! ${duck.color} duck passed through ${collidedGate.color} gate. Score +${pointsEarned}. Total: ${score}`);
         console.log(`Innings ${inning} - Score: ${score}`);
+
+        playCycledPopSound();
         // DON'T remove - let duck continue until off screen
 
         //update scoreboard ///////////////////////////////////////////////////////////////////////////////////

@@ -259,12 +259,12 @@ body {
 #K2 {
   /* Position it at the very top-left corner of its parent */
   top: 990px;
-  left: 48px;
+  left: 68px;
 }
 #K3 {
   /* Position it at the very top-left corner of its parent */
   top: 990px;
-  left: 1790px;
+  left: 1770px;
 }
 #K4 {
   /* Position it at the very top-left corner of its parent */
@@ -385,15 +385,15 @@ button:active {
 }
 #key-z {
   top: 980px;
-  left: 105px;
+  left: 125px;
 } /* Row 2 (Staggered) */
 #key-x {
   top: 980px;
-  left: 185px;
+  left: 205px;
 }
 #key-c {
   top: 980px;
-  left: 265px;
+  left: 285px;
 }
 
 /* --- Right Side Layout (,./L;') --- */
@@ -411,15 +411,15 @@ button:active {
 }
 #key-comma {
   top: 980px;
-  left: 1570px;
+  left: 1550px;
 } /* Row 2 (Staggered) */
 #key-period {
   top: 980px;
-  left: 1650px;
+  left: 1630px;
 }
 #key-slash {
   top: 980px;
-  left: 1730px;
+  left: 1710px;
 }
 
 .active {
@@ -549,10 +549,22 @@ button:active {
   pointer-events: none;
 }
 /*------------------------------------volume slider styling------------------------------------------*/
-.musicSlider {
+/* .musicSlider {
   position: absolute;
-  top: 400px;
-  left: 1170px;
+  top: 390px;
+  left: 1250px;
+} */
+
+.music-pos {
+  position: absolute;
+  top: 390px;
+  left: 1250px;
+}
+
+.sfx-pos {
+  position: absolute;
+  top: 340px;
+  left: 1250px;
 }
 
 .musicSlider svg {
@@ -570,6 +582,7 @@ button:active {
   cursor: pointer;
   position: relative;
   z-index: 10;
+  width: 100px; /* Adjust this value to your preferred width */
 }
 
 .hidden {
