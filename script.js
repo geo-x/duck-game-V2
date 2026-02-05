@@ -178,14 +178,40 @@ function playCycledPopSound() {
 
 //pause button//////////////////////////////////////////////////
 let isRunning = true;
-//const element = document.getElementById("myElement");
+const pauseButton = document.getElementById('pauseButton');
+const globalMuteButton = document.getElementById('globalMute');
+let isMuted = false;
 
 function togglePause() {
-    isRunning = !isRunning; // Toggle the state
-    if (isRunning) {
-        // If unpaused, restart the loop
-        requestAnimationFrame(animate); 
-    }
+  isRunning = !isRunning; // Toggle the state
+  
+  // Update button appearance
+  if (isRunning) {
+    pauseButton.classList.remove('paused');
+    pauseButton.classList.add('running');
+    pauseButton.textContent = 'PAUSE';
+    // If unpaused, restart the loop
+    requestAnimationFrame(animate);
+  } else {
+    pauseButton.classList.remove('running');
+    pauseButton.classList.add('paused');
+    pauseButton.textContent = 'RESUME';
+  }
+}
+
+function toggleGlobalMute() {
+  isMuted = !isMuted;
+  Howler.mute(isMuted);
+
+  if (isMuted) {
+    globalMuteButton.classList.remove('unmuted');
+    globalMuteButton.classList.add('muted');
+    globalMuteButton.textContent = 'UNMUTE ALL';
+  } else {
+    globalMuteButton.classList.remove('muted');
+    globalMuteButton.classList.add('unmuted');
+    globalMuteButton.textContent = 'MUTE ALL';
+  }
 }
 
 
@@ -266,6 +292,11 @@ function replay() {
 
 document.getElementById("pauseButton").addEventListener("click", togglePause);
 document.getElementById("playAgainButton").addEventListener("click", replay);
+document.getElementById("globalMute").addEventListener("click", toggleGlobalMute);
+
+// Initialize pause button styling on page load
+pauseButton.classList.add('running');
+globalMuteButton.classList.add('unmuted');
 
 /////////////////////////////////////////////////////////////////
 
@@ -813,7 +844,7 @@ function animate() {
 
 // setup background
 const background = new Image();
-background.src = "assetts/test_background3.png"; // background base layer
+background.src = "assetts/test_background4.png"; // background base layer
 
 //setup left bridge
 const bridgeLeft = new Image();

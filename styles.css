@@ -32,20 +32,63 @@ body {
   position: absolute;
 
   /* Position it at the very top-left corner of its parent */
-  top: 50px;
-  left: 1375px;
-
-  width: 80px; /* Example size for the child div */
-  height: 30px;
-  background-color: #ff440055; /* Orange color */
+  top: 370px;
+  left: 1250px;
+  width: 90px; /* Example size for the child div */
+  height: 20px;
+  border-color: #000000;
   font-size: 12px;
   font-weight: lighter;
-  color: white;
+  padding: 0px;
+  box-sizing: border-box; /* Ensures padding is included in width/height */
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+#pauseButton.running {
+  background-color: #31d031; /* Lime green */
+  color: #000000; /* Black text */
+}
+
+#pauseButton.paused {
+  background-color: #5a5a5a; /* Dulled gray */
+  color: #ccc6c6; /* Dulled text */
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+#globalMute {
+  top: 470px;
+  left: 1250px;
+
+  width: 90px; /* Example size for the child div */
+  height: 20px;
+  border-color: #000000;
+  font-size: 12px;
+  font-weight: lighter;
   padding: 0px;
   box-sizing: border-box; /* Ensures padding is included in width/height */
   text-align: center;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+#globalMute.unmuted {
+  background-color: #31d031; /* Lime green */
+  color: #000000; /* Black text */
+}
+
+#globalMute.muted {
+  background-color: #5a5a5a; /* Dulled gray */
+  color: #ccc6c6; /* Dulled text */
 }
 
 /*--------------score board group transforms except for strikes which are gsap controlled----------------------*/
@@ -557,13 +600,13 @@ button:active {
 
 .music-pos {
   position: absolute;
-  top: 390px;
+  top: 330px;
   left: 1250px;
 }
 
 .sfx-pos {
   position: absolute;
-  top: 340px;
+  top: 360px;
   left: 1250px;
 }
 
