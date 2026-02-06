@@ -190,12 +190,16 @@ function togglePause() {
     pauseButton.classList.remove('paused');
     pauseButton.classList.add('running');
     pauseButton.textContent = 'PAUSE';
+    // Restart spawn interval when resuming
+    spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
     // If unpaused, restart the loop
     requestAnimationFrame(animate);
   } else {
     pauseButton.classList.remove('running');
     pauseButton.classList.add('paused');
     pauseButton.textContent = 'RESUME';
+    // Clear spawn interval when pausing to prevent invisible duck spawning
+    clearInterval(spawnIntervalId);
   }
 }
 
@@ -740,6 +744,8 @@ let spawnIntervalId = null;
 
 // Helper function to spawn a single duck
 function spawnOneDuck() {
+
+  console.log('Spawning a new duck from spawnOneDuck function'); 
   const colors = ['red', 'lime', 'blue', 'black'];
   const randomIndex = Math.floor(Math.random() * colors.length);
   const randomColor = colors[randomIndex];

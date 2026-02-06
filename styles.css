@@ -48,6 +48,26 @@ body {
     color 0.3s ease;
 }
 
+#musicSliderLabel {
+  position: absolute;
+  top: 435px;
+  left: 1155px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #000000;
+  text-align: center;
+}
+
+#sfxSliderLabel {
+  position: absolute;
+  top: 465px;
+  left: 1175px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #000000;
+  text-align: center;
+}
+
 #pauseButton.running {
   background-color: #31d031; /* Lime green */
   color: #000000; /* Black text */
