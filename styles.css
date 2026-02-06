@@ -111,24 +111,134 @@ body {
   color: #ccc6c6; /* Dulled text */
 }
 
-/*--------------score board group transforms except for strikes which are gsap controlled----------------------*/
+/*--------------score board group transforms right side display except for strikes which are gsap controlled----------------------*/
 .mainNumbers {
   position: absolute;
   font-family: "DSEG7 Modern Mini", sans-serif;
 }
+
 .mainNumbers,
 .scoreBoardLabels,
 .boxes,
 .duckHead {
   transform: translateY(-30px);
 }
-
+/*--------------Hi Score transforms ----------------------*/
 #hiScoreLabel,
 #hiScoreBox,
 #gameHiScore {
   transform: translateX(-80px) translateY(70px);
 }
 
+/*--------------leader board group transforms left side display----------------------*/
+
+#leaderBoardLabel,
+#leaderLevelLabel,
+#leaderBoardContainer,
+#leaderBoardContainerSm,
+#leaderGameLevel,
+#leaderGameNumber,
+#leaderLevelBox {
+  transform: translateX(-0px) translateY(40px);
+}
+
+#playerLabel {
+  position: absolute;
+  top: 150px;
+  left: 410px;
+  font-size: 18px;
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+  letter-spacing: 4px;
+}
+
+#playerNameBox {
+  position: absolute;
+  top: 175px;
+  left: 410px;
+  width: 250px;
+  height: 30px;
+  background-color: #0000009a; /* Orange color */ /*#9b90909a;*/
+  padding: 10px;
+  box-sizing: border-box; /* Ensures padding is included in width/height */
+  text-align: center;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#playerName {
+  position: absolute;
+  top: 175px;
+  left: 470px;
+  font-size: 22px;
+  font-weight: bold;
+  color: rgb(226, 216, 216);
+  letter-spacing: 4px;
+}
+
+#leaderBoardLabel {
+  position: absolute;
+  top: 235px;
+  left: 440px;
+  font-size: 16px;
+  font-weight: bold;
+  color: rgb(247, 241, 241);
+  letter-spacing: 4px;
+}
+
+#leaderLevelLabel {
+  position: absolute;
+  top: 270px;
+  left: 432px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(1, 1, 1);
+  letter-spacing: 4px;
+}
+
+#leaderBoardContainer {
+  position: absolute;
+  top: 230px;
+  left: 410px;
+  width: 250px;
+  height: 200px;
+  background-color: #aba8a89a; /* Orange color */ /*#9b90909a;*/
+  padding: 10px;
+  box-sizing: border-box; /* Ensures padding is included in width/height */
+  text-align: center;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#leaderBoardContainerSm {
+  position: absolute;
+  top: 230px;
+  left: 410px;
+  width: 250px;
+  height: 30px;
+  background-color: #0000009a; /* Orange color */ /*#9b90909a;*/
+  padding: 10px;
+  box-sizing: border-box; /* Ensures padding is included in width/height */
+  text-align: center;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#leaderGameLevel {
+  position: absolute;
+  top: 270px;
+  left: 600px;
+  font-size: 80px;
+  color: rgb(0, 0, 0);
+}
+
+#leaderGameNumber {
+  position: absolute;
+  top: 265px;
+  left: 600px;
+  font-size: 26px;
+  color: rgb(255, 255, 255);
+}
 /*--------------score board numbers--------------------------------------------------------------------------*/
 
 #gameScore {
@@ -140,8 +250,8 @@ body {
 }
 #gameHiScore {
   position: absolute;
-  top: 72px;
-  left: 622px;
+  top: 140px;
+  left: 642px;
   font-size: 26px;
   color: rgb(238, 243, 236);
 }
@@ -187,7 +297,7 @@ body {
 
 #hiScoreLabel {
   position: absolute;
-  top: 80px;
+  top: 145px;
   left: 460px;
   font-size: 18px;
 }
@@ -244,8 +354,8 @@ body {
 
 #hiScoreBox {
   position: absolute;
-  top: 65px;
-  left: 600px;
+  top: 135px;
+  left: 620px;
   width: 120px;
   height: 40px;
 }
@@ -299,6 +409,13 @@ body {
   height: 30px;
 }
 
+#leaderLevelBox {
+  position: absolute;
+  top: 265px;
+  left: 600px;
+  width: 30px;
+  height: 30px;
+}
 /*--------------gate numbers--------------------------------------------------------------------------*/
 .gateNum {
   position: absolute;
