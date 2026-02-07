@@ -169,13 +169,13 @@ body {
 #playerName {
   position: absolute;
   top: 175px;
-  left: 470px;
+  left: 465px;
   font-size: 22px;
   font-weight: bold;
   color: rgb(226, 216, 216);
   letter-spacing: 4px;
 }
-
+/*--------------leader board labels and boxes----------------------*/
 #leaderBoardLabel {
   position: absolute;
   top: 235px;
@@ -188,7 +188,7 @@ body {
 
 #leaderLevelLabel {
   position: absolute;
-  top: 270px;
+  top: 443px;
   left: 432px;
   font-size: 15px;
   font-weight: bold;
@@ -226,19 +226,132 @@ body {
 
 #leaderGameLevel {
   position: absolute;
-  top: 270px;
-  left: 600px;
+  top: 495px;
+  left: 610px;
   font-size: 80px;
   color: rgb(0, 0, 0);
 }
 
+#leaderLevelBox {
+  position: absolute;
+  top: 438px;
+  left: 590px;
+  width: 30px;
+  height: 30px;
+}
+
 #leaderGameNumber {
   position: absolute;
-  top: 265px;
-  left: 600px;
+  top: 438px;
+  left: 590px;
   font-size: 26px;
   color: rgb(255, 255, 255);
 }
+
+#leaderPlayerLabel {
+  position: absolute;
+  top: 335px;
+  left: 460px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(1, 1, 1);
+  letter-spacing: 4px;
+}
+
+#leaderScoreLabel {
+  position: absolute;
+  top: 335px;
+  left: 570px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(1, 1, 1);
+  letter-spacing: 4px;
+}
+
+#leaderRank1Box {
+  position: absolute;
+  top: 360px;
+  left: 575px;
+  width: 70px;
+  height: 22px;
+}
+#leaderRank2Box {
+  position: absolute;
+  top: 388px;
+  left: 575px;
+  width: 70px;
+  height: 22px;
+}
+#leaderRank3Box {
+  position: absolute;
+  top: 416px;
+  left: 575px;
+  width: 70px;
+  height: 22px;
+}
+#leaderRank4Box {
+  position: absolute;
+  top: 444px;
+  left: 575px;
+  width: 70px;
+  height: 22px;
+}
+#leaderRank5Box {
+  position: absolute;
+  top: 472px;
+  left: 575px;
+  width: 70px;
+  height: 22px;
+}
+
+#leader1PlayerName {
+  position: absolute;
+  top: 360px;
+  left: 450px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(1, 1, 1);
+  letter-spacing: 4px;
+}
+#leader2PlayerName {
+  position: absolute;
+  top: 388px;
+  left: 450px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(1, 1, 1);
+  letter-spacing: 4px;
+}
+
+#leader3PlayerName {
+  position: absolute;
+  top: 416px;
+  left: 450px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(1, 1, 1);
+  letter-spacing: 4px;
+}
+#leader4PlayerName {
+  position: absolute;
+  top: 444px;
+  left: 450px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(1, 1, 1);
+  letter-spacing: 4px;
+}
+
+#leader5PlayerName {
+  position: absolute;
+  top: 472px;
+  left: 450px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(1, 1, 1);
+  letter-spacing: 4px;
+}
+
 /*--------------score board numbers--------------------------------------------------------------------------*/
 
 #gameScore {
@@ -276,6 +389,56 @@ body {
   left: 952px;
   font-size: 20px;
   color: rgb(238, 243, 236);
+}
+
+#leader1ScoreNum {
+  position: absolute;
+  top: 363px;
+  left: 580px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+  letter-spacing: 4px;
+}
+
+#leader2ScoreNum {
+  position: absolute;
+  top: 391px;
+  left: 580px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+  letter-spacing: 4px;
+}
+
+#leader3ScoreNum {
+  position: absolute;
+  top: 419px;
+  left: 580px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+  letter-spacing: 4px;
+}
+
+#leader4ScoreNum {
+  position: absolute;
+  top: 447px;
+  left: 580px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+  letter-spacing: 4px;
+}
+
+#leader5ScoreNum {
+  position: absolute;
+  top: 475px;
+  left: 580px;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+  letter-spacing: 4px;
 }
 
 /*--------------score board labels--------------------------------------------------------------------------*/
@@ -409,13 +572,6 @@ body {
   height: 30px;
 }
 
-#leaderLevelBox {
-  position: absolute;
-  top: 265px;
-  left: 600px;
-  width: 30px;
-  height: 30px;
-}
 /*--------------gate numbers--------------------------------------------------------------------------*/
 .gateNum {
   position: absolute;
