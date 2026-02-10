@@ -790,11 +790,13 @@ function changeSpawnSpeed(newSpeed) {
 
 
 
- 
+  
 function drawStaticElements() {
     // Draw bridges and gates (these stay on top of ducks)
     ctx.drawImage(bridgeLeft, 247, 470, 215, 215*0.951742); // aspect 0.951742
     ctx.drawImage(bridgeRight, 1629, 223, 195, 195*0.951742); // aspect 0.951742
+    
+  ctx.drawImage(level1Graphic, 720, 130, 100, 100); // level 1 graphic
     
     //ctx.drawImage(scoreBoardBck, 380, 0, 250*2.9, 100*2.9); //scoreboard background
      //ctx.drawImage(scoreBoardBck, 440, 360, 200, 140); //hi score background
@@ -802,7 +804,7 @@ function drawStaticElements() {
     gateL.drawGate();
     gateLC.drawGate();
     gateRC.drawGate();
-    gateR.drawGate();
+    gateR.drawGate(); 
 
     ctx.drawImage(gateGirder, 450,990,192,47); // girder gate 1
     ctx.drawImage(gateGirder, 715,990,192,47); //girder gate 2
@@ -845,11 +847,15 @@ function animate() {
     drawStaticElements();
 }
 
-//test for save
+
 
 // setup background
 const backgroundL1 = new Image();
-backgroundL1.src = "assets/test_background4.png"; // background base layer
+backgroundL1.src = "assets/test_backgroundL1.png"; // background base layer
+
+const backgroundL2 = new Image();
+backgroundL2.src = "assets/backgroundL2.png"; // background base layer
+
 
 //setup left bridge
 const bridgeLeft = new Image();
@@ -865,6 +871,18 @@ gateGirder.src ="assets/gate_girder.png";
 const scoreBoardBck = new Image();
 scoreBoardBck.src = "assets/scoreBoardBck.png";
 
+//level graphics
+const level1Graphic = new Image();
+level1Graphic.src = "assets/gameLevel1.png";
+
+const level2Graphic = new Image();
+level2Graphic.src = "assets/gameLevel2.png";
+
+const level3Graphic = new Image();
+level3Graphic.src = "assets/gameLevel3.png";
+
+const level4Graphic = new Image();
+level4Graphic.src = "assets/gameLevel4.png";
 
 
 
