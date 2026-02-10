@@ -322,14 +322,13 @@ globalMuteButton.classList.add('unmuted');
 
 
 
-
 ////////////////////////////////////////////////////////////////
 //URLs for the duck GIFs
 const duckImageUrls = {
-  red: 'assetts/red_duck_idle.png',
-  lime:'assetts/green_duck_idle.png',
-  blue:  'assetts/blue_duck_idle.png',
-  black: 'assetts/blk_duck_idle.png'
+  red: 'assets/red_duck_idle.png',
+  lime:'assets/green_duck_idle.png',
+  blue:  'assets/blue_duck_idle.png',
+  black: 'assets/blk_duck_idle.png'
 };
 // const duckTypes = [{
 //   id: 'red',
@@ -818,7 +817,7 @@ function animate() {
 
     requestAnimationFrame(animate);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(background, 0, 0, canvas.width, canvas.height);
+    ctx.drawImage(backgroundL1, 0, 0, canvas.width, canvas.height);
 
     // Draw all ducks first (bottom layer)
     for (let i = 0; i < duckArray.length; i++) {
@@ -846,25 +845,25 @@ function animate() {
     drawStaticElements();
 }
 
-
+//test for save
 
 // setup background
-const background = new Image();
-background.src = "assetts/test_background4.png"; // background base layer
+const backgroundL1 = new Image();
+backgroundL1.src = "assets/test_background4.png"; // background base layer
 
 //setup left bridge
 const bridgeLeft = new Image();
-bridgeLeft.src = "assetts/bridge left.png";
+bridgeLeft.src = "assets/bridge left.png";
 
 //setup right bridge
 const bridgeRight = new Image();
-bridgeRight.src = "assetts/bridge right.png";
+bridgeRight.src = "assets/bridge right.png";
 
 const gateGirder = new Image();
-gateGirder.src ="assetts/gate_girder.png";
+gateGirder.src ="assets/gate_girder.png";
 
 const scoreBoardBck = new Image();
-scoreBoardBck.src = "assetts/scoreBoardBck.png";
+scoreBoardBck.src = "assets/scoreBoardBck.png";
 
 
 
@@ -909,7 +908,7 @@ drawPath(pathR);
 drawPath(pathRCenter);
 
 // Draw initial state of bridges and gates before animation loop starts
-ctx.drawImage(background, 0, 0, canvas.width, canvas.height);
+ctx.drawImage(backgroundL1, 0, 0, canvas.width, canvas.height);
 drawStaticElements();
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////
