@@ -369,7 +369,13 @@ const svgPathData3 = rightPath.getAttribute("d");
 
 const rightCenterPath = document.getElementById('rightCenterPath');
 const svgPathData4 = rightCenterPath.getAttribute("d");
- 
+
+// Level 3 paths
+const leftToRightCross = document.getElementById('leftToRightCross');
+const svgPathData5 = leftToRightCross.getAttribute("d");
+
+const rightToLeftCross = document.getElementById('rightToLeftCross');
+const svgPathData6 = rightToLeftCross.getAttribute("d");
 
 
 var selectedSvg = svgPathData1;//set an initial value for first run
@@ -381,8 +387,9 @@ const pathLCenter = new Path2D(svgPathData2);
 const pathR = new Path2D(svgPathData3);
 const pathRCenter = new Path2D(svgPathData4);
 
-
-
+// Level 3 Path2D objects
+const pathLToRCross = new Path2D(svgPathData5);
+const pathRToLCross = new Path2D(svgPathData6);
 
 
 //Define SVG paths with numeric labels for convenience in randomizing and referencing
@@ -391,22 +398,32 @@ const paths = {
   2: svgPathData2,
   3: svgPathData3,
   4: svgPathData4,
+  5: svgPathData5,
+  6: svgPathData6,
 };
+
+// Declare currentLevel early so setRandomPath can access it
+let currentLevel = 1;
 
 /////////////////////////////////////////////////////////////////////
 function setRandomPath() {
-  // Get all keys (your numeric labels) from the paths object
-  const pathKeys = Object.keys(paths); // ['1', '2', '3', '4']
+  // Determine available paths based on current level
+  let availablePaths;
+  
+  if (currentLevel >= 3) {
+    // Level 3+: Use only the new crossing paths (5 and 6)
+    availablePaths = [5, 6];
+  } else {
+    // Level 1-2: Use original 4 paths
+    availablePaths = [1, 2, 3, 4];
+  }
 
-  // Generate a random index
-  const randomIndex = Math.floor(Math.random() * pathKeys.length+1);
+  // Generate a random index from available paths
+  const randomIndex = Math.floor(Math.random() * availablePaths.length);
+  const pathNumber = availablePaths[randomIndex];
 
-//console.log(`The random path number is: ${randomIndex}`);
-selectedSvg = paths[randomIndex];
-//console.log(selectedSvg);
-
-return selectedSvg;
-
+  selectedSvg = paths[pathNumber];
+  return selectedSvg;
 }
 
 ////////////////////////////////////////////////////////////////////
@@ -489,6 +506,12 @@ drawPath(pathLCenter);
 drawPath(pathR);
 drawPath(pathRCenter);
 
+// Draw Level 3 paths if at Level 3+
+if (currentLevel >= 3) {
+  drawPath(pathLToRCross);
+  drawPath(pathRToLCross);
+}
+
     }
   
     }// end of duck class definition
@@ -553,9 +576,9 @@ let inning3Score = 0;
  
   let hiScore = 0;
 
-  // Level system
-  let currentLevel = 1;
+  // Level system (currentLevel declared earlier with paths)
   let currentLevelGraphic = null;
+  let currentBackground = null; // Will be set after images load
   
   // Animation properties for level graphic
   const levelGraphicAnim = {
@@ -623,10 +646,8 @@ function checkCollisions(duck, index) {
         const pointsEarned = duck.color === 'black' ? 10 : 5;
         score += pointsEarned;
         
-        // Update hiScore if current score is higher
-        if (score > hiScore) {
-          hiScore = score;
-        }
+        // Update hiScore to match current score
+        hiScore = score;
         
         console.log(`✅ SUCCESS! ${duck.color} duck passed through ${collidedGate.color} gate. Score +${pointsEarned}. Total: ${score}`);
         console.log(`Innings ${inning} - Score: ${score}`);
@@ -639,7 +660,7 @@ function checkCollisions(duck, index) {
         const gameScore = document.getElementById('gameScore');
         gameScore.textContent = String(score).padStart(4, '0');
         
-        // Update hiScore display
+        // Update hiScore display (shows progress in current level)
         const gameHiScore = document.getElementById('gameHiScore');
         gameHiScore.textContent = String(hiScore).padStart(4, '0');
 
@@ -849,6 +870,12 @@ function transitionToLevel(newLevel) {
   // Get level config
   const config = levelConfig[newLevel];
   
+  // Swap background for Level 3+
+  if (newLevel >= 3) {
+    currentBackground = backgroundL2;
+    console.log('🌆 Background swapped to Level 2 background');
+  }
+  
   // Change spawn speed
   changeSpawnSpeed(config.spawnSpeed);
   
@@ -874,12 +901,15 @@ function transitionToLevel(newLevel) {
   // Play level-up sound (quack)
   playAgain.play();
   
-  // Reset hiScore for next level
+  // Reset score and hiScore for new level
+  score = 0;
   hiScore = 0;
+  const gameScore = document.getElementById('gameScore');
+  gameScore.textContent = String(0).padStart(4, '0');
   const gameHiScore = document.getElementById('gameHiScore');
   gameHiScore.textContent = String(0).padStart(4, '0');
   
-  console.log(`Level ${newLevel} started! Spawn speed: ${config.spawnSpeed}ms`);
+  console.log(`✅ Level ${newLevel} started! Spawn speed: ${config.spawnSpeed}ms`);
 }
 
 
@@ -931,7 +961,7 @@ function animate() {
 
     requestAnimationFrame(animate);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(backgroundL1, 0, 0, canvas.width, canvas.height);
+    ctx.drawImage(currentBackground, 0, 0, canvas.width, canvas.height);
 
     // Check for level up (continuous monitoring)
     checkLevelUp();
@@ -999,8 +1029,9 @@ level3Graphic.src = "assets/gameLevel3.png";
 const level4Graphic = new Image();
 level4Graphic.src = "assets/gameLevel4.png";
 
-// Set initial level graphic after all graphics are defined
+// Set initial level graphic and background after all graphics are defined
 currentLevelGraphic = level1Graphic;
+currentBackground = backgroundL1;
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
