@@ -4,56 +4,214 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blank Canvas</title>
-  <script type="module" crossorigin src="/assets/index-CzztL3my.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-Ct08H-ar.css">
+
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net">
+
+
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+
+   <link rel="icon" type="image/png" href="/assets/favicon-Bl2c8iKc.png"> 
+   <style>
+/* dseg7-modern-mini-latin-400-normal */
+@font-face {
+  font-family: 'DSEG7 Modern Mini';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/dseg7-modern-mini@latest/latin-400-normal.woff2) format('woff2'),
+       url(https://cdn.jsdelivr.net/fontsource/fonts/dseg7-modern-mini@latest/latin-400-normal.woff) format('woff');
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Orbitron:wght@400..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-CLV8kLgF.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DWX-VK9E.css">
 </head>
 <body>
    
     <div class="canvas container">
     <canvas id="canvas1"></canvas>
-<button id="pauseButton">PAUSE</button>
- <span id="gameScore">0000</span>
 
-<button id="K1" class="gateNum">1</button>
-<button id="K2" class="gateNum">2</button>
-<button id="K3" class="gateNum">3</button>
-<button id="K4" class="gateNum">4</button>
+<!-- music slider-------------------------------------------------->
+<div class="musicSlider music-pos">
+    
+        <svg style="transform: translate(-35px, 68px);" viewBox="0 0 62 62" xmlns="http://www.w3.org/2000/svg" width="70">
+            <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="transparent">
+                <path stroke-width="4" fill="white" d="M8 9H5v6h3l5 4V5L8 9z"></path>
+                <path d="M18.5 8a3.657 5 0 010 8" class="low hidden"></path>
+                <path d="M23 6a2.657 6.5 0 010 12" class="medium hidden"></path>
+                <path d="M27 3a3.5 9.1 0 010 18" class="high hidden"></path>
+                <path d="M20 9L26 15M26 9L20 15" class="mute hidden"></path>
+            </g>
+        </svg>
+        <div class="field">
+            <input type="range" id="volumeMusic" value="50">
+        </div>
+    
+</div>
+<div class = "scoreBoardLabels" id="musicSliderLabel"> MUSIC  </div>
+<!-- sfx slider --------------------------------------------------> 
 
-<button id="G1" class="gateNum">1</button>
-<button id="G2" class="gateNum">2</button>
-<button id="G3" class="gateNum">3</button>
-<button id="G4" class="gateNum">4</button>
+<div class="musicSlider sfx-pos">
+    
+        <svg style="transform: translate(-35px, 68px);" viewBox="0 0 62 62" xmlns="http://www.w3.org/2000/svg" width="70">
+            <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="transparent">
+                <path stroke-width="4" fill="white" d="M8 9H5v6h3l5 4V5L8 9z"></path>
+                <path d="M18.5 8a3.657 5 0 010 8" class="low hidden"></path>
+                <path d="M23 6a2.657 6.5 0 010 12" class="medium hidden"></path>
+                <path d="M27 3a3.5 9.1 0 010 18" class="high hidden"></path>
+                <path d="M20 9L26 15M26 9L20 15" class="mute hidden"></path>
+            </g>
+        </svg>
+        <div class="field">
+            <input type="range" id="volumeSFX" value="50">
+        </div>
+    
+</div>
+
+
+<div class = "scoreBoardLabels" id="sfxSliderLabel"> SFX </div>
+
+<!-- pauseButton --------------------------------------------------> 
+<button  id="pauseButton">PAUSE</button>
+
+
+<!-- globalMute button--------------------------------------------------> 
+
+
+<button id="globalMute">MUTE ALL</button>
+
+
+<!-- strike images-------------------------------------------------->
+
+
+<img class="duckHead" id="strike1Image" src="/assets/duck_head_strike-BQy5S_Hx.png" alt="X" >
+<img class="duckHead" id="strike2Image" src="/assets/duck_head_strike-BQy5S_Hx.png" alt="X" >
+<img class="duckHead" id="strike3Image" src="/assets/duck_head_strike-BQy5S_Hx.png" alt="X" >
+
+
+ <img class="popUpImage" id="gameOverImage" src="/assets/gameOver-epuNJO_b.png" alt="GAME OVER" >
+<button id="playAgainButton">PLAY AGAIN?</button>
+
+<img  class ="duckSBoard" id="duckHeadSBoard" src="/assets/duck_head_sboard-CMQpiSK-.png" alt="pic" >
+<img  class ="typeSBoard" id="typeBoard" src="/assets/type_logo-DygqEbGx.png" alt="logo" >
+
+
+
+
+
+<div class = "boxes" id="scoreBox">   </div>
+<div class = "mainNumbers" id="gameScore">0000</div>
+<div class ="scoreBoardLabels" id="scoreLabel">SCORE</div>
+
+<div class = "boxes" id="hiScoreBox">   </div>
+<div class = "mainNumbers" id="gameHiScore">0000</div>
+<div class ="scoreBoardLabels" id="hiScoreLabel">HI-SCORE</div>
+
+
+<div class = "boxes" id="strk1Box">   </div>
+<div class = "boxes" id="strk2Box">   </div>
+<div class = "boxes" id="strk3Box">   </div>
+<div class ="scoreBoardLabels" id="strikesLabel">STRIKES</div>
+
+<!------Player Label-------------------------------------------->
+<div class ="scoreBoardLabels" id="playerLabel">--PLAYER @ BAT--</div>
+<div class = "boxes" id="playerNameBox">   </div>
+<div class ="scoreBoardLabels" id="playerName">**********</div>
+
+
+
+<!-- leaderBoard --------------------------------------------------> 
+<div class = "boxes" id="leaderBoardContainer">   </div>
+<div class = "boxes" id="leaderBoardContainerSm">   </div>
+<div class ="scoreBoardLabels" id="leaderBoardLabel">LEADERBOARD</div>
+<div class ="scoreBoardLabels" id="leaderLevelLabel">GAME LEVEL</div>
+<div class ="scoreBoardLabels" id="leaderPlayerLabel">PLAYER</div>
+<div class ="scoreBoardLabels" id="leaderScoreLabel">SCORE</div>
+<div class = "boxes" id="leaderLevelBox">   </div>
+<div class = "mainNumbers" id="leaderGameNumber">1</div>
+
+<!-------------leader scores---------------------------------------->
+
+<div class ="boxes" id="leaderRank1Box">  </div>
+<div class ="boxes" id="leaderRank2Box">  </div>
+<div class ="boxes" id="leaderRank3Box">  </div>
+<div class ="boxes" id="leaderRank4Box">  </div>
+<div class ="boxes" id="leaderRank5Box">  </div>
+
+<div class ="scoreBoardLabels" id="leader1PlayerName">**********</div>
+<div class ="scoreBoardLabels" id="leader2PlayerName">**********</div>
+<div class ="scoreBoardLabels" id="leader3PlayerName">**********</div>
+<div class ="scoreBoardLabels" id="leader4PlayerName">**********</div>
+<div class ="scoreBoardLabels" id="leader5PlayerName">**********</div>
+
+<div class ="mainNumbers" id="leader1ScoreNum">0000 </div>
+<div class ="mainNumbers" id="leader2ScoreNum">0000 </div>
+<div class ="mainNumbers" id="leader3ScoreNum">0000 </div>
+<div class ="mainNumbers" id="leader4ScoreNum">0000 </div>
+<div class ="mainNumbers" id="leader5ScoreNum">0000 </div>
+
+
+<div class = "boxes" id="inn1Box">   </div>
+<div class = "boxes" id="inn2Box">   </div>
+<div class = "boxes" id="inn3Box">   </div>
+
+<div class ="mainNumbers" id="inn1Score">0000</div>
+<div class ="mainNumbers" id="inn2Score">0000</div>
+<div class ="mainNumbers" id="inn3Score">0000</div>
+
+
+<div class ="scoreBoardLabels" id="inn1Label">INN 1</div>
+<div class ="scoreBoardLabels" id="inn2Label">INN 2</div> 
+<div class ="scoreBoardLabels" id="inn3Label">INN 3</div> 
+
+
+<button class="gateNum" id="K1" >1</button>
+<button class="gateNum" id="K2" >2</button>
+<button class="gateNum" id="K3" >3</button>
+<button class="gateNum" id="K4" >4</button>
+
+<button class="gateNum" id="G1" >1</button>
+<button class="gateNum" id="G2" >2</button>
+<button class="gateNum" id="G3" >3</button>
+<button class="gateNum" id="G4" >4</button>
 
 
     <!-- Set 1: A, S, D -->
     <div class="radio-group" id="group-1">
       <button class="radio-button red" id="key-a" data-group="1" data-key="a">A</button>
-      <button class="radio-button green" id="key-s" data-group="1" data-key="s">S</button>
+      <button class="radio-button lime" id="key-s" data-group="1" data-key="s">S</button>
       <button class="radio-button blue" id="key-d" data-group="1" data-key="d">D</button>
     </div>
 
     <!-- Set 2: Z, X, C -->
     <div class="radio-group" id="group-2">
       <button class="radio-button red" id="key-z" data-group="2" data-key="z">Z</button>
-      <button class="radio-button green" id="key-x" data-group="2" data-key="x">X</button>
+      <button class="radio-button lime" id="key-x" data-group="2" data-key="x">X</button>
       <button class="radio-button blue" id="key-c" data-group="2" data-key="c">C</button>
     </div>
 
     <!-- Set 3: ,, ., / -->
     <div class="radio-group" id="group-3">
       <button class="radio-button red" id="key-comma" data-group="3" data-key=",">,</button>
-      <button class="radio-button green" id="key-period" data-group="3" data-key=".">.</button>
+      <button class="radio-button lime" id="key-period" data-group="3" data-key=".">.</button>
       <button class="radio-button blue" id="key-slash" data-group="3" data-key="/">/</button>
     </div>
 
     <!-- Set 4: L, ;, ' -->
     <div class="radio-group" id="group-4">
       <button class="radio-button red" id="key-l" data-group="4" data-key="l">L</button>
-      <button class="radio-button green" id="key-semicolon" data-group="4" data-key=";">;</button>
+      <button class="radio-button lime" id="key-semicolon" data-group="4" data-key=";">;</button>
       <button class="radio-button blue" id="key-quote" data-group="4" data-key="'">'</button>
     </div>
 
     </div>
+
+
+
+
 
 <div id="svg-container" style="display: none;">
 <svg >
@@ -68,6 +226,11 @@
 
     <path id="rightCenterPath" d="M2002.364 46.71s-382.46-35.446-354.234 132.037c16.315 96.806 77.276 105.582 87.36 205.584 22.02 218.347-556.601 
     127.491-607.144 312.815-49.29 180.728-11.66 420.45-11.66 420.45"/>
+    <!----------------------------------------------level 3 paths--------------------------------------------->
+    <path id="leftToRightCross" d="M-69.708 25.756c401.588 85.874 337.456 205.28 335.173 273.108-2.55 75.747 10.21 165.59 63.184 243.421 87.36 128.352 402.67 151.795 541.009 190.398 83.4 23.271 156.654 84.519 212.807 153.546 26.108 32.092 36.225 76.602 36.67 113.088.443 36.487 10.093 80.683 10.093 80.683"/>
+
+     <path id="rightToLeftCross" d="M2002.364 46.71s-382.46-35.446-354.234 132.037c16.315 96.806 77.276 105.582 87.36 205.584 22.02 218.347-464.579 170.43-632.317 264.042C958.169 729.297 935.438 792.03 861.348 886.84c-30.63 39.196-40.742 71.711-52.636 111.734-11.894 40.024-6.69 108.007-6.69 108.007"/>
+
     
 </svg>
 
@@ -80,7 +243,10 @@
  
 
     
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.5.1/gsap.min.js" 
+integrity="sha512-IQLehpLoVS4fNzl7IfH8Iowfm5+RiMGtHykgZJl9AWMgqx0AmJ6cRWcB+GaGVtIsnC4voMfm8f2vwtY+6oPjpQ==" 
+crossorigin="anonymous" referrerpolicy="no-referrer">
+</script>
 
 
 </body>

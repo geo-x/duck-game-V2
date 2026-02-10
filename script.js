@@ -553,6 +553,26 @@ let inning3Score = 0;
  
   let hiScore = 0;
 
+  // Level system
+  let currentLevel = 1;
+  let currentLevelGraphic = null;
+  
+  // Animation properties for level graphic
+  const levelGraphicAnim = {
+    scale: 1,
+    opacity: 1
+  };
+
+  // Level configuration object
+  const levelConfig = {
+    1: { threshold: 50, spawnSpeed: 3000 },
+    2: { threshold: 50, spawnSpeed: 1500 },
+    3: { threshold: 50, spawnSpeed: 2000 },
+    4: { threshold: Infinity, spawnSpeed: 1000 }
+  };
+
+
+
 
 
 
@@ -602,6 +622,12 @@ function checkCollisions(duck, index) {
         // SUCCESS! Colors match - continue off screen, don't remove yet
         const pointsEarned = duck.color === 'black' ? 10 : 5;
         score += pointsEarned;
+        
+        // Update hiScore if current score is higher
+        if (score > hiScore) {
+          hiScore = score;
+        }
+        
         console.log(`✅ SUCCESS! ${duck.color} duck passed through ${collidedGate.color} gate. Score +${pointsEarned}. Total: ${score}`);
         console.log(`Innings ${inning} - Score: ${score}`);
 
@@ -612,6 +638,10 @@ function checkCollisions(duck, index) {
 
         const gameScore = document.getElementById('gameScore');
         gameScore.textContent = String(score).padStart(4, '0');
+        
+        // Update hiScore display
+        const gameHiScore = document.getElementById('gameHiScore');
+        gameHiScore.textContent = String(hiScore).padStart(4, '0');
 
         
       
@@ -779,6 +809,79 @@ function changeSpawnSpeed(newSpeed) {
   console.log(`Spawn speed changed to ${newSpeed}ms`);
 }
 
+// Check if hiScore threshold met for level up
+function checkLevelUp() {
+  if (currentLevel < 4) {
+    const currentConfig = levelConfig[currentLevel];
+    if (hiScore >= currentConfig.threshold) {
+      transitionToLevel(currentLevel + 1);
+    }
+  }
+}
+
+// Level transition function
+function transitionToLevel(newLevel) {
+  console.log(`🎮 LEVEL UP! Transitioning to Level ${newLevel}`);
+  
+  // Clear ducks and particles for fresh start
+  duckArray.length = 0;
+  collisionParticles.length = 0;
+  
+  // Reset strikes
+  strikes = 0;
+  strkBox1.style.display = 'block';
+  strkBox2.style.display = 'block';
+  strkBox3.style.display = 'block';
+  
+  if (window.gsap) {
+    gsap.to(strike1Image, { duration: 0.2, opacity: 0, ease: 'power2.in' });
+    gsap.to(strike2Image, { duration: 0.2, opacity: 0, ease: 'power2.in' });
+    gsap.to(strike3Image, { duration: 0.2, opacity: 0, ease: 'power2.in' });
+  } else {
+    strike1Image.style.opacity = '0';
+    strike2Image.style.opacity = '0';
+    strike3Image.style.opacity = '0';
+  }
+  
+  // Update current level
+  currentLevel = newLevel;
+  
+  // Get level config
+  const config = levelConfig[newLevel];
+  
+  // Change spawn speed
+  changeSpawnSpeed(config.spawnSpeed);
+  
+  // Update level graphic with animation
+  const graphicMap = {
+    1: level1Graphic,
+    2: level2Graphic,
+    3: level3Graphic,
+    4: level4Graphic
+  };
+  currentLevelGraphic = graphicMap[newLevel];
+  
+  if (window.gsap) {
+    gsap.set(levelGraphicAnim, { scale: 2, opacity: 0 });
+    gsap.to(levelGraphicAnim, { 
+      duration: 1, 
+      scale: 1, 
+      opacity: 1, 
+      ease: 'back.out(1.7)'
+    });
+  }
+  
+  // Play level-up sound (quack)
+  playAgain.play();
+  
+  // Reset hiScore for next level
+  hiScore = 0;
+  const gameHiScore = document.getElementById('gameHiScore');
+  gameHiScore.textContent = String(0).padStart(4, '0');
+  
+  console.log(`Level ${newLevel} started! Spawn speed: ${config.spawnSpeed}ms`);
+}
+
 
 
   /////////////////////////////////////////////////////////////////////////////////////
@@ -796,7 +899,16 @@ function drawStaticElements() {
     ctx.drawImage(bridgeLeft, 247, 470, 215, 215*0.951742); // aspect 0.951742
     ctx.drawImage(bridgeRight, 1629, 223, 195, 195*0.951742); // aspect 0.951742
     
-  ctx.drawImage(level1Graphic, 720, 130, 100, 100); // level 1 graphic
+    // Draw level graphic with animated scale and opacity
+    ctx.save();
+    ctx.globalAlpha = levelGraphicAnim.opacity;
+    const centerX = 720 + 50; // 720 + 100/2
+    const centerY = 130 + 50; // 130 + 100/2
+    ctx.translate(centerX, centerY);
+    ctx.scale(levelGraphicAnim.scale, levelGraphicAnim.scale);
+    ctx.translate(-centerX, -centerY);
+    ctx.drawImage(currentLevelGraphic, 720, 130, 100, 100);
+    ctx.restore();
     
     //ctx.drawImage(scoreBoardBck, 380, 0, 250*2.9, 100*2.9); //scoreboard background
      //ctx.drawImage(scoreBoardBck, 440, 360, 200, 140); //hi score background
@@ -820,6 +932,9 @@ function animate() {
     requestAnimationFrame(animate);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(backgroundL1, 0, 0, canvas.width, canvas.height);
+
+    // Check for level up (continuous monitoring)
+    checkLevelUp();
 
     // Draw all ducks first (bottom layer)
     for (let i = 0; i < duckArray.length; i++) {
@@ -884,7 +999,8 @@ level3Graphic.src = "assets/gameLevel3.png";
 const level4Graphic = new Image();
 level4Graphic.src = "assets/gameLevel4.png";
 
-
+// Set initial level graphic after all graphics are defined
+currentLevelGraphic = level1Graphic;
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
