@@ -357,17 +357,33 @@ function togglePause() {
     pauseButton.classList.remove('paused');
     pauseButton.classList.add('running');
     pauseButton.textContent = 'PAUSE';
+    console.log(`▶️  RESUMING GAME`, {
+      isRunning,
+      spawnSpeed,
+      duckVelocity,
+      duckArrayLength: duckArray.length,
+      spawnIntervalId
+    });
     // Restart spawn interval when resuming
     clearInterval(spawnIntervalId);
+    console.log(`▶️  RESUMED - SETINTERVAL using ${spawnSpeed}ms`, {spawnSpeed, type: typeof spawnSpeed});
     spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
-    // If unpaused, restart the loop
-    requestAnimationFrame(animate);
+    console.log(`✅ Resume complete - new spawnIntervalId: ${spawnIntervalId}`);
+    // Animation loop is already running, don't call requestAnimationFrame again
   } else {
     pauseButton.classList.remove('running');
     pauseButton.classList.add('paused');
     pauseButton.textContent = 'RESUME';
+    console.log(`⏸️  PAUSING GAME`, {
+      isRunning,
+      spawnSpeed,
+      duckVelocity,
+      duckArrayLength: duckArray.length,
+      spawnIntervalId
+    });
     // Clear spawn interval when pausing to prevent invisible duck spawning
     clearInterval(spawnIntervalId);
+    console.log(`⏸️  PAUSED - interval cleared, spawnIntervalId now: ${spawnIntervalId}`);
   }
 }
 
@@ -438,6 +454,7 @@ function replay() {
   clearInterval(spawnIntervalId);
   console.log(`🔄 REPLAY FUNCTION: Setting spawnSpeed to ${spawnSpeed}ms (currentLevel: ${currentLevel})`);
   spawnOneDuck();
+  console.log(`⏰ SETINTERVAL in replay: using ${spawnSpeed}ms`, {spawnSpeed, type: typeof spawnSpeed});
   spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
   console.log(`✅ Spawn interval restarted with spawnSpeed: ${spawnSpeed}ms`);
   strikes = 0;                                               // Reset strikes
@@ -672,7 +689,19 @@ class Duck {
   // Use a separate variable for distance along the path,
   // increment it by a small step each frame (or by 'this.velocity' if it's a speed)
   // Let's assume 'this.velocity' is the speed, so we track total distance.
+  const previousDistance = this.distanceAlongPath;
   this.distanceAlongPath += this.velocity; // Assuming 'distanceAlongPath' is added to the constructor
+  const distanceIncrease = this.distanceAlongPath - previousDistance;
+  
+  // Sample log: log every 30 updates from first duck that exists
+  if (Math.random() < 0.03 && duckArray.length > 0) {
+    console.log(`🦆 Duck update - distance increase: ${distanceIncrease} (velocity: ${this.velocity})`, {
+      distanceAlongPath: this.distanceAlongPath,
+      velocity: this.velocity,
+      isRunning,
+      duckArrayLength: duckArray.length
+    });
+  }
 
   // Get the point at the *current* distance
   const theSvgPath = new svgPathProperties(this.assignedPath);
@@ -785,10 +814,10 @@ let inning3Score = 0;
 
   // Level configuration object
   const levelConfig = {
-    1: { threshold: 50, spawnSpeed: 3000 },
-    2: { threshold: 50, spawnSpeed: 1500 },
-    3: { threshold: 50, spawnSpeed: 2000 },
-    4: { threshold: Infinity, spawnSpeed: 1000 }
+    1: { threshold: 50, spawnSpeed: 3000, duckVelocity: 2 },
+    2: { threshold: 50, spawnSpeed: 1500, duckVelocity: 2 },
+    3: { threshold: 50, spawnSpeed: 2000, duckVelocity: 2 },
+    4: { threshold: Infinity, spawnSpeed: 1000, duckVelocity: 2 }
   };
 
 
@@ -989,7 +1018,9 @@ function checkCollisions(duck, index) {
 // Global spawn speed variable (in milliseconds)
 let spawnSpeed = 3000;
 let spawnIntervalId = null;
+let duckVelocity = 2;
 console.log(`🎲 Initial spawnSpeed declaration: ${spawnSpeed}ms`);
+console.log(`🦆 Initial duckVelocity declaration: ${duckVelocity}`);
 
 // Helper function to spawn a single duck
 function spawnOneDuck() {
@@ -1005,10 +1036,9 @@ function spawnOneDuck() {
   const color = randomColor;
   const width = 25;
   const height = 65;
-  const velocity = 2;
   const distanceAlongPath = 0;
 
-  duckArray.push(new Duck(assignedPath, x, y, color, width, height, velocity, distanceAlongPath));
+  duckArray.push(new Duck(assignedPath, x, y, color, width, height, duckVelocity, distanceAlongPath));
 }
 
 // Main spawn function
@@ -1018,6 +1048,7 @@ function spawnDucks() {
   spawnOneDuck();
   
   // Set up interval for subsequent ducks with spawnSpeed
+  console.log(`⏰ SETINTERVAL in spawnDucks: using ${spawnSpeed}ms`, {spawnSpeed, type: typeof spawnSpeed});
   spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
 }
 
@@ -1027,8 +1058,16 @@ function changeSpawnSpeed(newSpeed) {
   spawnSpeed = newSpeed;
   // Clear old interval and create new one so the change takes effect
   clearInterval(spawnIntervalId);
+  console.log(`⏰ SETINTERVAL in changeSpawnSpeed: using ${spawnSpeed}ms`, {spawnSpeed, type: typeof spawnSpeed});
   spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
   console.log(`✅ Spawn speed changed to ${spawnSpeed}ms (interval restarted)`);
+}
+
+// Function to change duck velocity per level
+function changeDuckVelocity(newVelocity) {
+  console.log(`🦆 changeDuckVelocity() called: ${duckVelocity} → ${newVelocity}`);
+  duckVelocity = newVelocity;
+  console.log(`✅ Duck velocity changed to ${duckVelocity}`);
 }
 
 // Show level unlock popup
@@ -1150,6 +1189,9 @@ function proceedToNextLevel() {
   // Restart spawn interval
   clearInterval(spawnIntervalId);
   console.log(`🔄 proceedToNextLevel: Restarting spawn with spawnSpeed: ${spawnSpeed}ms`);
+  // Spawn first duck immediately (like spawnDucks does)
+  spawnOneDuck();
+  console.log(`⏰ SETINTERVAL in proceedToNextLevel: using ${spawnSpeed}ms`, {spawnSpeed, type: typeof spawnSpeed});
   spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
   
   requestAnimationFrame(animate);
@@ -1176,6 +1218,7 @@ function transitionToLevel(newLevel) {
   // Clear ducks and particles for fresh start
   duckArray.length = 0;
   collisionParticles.length = 0;
+  console.log(`🧹 transitionToLevel(${newLevel}): Cleared duckArray and particles`);
   
   // Reset strikes
   strikes = 0;
@@ -1215,6 +1258,10 @@ function transitionToLevel(newLevel) {
   // Change spawn speed
   console.log(`🌟 transitionToLevel(${newLevel}): Config spawnSpeed = ${config.spawnSpeed}ms`);
   changeSpawnSpeed(config.spawnSpeed);
+  
+  // Change duck velocity
+  console.log(`🌟 transitionToLevel(${newLevel}): Config duckVelocity = ${config.duckVelocity}`);
+  changeDuckVelocity(config.duckVelocity);
   
   // Update level graphic with animation
   const graphicMap = {
