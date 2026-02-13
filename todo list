@@ -1,5 +1,19 @@
 
 
+changed line 1088
+
+
+from 
+// Update the popup text
+  levelUpText.textContent = `LEVEL ${levelNumber} `;
+to
+  levelUpText.textContent = `LEVEL ${levelNumber-1} `;
+
+  so that the level number displayed in the popup corresponds to the level the player just completed, 
+  rather than the new level they are about to start. 
+  This provides a more intuitive feedback to the player about their progress in the game.
+
+  also the the audio SFX should be fanfare1 for completion of level 1, fanfare2 for completion of level 2, etc
 
 
 adjust the level configuration to make the game more challenging as the player progresses. You can increase the spawn speed and duck velocity for higher levels, while keeping the threshold constant to maintain a consistent difficulty curve.

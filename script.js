@@ -1072,7 +1072,7 @@ function changeDuckVelocity(newVelocity) {
 
 // Show level unlock popup
 function showLevelPopup(levelNumber) {
-  console.log(`🎉 Showing Level ${levelNumber} popup`);
+  console.log(`🎉 Showing Level ${levelNumber-1} popup`);
   isShowingLevelPopup = true;
   isRunning = false; // Pause the game
   
@@ -1084,13 +1084,14 @@ function showLevelPopup(levelNumber) {
     spriteAnimation.start();
   }, 300); // Start sprite 300ms into popup animation
   
-  // Update the popup text
-  levelUpText.textContent = `LEVEL ${levelNumber} `;
+  // Update the popup text to show the COMPLETED level (not the new level)
+  const completedLevel = levelNumber - 1;
+  levelUpText.textContent = `LEVEL ${completedLevel} `;
   
-  // Play the appropriate fanfare
+  // Play the appropriate fanfare for the completed level
   const fanfares = [fanfare1, fanfare2, fanfare3, fanfare4];
-  if (fanfares[levelNumber - 1]) {
-    const fanfare = fanfares[levelNumber - 1];
+  if (fanfares[completedLevel - 1]) {
+    const fanfare = fanfares[completedLevel - 1];
     // Ensure sound is loaded before playing
     if (fanfare.state() === 'loaded') {
       fanfare.play();
@@ -1099,7 +1100,7 @@ function showLevelPopup(levelNumber) {
         fanfare.play();
       });
     }
-    console.log(`Playing fanfare ${levelNumber}`);
+    console.log(`Playing fanfare ${completedLevel} (for completing level ${completedLevel})`);
   }
   
   // Animate popup in with GSAP (same as gameOverPopUp)
