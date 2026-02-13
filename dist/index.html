@@ -26,13 +26,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Orbitron:wght@400..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/assets/index-DmcRtqPY.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DWX-VK9E.css">
+  <script type="module" crossorigin src="/assets/index-D9U0XAfS.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BSqHaIdx.css">
 </head>
 <body>
    
     <div class="canvas container">
     <canvas id="canvas1"></canvas>
+    <canvas id="spriteCanvas" width="256" height="340"></canvas>
 
 <!-- music slider-------------------------------------------------->
 <div class="musicSlider music-pos">
@@ -94,6 +95,15 @@
 
  <img class="popUpImage" id="gameOverImage" src="/assets/gameOver-epuNJO_b.png" alt="GAME OVER" >
 <button id="playAgainButton">PLAY AGAIN?</button>
+
+<img class="popupLevel" id="levelUpImage" src="/assets/level_popup_blank-x0qR8yCx.png" alt="LEVEL UP!" >
+
+
+<div class="popupLevel" id="levelUpText"></div>
+<!---this text will be updated according to the level --->
+
+<button id="nextLevelButton" tabindex="-1">NEXT LEVEL</button>
+
 
 <img  class ="duckSBoard" id="duckHeadSBoard" src="/assets/duck_head_sboard-CMQpiSK-.png" alt="pic" >
 <img  class ="typeSBoard" id="typeBoard" src="/assets/type_logo-DygqEbGx.png" alt="logo" >

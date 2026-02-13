@@ -22,6 +22,17 @@ body {
   border: 4px solid rgb(0, 0, 0);
 }
 
+#spriteCanvas {
+  position: absolute;
+  top: 355px;
+  left: 832px;
+  width: 256px;
+  height: 340px;
+  z-index: 15;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 .container {
   position: relative;
   width: fit-content; /* Optional: keeps the div tight around the canvas */

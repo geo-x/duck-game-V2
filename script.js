@@ -77,6 +77,9 @@ const ctx = canvas.getContext('2d');
 canvas.width = 1920;
 canvas.height = 1080;
 
+const spriteCanvas = document.getElementById('spriteCanvas');
+const spriteCtx = spriteCanvas.getContext('2d');
+
 const gameOverPopUp = document.getElementById('gameOverImage');
 const strike1Image = document.getElementById('strike1Image');
 const strike2Image = document.getElementById('strike2Image'); 
@@ -91,6 +94,144 @@ const strkBox1 = document.getElementById('strk1Box');
 const strkBox2 = document.getElementById('strk2Box');
 const strkBox3 = document.getElementById('strk3Box');
 
+// Victory sprite animation system
+const spriteAnimation = {
+  spriteSheet: new Image(),
+  isPlaying: false,
+  holdLastFrame: false,
+  currentFrame: 0,
+  lastDrawFrame: -1,
+  timeAccumulator: 0,
+  lastTime: performance.now(),
+  
+  // Define 14 frames: each 256px wide, y=0, 340px tall
+  // Adjust duration values to tweak timing (in milliseconds)
+  frames: [
+    { x: 0,    y: 0, w: 256, h: 340, duration: 80 },
+    { x: 256,  y: 0, w: 256, h: 340, duration: 80 },
+    { x: 512,  y: 0, w: 256, h: 340, duration: 80 },
+    { x: 768,  y: 0, w: 256, h: 340, duration: 80 },
+    { x: 1024, y: 0, w: 256, h: 340, duration: 80 },
+    { x: 1280, y: 0, w: 256, h: 340, duration: 80 },
+    { x: 1536, y: 0, w: 256, h: 340, duration: 80 },
+    { x: 1792, y: 0, w: 256, h: 340, duration: 80 },
+    { x: 2048, y: 0, w: 256, h: 340, duration: 80 },
+    { x: 2304, y: 0, w: 256, h: 340, duration: 80 },
+    { x: 2560, y: 0, w: 256, h: 340, duration: 80 },
+    { x: 2816, y: 0, w: 256, h: 340, duration: 80 },
+    { x: 3072, y: 0, w: 256, h: 340, duration: 80 },
+    { x: 3328, y: 0, w: 256, h: 340, duration: 200 }  // Last frame lingers
+  ],
+  
+  start: function() {
+    if (this.isPlaying) return;
+    this.isPlaying = true;
+    this.holdLastFrame = false;
+    this.currentFrame = 0;
+    this.lastDrawFrame = -1;
+    this.timeAccumulator = 0;
+    this.lastTime = performance.now();
+    spriteCanvas.style.visibility = 'visible';
+    console.log('🎬 Sprite animation started', {
+      isPlaying: this.isPlaying,
+      spriteLoaded: this.spriteSheet.complete
+    });
+  },
+  
+  stop: function() {
+    console.log('🛑 Sprite animation stopped', { wasPlaying: this.isPlaying });
+    this.isPlaying = false;
+    this.holdLastFrame = false;
+    spriteCanvas.style.visibility = 'hidden';
+  },
+  
+  update: function(currentTime) {
+    if (!this.isPlaying) {
+      return;
+    }
+    
+    const delta = currentTime - this.lastTime;
+    this.lastTime = currentTime;
+    
+    this.timeAccumulator += delta;
+    const frameData = this.frames[this.currentFrame];
+
+    if (this.timeAccumulator >= frameData.duration) {
+      this.timeAccumulator -= frameData.duration;
+      this.currentFrame++;
+      
+      if (this.currentFrame >= this.frames.length) {
+        this.currentFrame = this.frames.length - 1;
+        this.isPlaying = false;
+        this.holdLastFrame = true;
+      } else {
+        const newFrameData = this.frames[this.currentFrame];
+        console.log(`🎞️ Adv Frame: ${this.currentFrame}`);
+      }
+    }
+  },
+  
+  draw: function(targetCtx, x, y, width, height) {
+    if (!this.isPlaying && !this.holdLastFrame) {
+      return;
+    }
+    if (!this.spriteSheet.complete) {
+      return;
+    }
+    
+    const frameData = this.frames[this.currentFrame];
+
+    try {
+      targetCtx.drawImage(
+        this.spriteSheet,
+        frameData.x, frameData.y, frameData.w, frameData.h,
+        x, y, width, height
+      );
+      this.lastDrawFrame = this.currentFrame;
+    } catch (err) {
+      console.error('❌ drawImage error:', err.message);
+    }
+  }
+};
+
+console.log('✅ spriteAnimation object created with', spriteAnimation.frames.length, 'frames');
+
+// Set handlers BEFORE src to catch immediate/cached loads
+spriteAnimation.spriteSheet.onload = function() {
+  console.log('✅ Victory sprite loaded successfully', {
+    width: spriteAnimation.spriteSheet.width,
+    height: spriteAnimation.spriteSheet.height,
+    complete: spriteAnimation.spriteSheet.complete,
+    src: this.src,
+    naturalWidth: this.naturalWidth,
+    naturalHeight: this.naturalHeight
+  });
+};
+
+spriteAnimation.spriteSheet.onerror = function(err) {
+  console.error('❌ Failed to load victory sprite', {
+    path: 'assets/sprites/victory sprite single strip1a.png',
+    error: err,
+    src: this.src
+  });
+};
+
+// Set src AFTER handlers
+spriteAnimation.spriteSheet.src = 'assets/sprites/victory sprite single strip1a.png';
+console.log('📥 Loading sprite sheet...', { src: 'assets/sprites/victory sprite single strip1a.png' });
+
+// Check if already loaded (from cache)
+setTimeout(() => {
+  console.log('⏱️ Sprite status check (10ms):', {
+    complete: spriteAnimation.spriteSheet.complete,
+    width: spriteAnimation.spriteSheet.width,
+    height: spriteAnimation.spriteSheet.height,
+    naturalWidth: spriteAnimation.spriteSheet.naturalWidth,
+    naturalHeight: spriteAnimation.spriteSheet.naturalHeight,
+    src: spriteAnimation.spriteSheet.src
+  });
+}, 10);
+
 // Initialize GSAP state for popup and button
 if (window.gsap) {
   gsap.set(gameOverPopUp, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
@@ -99,6 +240,7 @@ if (window.gsap) {
   gsap.set(strike2Image, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
   gsap.set(strike3Image, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
   gsap.set(levelUpPopUp, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  gsap.set(levelUpText, { opacity: 0 });
   gsap.set(nextLevelButton, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
 }
 
@@ -216,6 +358,7 @@ function togglePause() {
     pauseButton.classList.add('running');
     pauseButton.textContent = 'PAUSE';
     // Restart spawn interval when resuming
+    clearInterval(spawnIntervalId);
     spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
     // If unpaused, restart the loop
     requestAnimationFrame(animate);
@@ -292,6 +435,9 @@ function replay() {
   requestAnimationFrame(animate);                            //  Reset animation loop flag, restart loop
   duckArray.length = 0;  
   collisionParticles.length = 0;                             
+  clearInterval(spawnIntervalId);
+  spawnOneDuck();
+  spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
   strikes = 0;                                               // Reset strikes
   inning = strikes + 1;                                      // Reset inning                                             
   hiScore = score > hiScore ? score : hiScore;               //check hiscore before zeroing score
@@ -329,6 +475,14 @@ document.getElementById("pauseButton").addEventListener("click", togglePause);
 document.getElementById("playAgainButton").addEventListener("click", replay);
 document.getElementById("globalMute").addEventListener("click", toggleGlobalMute);
 document.getElementById("nextLevelButton").addEventListener("click", proceedToNextLevel);
+
+// Prevent keyboard from triggering nextLevelButton
+nextLevelButton.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' || e.code === 'Enter') {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+});
 
 // Initialize pause button styling on page load
 pauseButton.classList.add('running');
@@ -816,6 +970,7 @@ function checkCollisions(duck, index) {
         
          gameOverSound.play(); //test sound
           musicLoop1.fade(1, 0, 3000)
+          clearInterval(spawnIntervalId);
           
           
           isRunning = false;                     // Stop the game loop
@@ -877,13 +1032,27 @@ function showLevelPopup(levelNumber) {
   isShowingLevelPopup = true;
   isRunning = false; // Pause the game
   
+  // Delay sprite start to sync with popup appearing (popup takes 0.5s to scale in)
+  setTimeout(() => {
+    spriteAnimation.start();
+  }, 300); // Start sprite 300ms into popup animation
+  
   // Update the popup text
-  levelUpText.textContent = `LEVEL ${levelNumber} - UNLOCKED!`;
+  levelUpText.textContent = `LEVEL ${levelNumber} `;
   
   // Play the appropriate fanfare
   const fanfares = [fanfare1, fanfare2, fanfare3, fanfare4];
   if (fanfares[levelNumber - 1]) {
-    fanfares[levelNumber - 1].play();
+    const fanfare = fanfares[levelNumber - 1];
+    // Ensure sound is loaded before playing
+    if (fanfare.state() === 'loaded') {
+      fanfare.play();
+    } else {
+      fanfare.once('load', function() {
+        fanfare.play();
+      });
+    }
+    console.log(`Playing fanfare ${levelNumber}`);
   }
   
   // Animate popup in with GSAP (same as gameOverPopUp)
@@ -901,6 +1070,13 @@ function showLevelPopup(levelNumber) {
       }
     });
     
+    gsap.to(levelUpText, { 
+      duration: 0.4, 
+      opacity: 1, 
+      ease: 'back.out(1.7)', 
+      delay: 0.3
+    });
+    
     gsap.to(nextLevelButton, { 
       duration: 0.4, 
       scale: 1, 
@@ -911,6 +1087,8 @@ function showLevelPopup(levelNumber) {
         nextLevelButton.style.pointerEvents = 'auto';
       },
       onComplete: () => {
+        // Blur the button to prevent keyboard focus and space bar triggering
+        nextLevelButton.blur();
         // Add wobble after fade-in
         gsap.to(nextLevelButton, { 
           rotation: 5, 
@@ -923,15 +1101,20 @@ function showLevelPopup(levelNumber) {
     });
   } else {
     levelUpPopUp.style.opacity = '1';
+    levelUpText.style.opacity = '1';
     nextLevelButton.style.opacity = '1';
     levelUpPopUp.style.pointerEvents = 'auto';
     nextLevelButton.style.pointerEvents = 'auto';
+    nextLevelButton.blur();
   }
 }
 
 // Proceed to next level (called by NEXT LEVEL button)
 function proceedToNextLevel() {
   console.log('Next Level button clicked');
+  
+  // Stop sprite animation
+  spriteAnimation.stop();
   
   // Hide popups
   if (window.gsap) {
@@ -941,9 +1124,11 @@ function proceedToNextLevel() {
     gsap.to(nextLevelButton, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
       nextLevelButton.style.pointerEvents = 'none';
     }});
+    gsap.to(levelUpText, { duration: 0.2, opacity: 0, ease: 'power2.in' });
   } else {
     nextLevelButton.style.opacity = '0';
     levelUpPopUp.style.opacity = '0';
+    levelUpText.style.opacity = '0';
     nextLevelButton.style.pointerEvents = 'none';
     levelUpPopUp.style.pointerEvents = 'none';
   }
@@ -972,6 +1157,7 @@ function checkLevelUp() {
 // Level transition function
 function transitionToLevel(newLevel) {
   console.log(`🎮 LEVEL UP! Transitioning to Level ${newLevel}`);
+  const previousLevel = currentLevel;
   
   // Clear ducks and particles for fresh start
   duckArray.length = 0;
@@ -993,6 +1179,13 @@ function transitionToLevel(newLevel) {
     strike3Image.style.opacity = '0';
   }
   
+  // Save previous level's high score before switching level
+  if (previousLevel >= 1 && previousLevel <= highScoreArray.length) {
+    if (hiScore > highScoreArray[previousLevel - 1]) {
+      highScoreArray[previousLevel - 1] = hiScore;
+    }
+  }
+
   // Update current level
   currentLevel = newLevel;
   
@@ -1029,13 +1222,6 @@ function transitionToLevel(newLevel) {
   
   // Play level-up sound (quack)
   playAgain.play();
-  
-  // Save previous level's high score before resetting
-  if (newLevel > 1 && currentLevel < 4) {
-    if (hiScore > highScoreArray[currentLevel - 1]) {
-      highScoreArray[currentLevel - 1] = hiScore;
-    }
-  }
   
   // Reset score and hiScore for new level
   score = 0;
@@ -1091,41 +1277,53 @@ function drawStaticElements() {
 }
 
 function animate() {
-    if (!isRunning) {
-        return;
-    }
-
-    requestAnimationFrame(animate);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(currentBackground, 0, 0, canvas.width, canvas.height);
-
+  // Always request next frame (so sprite animation continues during pause)
+  requestAnimationFrame(animate);
+    
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(currentBackground, 0, 0, canvas.width, canvas.height);
+    
+  // Update sprite animation EVEN WHEN GAME IS PAUSED
+  if (isShowingLevelPopup && spriteAnimation.isPlaying) {
+    spriteAnimation.update(performance.now());
+  }
+    
+  // Only run game logic when game is running
+  if (isRunning) {
     // Check for level up (continuous monitoring)
     checkLevelUp();
 
     // Draw all ducks first (bottom layer)
     for (let i = 0; i < duckArray.length; i++) {
-        const duck = duckArray[i];
-        duck.draw();
-        duck.update();
+      const duck = duckArray[i];
+      duck.draw();
+      duck.update();
 
-        // Check for collisions with gates
-        if (checkCollisions(duck, i)) {
-            i--; //i-- decrements i to check the new element at the same index.
-            continue;
-        }
+      // Check for collisions with gates
+      if (checkCollisions(duck, i)) {
+        i--; //i-- decrements i to check the new element at the same index.
+        continue;
+      }
 
-        if (duck.y > canvas.height) {
-            console.log('remove duck at index:', i);
-            duckArray.splice(i, 1); //duckArray.splice(i, 1) removes one element at the current index i
-            i--; //i-- decrements i to check the new element at the same index.
-        }
+      if (duck.y > canvas.height) {
+        console.log('remove duck at index:', i);
+        duckArray.splice(i, 1); //duckArray.splice(i, 1) removes one element at the current index i
+        i--; //i-- decrements i to check the new element at the same index.
+      }
     }
-    
+        
     // Update and draw collision particles
     updateCollisionParticles();
+  }
     
-    // Draw static elements after ducks (top layer)
-    drawStaticElements();
+  // Draw static elements after ducks (top layer)
+  drawStaticElements();
+    
+  // Draw sprite animation overlay on level popup (playing or holding last frame)
+  if (isShowingLevelPopup && (spriteAnimation.isPlaying || spriteAnimation.holdLastFrame) && spriteCtx) {
+    spriteCtx.clearRect(0, 0, spriteCanvas.width, spriteCanvas.height);
+    spriteAnimation.draw(spriteCtx, 0, 0, 256, 340);
+  }
 }
 
 
@@ -1385,6 +1583,13 @@ radioButtons.forEach(button => {
     button.classList.add('active');
     selectedInGroup[group] = button;
   });
+});
+
+// Prevent space bar from activating buttons (especially nextLevelButton during popup)
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && isShowingLevelPopup) {
+    e.preventDefault(); // Stop space from triggering button click
+  }
 });
 
 // Keyboard support with multi-key detection
