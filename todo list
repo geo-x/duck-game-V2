@@ -1,0 +1,12 @@
+
+
+
+
+adjust the level configuration to make the game more challenging as the player progresses. You can increase the spawn speed and duck velocity for higher levels, while keeping the threshold constant to maintain a consistent difficulty curve.
+const levelConfig = {
+    1: { threshold: 50, spawnSpeed: 3000, duckVelocity: 2 },
+    2: { threshold: 50, spawnSpeed: 1500, duckVelocity: 2 },
+    3: { threshold: 50, spawnSpeed: 2000, duckVelocity: 2 },
+    4: { threshold: Infinity, spawnSpeed: 1000, duckVelocity: 2 }
+  };
+

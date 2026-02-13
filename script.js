@@ -1355,10 +1355,9 @@ function animate() {
     // Check for level up (continuous monitoring)
     checkLevelUp();
 
-    // Draw all ducks first (bottom layer)
+    // Update all ducks (movement and collision)
     for (let i = 0; i < duckArray.length; i++) {
       const duck = duckArray[i];
-      duck.draw();
       duck.update();
 
       // Check for collisions with gates
@@ -1376,6 +1375,12 @@ function animate() {
         
     // Update and draw collision particles
     updateCollisionParticles();
+  }
+  
+  // Draw all ducks (always, even during pause so they remain visible)
+  for (let i = 0; i < duckArray.length; i++) {
+    const duck = duckArray[i];
+    duck.draw();
   }
     
   // Draw static elements after ducks (top layer)

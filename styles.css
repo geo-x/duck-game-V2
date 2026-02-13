@@ -942,7 +942,7 @@ button:active {
 /*--------------level up text on popup--------------------------------------------------*/
 #levelUpText {
   position: absolute;
-  top: 400px;
+  top: 350px;
   left: 960px;
   font-family: "Orbitron", sans-serif;
   font-size: 38px;
