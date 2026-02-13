@@ -83,6 +83,10 @@ const strike2Image = document.getElementById('strike2Image');
 const strike3Image = document.getElementById('strike3Image');
 const playAgainButton = document.getElementById('playAgainButton');
 
+const levelUpPopUp = document.getElementById('levelUpImage');
+const levelUpText = document.getElementById('levelUpText');
+const nextLevelButton = document.getElementById('nextLevelButton');
+
 const strkBox1 = document.getElementById('strk1Box');
 const strkBox2 = document.getElementById('strk2Box');
 const strkBox3 = document.getElementById('strk3Box');
@@ -94,6 +98,8 @@ if (window.gsap) {
   gsap.set(strike1Image, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
   gsap.set(strike2Image, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
   gsap.set(strike3Image, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  gsap.set(levelUpPopUp, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  gsap.set(nextLevelButton, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
 }
 
 /*---------------------------------------------sounds-------------------------------------------------*/
@@ -153,10 +159,29 @@ const pop5 = new Howl({
   volume: 0.5,
 });
 
+const fanfare1 = new Howl({
+  src:['sounds/SFX/fanfare1.mp3'],
+  volume: 0.5,
+});
+
+const fanfare2 = new Howl({
+  src:['sounds/SFX/fanfare2.mp3'],
+  volume: 0.5,
+});
+
+const fanfare3 = new Howl({
+  src:['sounds/SFX/fanfare3.mp3'],
+  volume: 0.5,
+});
+
+const fanfare4 = new Howl({
+  src:['sounds/SFX/fanfare4.mp3'],
+  volume: 0.5,
+});
 
 /*---------------------------------------------sound groups for slider control-------------------------------------------*/
 const musicGroup = [musicLoop1, musicLoop2];
-const sfxGroup = [gateHitSound, gameOverSound, playAgain, pop1, pop2, pop3, pop4, pop5];
+const sfxGroup = [gateHitSound, gameOverSound, playAgain, pop1, pop2, pop3, pop4, pop5, fanfare1, fanfare2, fanfare3, fanfare4];
 
 /*---------------------------------------------pop sound cycling function-------------------------------------------*/
 const popSounds = [pop1, pop2, pop3, pop4, pop5];
@@ -270,6 +295,12 @@ function replay() {
   strikes = 0;                                               // Reset strikes
   inning = strikes + 1;                                      // Reset inning                                             
   hiScore = score > hiScore ? score : hiScore;               //check hiscore before zeroing score
+  
+  // Save high score for current level
+  if (hiScore > highScoreArray[currentLevel - 1]) {
+    highScoreArray[currentLevel - 1] = hiScore;
+  }
+  
   score = 0;                                                // Reset score
   gameScore.textContent = String(score).padStart(4, '0');   // Update scoreboard
    const gameHiScore = document.getElementById('gameHiScore');
@@ -297,6 +328,7 @@ function replay() {
 document.getElementById("pauseButton").addEventListener("click", togglePause);
 document.getElementById("playAgainButton").addEventListener("click", replay);
 document.getElementById("globalMute").addEventListener("click", toggleGlobalMute);
+document.getElementById("nextLevelButton").addEventListener("click", proceedToNextLevel);
 
 // Initialize pause button styling on page load
 pauseButton.classList.add('running');
@@ -586,6 +618,15 @@ let inning3Score = 0;
     opacity: 1
   };
 
+  // High scores tracking per level (index 0 = Level 1, etc.)
+  let highScoreArray = [0, 0, 0, 0];
+  
+  // Level unlock tracking (only unlocked when first achieved)
+  let levelUnlocked = [true, false, false, false]; // Level 1 starts unlocked
+  
+  // Track if we're currently showing level popup
+  let isShowingLevelPopup = false;
+
   // Level configuration object
   const levelConfig = {
     1: { threshold: 50, spawnSpeed: 3000 },
@@ -830,12 +871,100 @@ function changeSpawnSpeed(newSpeed) {
   console.log(`Spawn speed changed to ${newSpeed}ms`);
 }
 
+// Show level unlock popup
+function showLevelPopup(levelNumber) {
+  console.log(`🎉 Showing Level ${levelNumber} popup`);
+  isShowingLevelPopup = true;
+  isRunning = false; // Pause the game
+  
+  // Update the popup text
+  levelUpText.textContent = `LEVEL ${levelNumber} - UNLOCKED!`;
+  
+  // Play the appropriate fanfare
+  const fanfares = [fanfare1, fanfare2, fanfare3, fanfare4];
+  if (fanfares[levelNumber - 1]) {
+    fanfares[levelNumber - 1].play();
+  }
+  
+  // Animate popup in with GSAP (same as gameOverPopUp)
+  if (window.gsap) {
+    gsap.set(levelUpPopUp, { scale: 0, opacity: 0, pointerEvents: 'none' });
+    gsap.set(nextLevelButton, { scale: 0, opacity: 0, pointerEvents: 'none' });
+    
+    gsap.to(levelUpPopUp, { 
+      duration: 0.5, 
+      scale: 1, 
+      opacity: 1, 
+      ease: 'back.out(1.7)', 
+      onStart: () => {
+        levelUpPopUp.style.pointerEvents = 'auto';
+      }
+    });
+    
+    gsap.to(nextLevelButton, { 
+      duration: 0.4, 
+      scale: 1, 
+      opacity: 1, 
+      ease: 'back.out(1.7)', 
+      delay: 0.5,
+      onStart: () => {
+        nextLevelButton.style.pointerEvents = 'auto';
+      },
+      onComplete: () => {
+        // Add wobble after fade-in
+        gsap.to(nextLevelButton, { 
+          rotation: 5, 
+          duration: 0.1, 
+          yoyo: true, 
+          repeat: 3, 
+          ease: 'power1.inOut' 
+        });
+      }
+    });
+  } else {
+    levelUpPopUp.style.opacity = '1';
+    nextLevelButton.style.opacity = '1';
+    levelUpPopUp.style.pointerEvents = 'auto';
+    nextLevelButton.style.pointerEvents = 'auto';
+  }
+}
+
+// Proceed to next level (called by NEXT LEVEL button)
+function proceedToNextLevel() {
+  console.log('Next Level button clicked');
+  
+  // Hide popups
+  if (window.gsap) {
+    gsap.to(levelUpPopUp, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+      levelUpPopUp.style.pointerEvents = 'none';
+    }});
+    gsap.to(nextLevelButton, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+      nextLevelButton.style.pointerEvents = 'none';
+    }});
+  } else {
+    nextLevelButton.style.opacity = '0';
+    levelUpPopUp.style.opacity = '0';
+    nextLevelButton.style.pointerEvents = 'none';
+    levelUpPopUp.style.pointerEvents = 'none';
+  }
+  
+  // Transition to next level
+  const nextLevel = currentLevel + 1;
+  transitionToLevel(nextLevel);
+  isShowingLevelPopup = false;
+  isRunning = true;
+  requestAnimationFrame(animate);
+}
+
 // Check if hiScore threshold met for level up
 function checkLevelUp() {
-  if (currentLevel < 4) {
+  if (!isShowingLevelPopup && currentLevel < 4) {
     const currentConfig = levelConfig[currentLevel];
-    if (hiScore >= currentConfig.threshold) {
-      transitionToLevel(currentLevel + 1);
+    if (hiScore >= currentConfig.threshold && !levelUnlocked[currentLevel]) {
+      // First time reaching this level - show popup
+      levelUnlocked[currentLevel] = true;
+      highScoreArray[currentLevel - 1] = hiScore;
+      showLevelPopup(currentLevel + 1);
     }
   }
 }
@@ -900,6 +1029,13 @@ function transitionToLevel(newLevel) {
   
   // Play level-up sound (quack)
   playAgain.play();
+  
+  // Save previous level's high score before resetting
+  if (newLevel > 1 && currentLevel < 4) {
+    if (hiScore > highScoreArray[currentLevel - 1]) {
+      highScoreArray[currentLevel - 1] = hiScore;
+    }
+  }
   
   // Reset score and hiScore for new level
   score = 0;
