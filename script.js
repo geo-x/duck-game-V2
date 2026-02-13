@@ -1032,6 +1032,9 @@ function showLevelPopup(levelNumber) {
   isShowingLevelPopup = true;
   isRunning = false; // Pause the game
   
+  // Clear spawn interval to prevent ducks from spawning during popup
+  clearInterval(spawnIntervalId);
+  
   // Delay sprite start to sync with popup appearing (popup takes 0.5s to scale in)
   setTimeout(() => {
     spriteAnimation.start();
@@ -1138,6 +1141,11 @@ function proceedToNextLevel() {
   transitionToLevel(nextLevel);
   isShowingLevelPopup = false;
   isRunning = true;
+  
+  // Restart spawn interval
+  clearInterval(spawnIntervalId);
+  spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
+  
   requestAnimationFrame(animate);
 }
 
