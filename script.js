@@ -436,8 +436,10 @@ function replay() {
   duckArray.length = 0;  
   collisionParticles.length = 0;                             
   clearInterval(spawnIntervalId);
+  console.log(`🔄 REPLAY FUNCTION: Setting spawnSpeed to ${spawnSpeed}ms (currentLevel: ${currentLevel})`);
   spawnOneDuck();
   spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
+  console.log(`✅ Spawn interval restarted with spawnSpeed: ${spawnSpeed}ms`);
   strikes = 0;                                               // Reset strikes
   inning = strikes + 1;                                      // Reset inning                                             
   hiScore = score > hiScore ? score : hiScore;               //check hiscore before zeroing score
@@ -987,6 +989,7 @@ function checkCollisions(duck, index) {
 // Global spawn speed variable (in milliseconds)
 let spawnSpeed = 3000;
 let spawnIntervalId = null;
+console.log(`🎲 Initial spawnSpeed declaration: ${spawnSpeed}ms`);
 
 // Helper function to spawn a single duck
 function spawnOneDuck() {
@@ -1010,6 +1013,7 @@ function spawnOneDuck() {
 
 // Main spawn function
 function spawnDucks() {
+  console.log(`📍 spawnDucks() called - Current spawnSpeed: ${spawnSpeed}ms`);
   // Spawn first duck immediately (no delay)
   spawnOneDuck();
   
@@ -1019,11 +1023,12 @@ function spawnDucks() {
 
 // Optional: Function to change spawn speed dynamically
 function changeSpawnSpeed(newSpeed) {
+  console.log(`⚙️  changeSpawnSpeed() called: ${spawnSpeed}ms → ${newSpeed}ms`);
   spawnSpeed = newSpeed;
   // Clear old interval and create new one so the change takes effect
   clearInterval(spawnIntervalId);
   spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
-  console.log(`Spawn speed changed to ${newSpeed}ms`);
+  console.log(`✅ Spawn speed changed to ${spawnSpeed}ms (interval restarted)`);
 }
 
 // Show level unlock popup
@@ -1144,6 +1149,7 @@ function proceedToNextLevel() {
   
   // Restart spawn interval
   clearInterval(spawnIntervalId);
+  console.log(`🔄 proceedToNextLevel: Restarting spawn with spawnSpeed: ${spawnSpeed}ms`);
   spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
   
   requestAnimationFrame(animate);
@@ -1207,6 +1213,7 @@ function transitionToLevel(newLevel) {
   }
   
   // Change spawn speed
+  console.log(`🌟 transitionToLevel(${newLevel}): Config spawnSpeed = ${config.spawnSpeed}ms`);
   changeSpawnSpeed(config.spawnSpeed);
   
   // Update level graphic with animation
