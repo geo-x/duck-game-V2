@@ -448,7 +448,7 @@ function replay() {
   }
                                             
   isRunning = true;  
-  requestAnimationFrame(animate);                            //  Reset animation loop flag, restart loop
+  // Animation loop is already running (animate() reschedules itself), don't call requestAnimationFrame again
   duckArray.length = 0;  
   collisionParticles.length = 0;                             
   clearInterval(spawnIntervalId);
@@ -1325,7 +1325,7 @@ function drawStaticElements() {
     ctx.translate(centerX, centerY);
     ctx.scale(levelGraphicAnim.scale, levelGraphicAnim.scale);
     ctx.translate(-centerX, -centerY);
-    ctx.drawImage(currentLevelGraphic, 720, 130, 100, 100);
+    ctx.drawImage(currentLevelGraphic, 730, 130, 110, 110);
     ctx.restore();
     
     //ctx.drawImage(scoreBoardBck, 380, 0, 250*2.9, 100*2.9); //scoreboard background

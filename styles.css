@@ -919,6 +919,44 @@ button:active {
   transform-origin: 50% 50%;
   pointer-events: none;
 }
+/*--------------game level select images--------------------------------------------------*/
+.levelImages {
+  position: relative;
+  /* top: 300px;
+  left: 660px; */
+  height: 40px;
+  width: 40px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(101, 246, 110, 0.1);
+  padding: 0px;
+  background-color: none;
+  color: white;
+  /* opacity: 0;
+  transform: scale(0); */
+  /* transform-origin: 50% 50%; */
+  pointer-events: none;
+  z-index: 12;
+}
+#level1Graphic {
+  position: absolute;
+  top: 270px;
+  left: 680px;
+}
+#level2Graphic {
+  position: absolute;
+  top: 270px;
+  left: 735px;
+}
+#level3Graphic {
+  position: absolute;
+  top: 270px;
+  left: 790px;
+}
+#level4Graphic {
+  position: absolute;
+  top: 270px;
+  left: 845px;
+}
 
 /*--------------level up popup--------------------------------------------------*/
 #levelUpImage {
