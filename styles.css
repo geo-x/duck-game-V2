@@ -900,11 +900,11 @@ button:active {
   position: absolute;
   z-index: 13;
 
-  top: 650px;
-  left: 1030px;
+  top: 660px;
+  left: 1035px;
 
   width: 150px;
-  height: 50px;
+  height: 40px;
   background-color: #141414c3;
   font-size: 16px;
   font-weight: lighter;
@@ -942,12 +942,12 @@ button:active {
 /*--------------level up text on popup--------------------------------------------------*/
 #levelUpText {
   position: absolute;
-  top: 350px;
+  top: 365px;
   left: 960px;
   font-family: "Orbitron", sans-serif;
-  font-size: 38px;
+  font-size: 28px;
   font-weight: bold;
-  color: white;
+  color: rgb(245, 236, 236);
   letter-spacing: 8px;
   transform: translate(-50%, -50%);
   z-index: 14;

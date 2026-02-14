@@ -616,8 +616,8 @@ function setRandomPath() {
   let availablePaths;
   
   if (currentLevel >= 3) {
-    // Level 3+: Use only the new crossing paths (5 and 6)
-    availablePaths = [5, 6];
+    // Level 3+: Use all 6 paths (original 4 + new crossing paths for variety)
+    availablePaths = [1, 2, 3, 4, 5, 6];
   } else {
     // Level 1-2: Use original 4 paths
     availablePaths = [1, 2, 3, 4];
@@ -812,12 +812,13 @@ let inning3Score = 0;
   // Track if we're currently showing level popup
   let isShowingLevelPopup = false;
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Level configuration object
   const levelConfig = {
-    1: { threshold: 50, spawnSpeed: 3000, duckVelocity: 2 },
-    2: { threshold: 50, spawnSpeed: 1500, duckVelocity: 2 },
-    3: { threshold: 50, spawnSpeed: 2000, duckVelocity: 2 },
-    4: { threshold: Infinity, spawnSpeed: 1000, duckVelocity: 2 }
+    1: { threshold: 10, spawnSpeed: 3000, duckVelocity: 2 },
+    2: { threshold: 10, spawnSpeed: 1500, duckVelocity: 2 },
+    3: { threshold: 10, spawnSpeed: 2000, duckVelocity: 2 },
+    4: { threshold: 10, spawnSpeed: 1000, duckVelocity: 2 }
   };
 
 
@@ -1195,11 +1196,13 @@ function proceedToNextLevel() {
   console.log(`⏰ SETINTERVAL in proceedToNextLevel: using ${spawnSpeed}ms`, {spawnSpeed, type: typeof spawnSpeed});
   spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
   
-  requestAnimationFrame(animate);
+  // Animation loop is already running (animate() reschedules itself), don't call requestAnimationFrame again
 }
 
 // Check if hiScore threshold met for level up
 function checkLevelUp() {
+  // Only allow automatic level progression up to level 4
+  // After level 4 is complete, player enters freeplay mode (manual level selection)
   if (!isShowingLevelPopup && currentLevel < 4) {
     const currentConfig = levelConfig[currentLevel];
     if (hiScore >= currentConfig.threshold && !levelUnlocked[currentLevel]) {
@@ -1390,7 +1393,7 @@ function animate() {
   // Draw sprite animation overlay on level popup (playing or holding last frame)
   if (isShowingLevelPopup && (spriteAnimation.isPlaying || spriteAnimation.holdLastFrame) && spriteCtx) {
     spriteCtx.clearRect(0, 0, spriteCanvas.width, spriteCanvas.height);
-    spriteAnimation.draw(spriteCtx, 0, 0, 256, 340);
+    spriteAnimation.draw(spriteCtx, 25, 34, 205, 272); // was 0,0,256,340
   }
 }
 
@@ -1398,10 +1401,10 @@ function animate() {
 
 // setup background
 const backgroundL1 = new Image();
-backgroundL1.src = "assets/test_backgroundL1.png"; // background base layer
+backgroundL1.src = "assets/backgroundL1b.png"; // background base layer
 
 const backgroundL2 = new Image();
-backgroundL2.src = "assets/backgroundL2.png"; // background base layer
+backgroundL2.src = "assets/backgroundL2b.png"; // background base layer
 
 
 //setup left bridge
