@@ -153,6 +153,26 @@ body {
   transform: translateX(-0px) translateY(40px);
 }
 
+/*--------------right side score board  transforms ----------------------*/
+#scoreBox,
+#gameScore,
+#scoreLabel,
+#strk1Box,
+#strk2Box,
+#strk3Box,
+#strikesLabel,
+#inn1Box,
+#inn2Box,
+#inn3Box,
+#inn1Score,
+#inn2Score,
+#inn3Score,
+#inn1Label,
+#inn2Label,
+#inn3Label {
+  transform: translateX(30px) translateY(-20px);
+}
+
 #playerLabel {
   position: absolute;
   top: 150px;
@@ -777,8 +797,8 @@ button:active {
 
 #strike1Image {
   position: absolute;
-  top: 80px;
-  left: 888px;
+  top: 90px;
+  left: 922px;
   height: 50px;
   width: 50px;
   border: none;
@@ -796,8 +816,8 @@ button:active {
 
 #strike2Image {
   position: absolute;
-  top: 80px;
-  left: 932px;
+  top: 90px;
+  left: 966px;
   height: 50px;
   width: 50px;
   border: none;
@@ -815,8 +835,8 @@ button:active {
 
 #strike3Image {
   position: absolute;
-  top: 80px;
-  left: 976px;
+  top: 90px;
+  left: 1010px;
   height: 50px;
   width: 50px;
   border: none;
