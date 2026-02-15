@@ -1325,7 +1325,7 @@ function drawStaticElements() {
     ctx.translate(centerX, centerY);
     ctx.scale(levelGraphicAnim.scale, levelGraphicAnim.scale);
     ctx.translate(-centerX, -centerY);
-    ctx.drawImage(currentLevelGraphic, 730, 130, 110, 110);
+    ctx.drawImage(currentLevelGraphic, 730, 110, 110, 110);
     ctx.restore();
     
     //ctx.drawImage(scoreBoardBck, 380, 0, 250*2.9, 100*2.9); //scoreboard background
