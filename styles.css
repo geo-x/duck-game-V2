@@ -24,13 +24,13 @@ body {
 
 #spriteCanvas {
   position: absolute;
-  top: 355px;
-  left: 832px;
-  width: 256px;
-  height: 340px;
+  top: 0px;
+  left: 0px;
+  width: 1920px;
+  height: 1080px;
   z-index: 15;
   pointer-events: none;
-  visibility: hidden;
+  visibility: visible;
 }
 
 .container {
@@ -1087,4 +1087,77 @@ button:active {
 
 .hidden {
   display: none;
+}
+/*--------------freeplay modal--------------------------------------------------*/
+#freeplayModal {
+  position: absolute;
+  top: 300px;
+  left: 660px;
+  height: 450px;
+  width: 600px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(101, 246, 110, 0.1);
+  padding: 0px;
+  background-color: transparent;
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  z-index: 13;
+}
+
+.freeplayModalImage {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.freeplayButton {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #ff6348 0%, #ff8c42 100%);
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  z-index: 14;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+  width: auto;
+  height: auto;
+}
+
+.freeplayButton:hover {
+  transform: translateX(-50%) scale(1.05);
+}
+
+.freeplayButton:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+.dontShowAgain {
+  position: absolute;
+  bottom: 25px;
+  right: 30px;
+  color: white;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  z-index: 14;
+}
+
+.dontShowAgain input {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
 }

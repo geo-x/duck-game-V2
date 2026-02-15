@@ -94,6 +94,18 @@ const strkBox1 = document.getElementById('strk1Box');
 const strkBox2 = document.getElementById('strk2Box');
 const strkBox3 = document.getElementById('strk3Box');
 
+// Freeplay mode elements
+const levelSelectText = document.getElementById('levelSelectText');
+const levelButtons = document.querySelector('.levelButtons');
+const level1Button = document.getElementById('level1Graphic');
+const level2Button = document.getElementById('level2Graphic');
+const level3Button = document.getElementById('level3Graphic');
+const level4Button = document.getElementById('level4Graphic');
+const levelButtonsArray = [level1Button, level2Button, level3Button, level4Button];
+const freeplayModal = document.getElementById('freeplayModal');
+const freeplayButton = document.getElementById('freeplayButton'); // "QUACK ON" button
+const dontShowCheckbox = document.getElementById('dontShowCheckbox');
+
 // Victory sprite animation system
 const spriteAnimation = {
   spriteSheet: new Image(),
@@ -242,6 +254,11 @@ if (window.gsap) {
   gsap.set(levelUpPopUp, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
   gsap.set(levelUpText, { opacity: 0 });
   gsap.set(nextLevelButton, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  
+  // Initialize freeplay modal
+  if (freeplayModal) {
+    gsap.set(freeplayModal, { scale: 0, opacity: 0, transformOrigin: '50% 50%', pointerEvents: 'none' });
+  }
 }
 
 /*---------------------------------------------sounds-------------------------------------------------*/
@@ -483,6 +500,14 @@ function replay() {
   // musicLoop1.stop();                                 //stop music
   // musicLoop1.play();                                        //play sound
   
+  // Reset freeplay mode and hide level select buttons
+  isInFreeplayMode = false;
+  nextLevelButton.textContent = 'NEXT LEVEL';
+  levelSelectText.style.visibility = 'hidden';
+  levelButtons.style.visibility = 'hidden';
+  levelButtonsArray.forEach(btn => btn.classList.remove('selected'));
+  stopConfetti();
+  
   console.log(`xxxxxxxxxxx Hi Score is now: ${hiScore}`);
   console.log(`xxxxxxxxxxxGame restarted. Score: ${score}, Strikes: ${strikes}, Inning: ${inning}`);
 }
@@ -495,6 +520,23 @@ document.getElementById("playAgainButton").addEventListener("click", replay);
 document.getElementById("globalMute").addEventListener("click", toggleGlobalMute);
 document.getElementById("nextLevelButton").addEventListener("click", proceedToNextLevel);
 
+// Level select button handlers (freeplay mode)
+if (levelButtonsArray && levelButtonsArray.length > 0) {
+  levelButtonsArray.forEach((button, index) => {
+    if (button) {
+      const levelNum = index + 1;
+      button.addEventListener('click', () => {
+        selectLevelInFreeplay(levelNum);
+      });
+    }
+  });
+}
+
+// Freeplay modal "QUACK ON" button handler
+if (freeplayButton) {
+  freeplayButton.addEventListener('click', startSelectedLevel);
+}
+
 // Prevent keyboard from triggering nextLevelButton
 nextLevelButton.addEventListener('keydown', (e) => {
   if (e.code === 'Space' || e.code === 'Enter') {
@@ -506,6 +548,10 @@ nextLevelButton.addEventListener('keydown', (e) => {
 // Initialize pause button styling on page load
 pauseButton.classList.add('running');
 globalMuteButton.classList.add('unmuted');
+
+// Initialize level select buttons (hidden until level 4 completion)
+levelSelectText.style.visibility = 'hidden';
+levelButtons.style.visibility = 'hidden';
 
 /////////////////////////////////////////////////////////////////
 
@@ -811,6 +857,11 @@ let inning3Score = 0;
   
   // Track if we're currently showing level popup
   let isShowingLevelPopup = false;
+  
+  // Freeplay mode variables
+  let isInFreeplayMode = false;
+  let freeplayModalShown = false; // Track if "don't show again" for freeplay info
+  let selectedLevelInFreeplay = null; // Track which level was selected in freeplay
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Level configuration object
@@ -1073,7 +1124,7 @@ function changeDuckVelocity(newVelocity) {
 
 // Show level unlock popup
 function showLevelPopup(levelNumber) {
-  console.log(`🎉 Showing Level ${levelNumber-1} popup`);
+  console.log(`🎉 Showing Level ${levelNumber} popup (isInFreeplayMode: ${isInFreeplayMode})`);
   isShowingLevelPopup = true;
   isRunning = false; // Pause the game
   
@@ -1086,7 +1137,7 @@ function showLevelPopup(levelNumber) {
   }, 300); // Start sprite 300ms into popup animation
   
   // Update the popup text to show the COMPLETED level (not the new level)
-  const completedLevel = levelNumber - 1;
+  const completedLevel = levelNumber;
   levelUpText.textContent = `LEVEL ${completedLevel} `;
   
   // Play the appropriate fanfare for the completed level
@@ -1102,6 +1153,44 @@ function showLevelPopup(levelNumber) {
       });
     }
     console.log(`Playing fanfare ${completedLevel} (for completing level ${completedLevel})`);
+  }
+  
+  // LEVEL 4 COMPLETION: Show confetti and level select buttons
+  if (isInFreeplayMode) {
+    // Start confetti animation
+    startConfetti();
+    
+    // Change button text to "FREE PLAY MODE"
+    nextLevelButton.textContent = 'FREE PLAY MODE';
+    
+    // Show and fade in the level select buttons and text
+    levelSelectText.style.visibility = 'visible';
+    levelButtons.style.visibility = 'visible';
+    
+    if (window.gsap) {
+      gsap.set(levelSelectText, { opacity: 0 });
+      gsap.set(levelButtonsArray, { opacity: 0 });
+      
+      // Fade in level select text and buttons while popup is showing
+      gsap.to(levelSelectText, { 
+        duration: 1.2, 
+        opacity: 1, 
+        ease: 'power2.inOut', 
+        delay: 0.8
+      });
+      
+      levelButtonsArray.forEach((button, index) => {
+        gsap.to(button, { 
+          duration: 1.2, 
+          opacity: 1, 
+          ease: 'power2.inOut', 
+          delay: 0.8 + (index * 0.1)
+        });
+      });
+    } else {
+      levelSelectText.style.opacity = '1';
+      levelButtonsArray.forEach(button => button.style.opacity = '1');
+    }
   }
   
   // Animate popup in with GSAP (same as gameOverPopUp)
@@ -1158,13 +1247,46 @@ function showLevelPopup(levelNumber) {
   }
 }
 
-// Proceed to next level (called by NEXT LEVEL button)
+// Proceed to next level (called by NEXT LEVEL button) or show freeplay modal
 function proceedToNextLevel() {
-  console.log('Next Level button clicked');
+  console.log('Next Level button clicked (isInFreeplayMode: ' + isInFreeplayMode + ')');
   
   // Stop sprite animation
   spriteAnimation.stop();
   
+  // If in freeplay mode, show the freeplay modal instead of proceeding to next level
+  if (isInFreeplayMode) {
+    console.log('🎮 Showing freeplay modal');
+    
+    // Hide level completion popup
+    if (window.gsap) {
+      gsap.to(levelUpPopUp, { duration: 0.3, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+        levelUpPopUp.style.pointerEvents = 'none';
+      }});
+      gsap.to(nextLevelButton, { duration: 0.3, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+        nextLevelButton.style.pointerEvents = 'none';
+      }});
+      gsap.to(levelUpText, { duration: 0.3, opacity: 0, ease: 'power2.in' });
+    } else {
+      nextLevelButton.style.opacity = '0';
+      levelUpPopUp.style.opacity = '0';
+      levelUpText.style.opacity = '0';
+      nextLevelButton.style.pointerEvents = 'none';
+      levelUpPopUp.style.pointerEvents = 'none';
+    }
+    
+    // Show freeplay modal (with slight delay for popup fade out)
+    setTimeout(() => {
+      showFreeplayModal();
+    }, 350);
+    
+    // Fade out confetti
+    stopConfetti();
+    
+    return;
+  }
+  
+  // Normal level progression (levels 1-3)
   // Hide popups
   if (window.gsap) {
     gsap.to(levelUpPopUp, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
@@ -1199,17 +1321,221 @@ function proceedToNextLevel() {
   // Animation loop is already running (animate() reschedules itself), don't call requestAnimationFrame again
 }
 
+/////////////////////////////////////////////////////////////////////////////////////
+// CONFETTI ANIMATION SYSTEM
+/////////////////////////////////////////////////////////////////////////////////////
+
+const confettiParticles = [];
+
+class ConfettiPiece {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+    this.vx = (Math.random() - 0.5) * 12;
+    this.vy = Math.random() * -15 - 5; // Upward velocity
+    this.rotation = Math.random() * Math.PI * 2;
+    this.rotationSpeed = (Math.random() - 0.5) * 0.3;
+    this.gravity = 0.3;
+    this.life = 1;
+    this.decay = 0.01;
+    this.size = Math.random() * 6 + 3;
+    this.color = ['#FF6B6B', '#FFE66D', '#4ECDC4', '#FF6348', '#45B7D1', '#FFA502'][Math.floor(Math.random() * 6)];
+  }
+
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += this.gravity;
+    this.rotation += this.rotationSpeed;
+    this.life -= this.decay;
+  }
+
+  draw(context) {
+    context.save();
+    context.globalAlpha = this.life;
+    context.translate(this.x, this.y);
+    context.rotate(this.rotation);
+    context.fillStyle = this.color;
+    context.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+    context.restore();
+  }
+
+  isDead() {
+    return this.life <= 0 || this.y > canvas.height;
+  }
+}
+
+function startConfetti() {
+  console.log('🎉 Starting confetti animation');
+  // Create burst of confetti from center of screen
+  const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
+  console.log(`🎉 Confetti burst from (${centerX}, ${centerY})`);
+  
+  for (let i = 0; i < 60; i++) {
+    confettiParticles.push(new ConfettiPiece(centerX, centerY));
+  }
+  console.log(`🎉 Created ${confettiParticles.length} confetti particles`);
+}
+
+function stopConfetti() {
+  console.log('🛑 Stopping confetti animation');
+  confettiParticles.length = 0;
+}
+
+function updateConfetti() {
+  console.log(`🎨 updateConfetti() called - ${confettiParticles.length} particles, spriteCtx:`, spriteCtx ? 'EXISTS' : 'NULL');
+  
+  // Draw confetti on sprite canvas (on top layer)
+  for (let i = confettiParticles.length - 1; i >= 0; i--) {
+    confettiParticles[i].update();
+    if (i === 0) {
+      console.log(`🎨 Drawing confetti particle 0:`, confettiParticles[i]);
+    }
+    confettiParticles[i].draw(spriteCtx);
+    
+    if (confettiParticles[i].isDead()) {
+      confettiParticles.splice(i, 1);
+    }
+  }
+}
+
+/////////////////////////////////////////////////////////////////////////////////////
+// FREEPLAY MODE FUNCTIONS
+/////////////////////////////////////////////////////////////////////////////////////
+
+function showFreeplayModal() {
+  console.log('📋 Showing freeplay modal');
+  
+  // Check if freeplay modal HTML element exists
+  if (!freeplayModal) {
+    console.warn('⚠️ Freeplay modal HTML element not found - add #freeplayModal to your index.html');
+    return;
+  }
+  
+  // Check if user has seen this before (don't show again)
+  if (freeplayModalShown) {
+    console.log('ℹ️ Freeplay modal already shown, skipping');
+    return;
+  }
+  
+  isShowingLevelPopup = true;
+  
+  // Show freeplay modal with animation
+  if (window.gsap && freeplayModal) {
+    gsap.set(freeplayModal, { scale: 0, opacity: 0, pointerEvents: 'none' });
+    
+    gsap.to(freeplayModal, {
+      duration: 0.5,
+      scale: 1,
+      opacity: 1,
+      ease: 'back.out(1.7)',
+      onStart: () => {
+        if (freeplayModal) freeplayModal.style.pointerEvents = 'auto';
+      },
+      onComplete: () => {
+        if (freeplayButton) freeplayButton.blur();
+        if (freeplayButton) {
+          gsap.to(freeplayButton, {
+            rotation: 5,
+            duration: 0.1,
+            yoyo: true,
+            repeat: 3,
+            ease: 'power1.inOut'
+          });
+        }
+      }
+    });
+  } else if (freeplayModal) {
+    freeplayModal.style.opacity = '1';
+    freeplayModal.style.pointerEvents = 'auto';
+    if (freeplayButton) freeplayButton.blur();
+  }
+}
+
+function hideFreeplayModal() {
+  console.log('❌ Hiding freeplay modal');
+  
+  if (!freeplayModal) return;
+  
+  if (window.gsap && freeplayModal) {
+    gsap.to(freeplayModal, {
+      duration: 0.3,
+      scale: 0,
+      opacity: 0,
+      ease: 'power2.in',
+      onComplete: () => {
+        if (freeplayModal) freeplayModal.style.pointerEvents = 'none';
+      }
+    });
+  } else if (freeplayModal) {
+    freeplayModal.style.opacity = '0';
+    freeplayModal.style.pointerEvents = 'none';
+  }
+}
+
+function selectLevelInFreeplay(levelNumber) {
+  console.log(`✅ Level ${levelNumber} selected in freeplay mode`);
+  
+  selectedLevelInFreeplay = levelNumber;
+  
+  // Update button visual states (radio button behavior)
+  levelButtonsArray.forEach((button, index) => {
+    const btnLevel = index + 1;
+    if (btnLevel === levelNumber) {
+      button.classList.add('selected');
+    } else {
+      button.classList.remove('selected');
+    }
+  });
+}
+
+function startSelectedLevel() {
+  console.log(`🎮 Starting level ${selectedLevelInFreeplay} from freeplay selection`);
+  
+  // Check "don't show again" checkbox
+  if (dontShowCheckbox && dontShowCheckbox.checked) {
+    freeplayModalShown = true;
+    console.log(`✔️ "Don't show again" checked - freeplay modal will not appear on next level 4 completion`);
+  }
+  
+  // Hide modal
+  hideFreeplayModal();
+  
+  // Transition to selected level
+  if (selectedLevelInFreeplay && selectedLevelInFreeplay >= 1 && selectedLevelInFreeplay <= 4) {
+    // Brief fade-to-black transition for level switch
+    setTimeout(() => {
+      transitionToLevel(selectedLevelInFreeplay);
+      isShowingLevelPopup = false;
+      isRunning = true;
+      
+      // Restart spawn interval
+      clearInterval(spawnIntervalId);
+      console.log(`🔄 Starting level ${selectedLevelInFreeplay}`);
+      spawnOneDuck();
+      spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
+    }, 300);
+  }
+}
+
 // Check if hiScore threshold met for level up
 function checkLevelUp() {
-  // Only allow automatic level progression up to level 4
-  // After level 4 is complete, player enters freeplay mode (manual level selection)
-  if (!isShowingLevelPopup && currentLevel < 4) {
+  if (!isShowingLevelPopup) {
     const currentConfig = levelConfig[currentLevel];
-    if (hiScore >= currentConfig.threshold && !levelUnlocked[currentLevel]) {
-      // First time reaching this level - show popup
-      levelUnlocked[currentLevel] = true;
-      highScoreArray[currentLevel - 1] = hiScore;
-      showLevelPopup(currentLevel + 1);
+    if (hiScore >= currentConfig.threshold) {
+      if (currentLevel < 4 && !levelUnlocked[currentLevel]) {
+        // Levels 1-3: Show popup for completed level, then progress
+        levelUnlocked[currentLevel] = true;
+        highScoreArray[currentLevel - 1] = hiScore;
+        showLevelPopup(currentLevel);
+      } else if (currentLevel === 4 && !isInFreeplayMode) {
+        // Level 4: Enter freeplay mode (show level select + confetti)
+        levelUnlocked[currentLevel] = true;
+        highScoreArray[currentLevel - 1] = hiScore;
+        isInFreeplayMode = true;
+        showLevelPopup(currentLevel);
+      }
     }
   }
 }
@@ -1389,11 +1715,16 @@ function animate() {
     
   // Draw static elements after ducks (top layer)
   drawStaticElements();
-    
+  
   // Draw sprite animation overlay on level popup (playing or holding last frame)
   if (isShowingLevelPopup && (spriteAnimation.isPlaying || spriteAnimation.holdLastFrame) && spriteCtx) {
     spriteCtx.clearRect(0, 0, spriteCanvas.width, spriteCanvas.height);
-    spriteAnimation.draw(spriteCtx, 25, 34, 205, 272); // was 0,0,256,340
+    spriteAnimation.draw(spriteCtx, 755, 390, 205, 272); // centered on popup
+  }
+  
+  // Update and render confetti AFTER sprite animation (so it draws on top)
+  if (confettiParticles.length > 0) {
+    updateConfetti();
   }
 }
 
