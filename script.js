@@ -1577,6 +1577,20 @@ function startSelectedLevel(e) {
   duckArray.splice(0);
   console.log('🦆 Cleared duck array for freeplay');
   
+  // Reset score and inning state for fresh level start
+  score = 0;
+  strikes = 0;
+  inning = 1;
+  inning1Score = 0;
+  inning2Score = 0;
+  inning3Score = 0;
+  inningStartScores = [0, 0, 0];
+  gameScore.textContent = String(score).padStart(4, '0');
+  inn1Score.textContent = String(0).padStart(4, '0');
+  inn2Score.textContent = String(0).padStart(4, '0');
+  inn3Score.textContent = String(0).padStart(4, '0');
+  console.log('🎯 Score, strikes, and inning displays reset to 0');
+  
   // Clear keyboard tracking state to prevent gate color desync
   keysPressed.clear();
   groupKeysPressed['1'].clear();
