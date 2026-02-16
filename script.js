@@ -1598,15 +1598,33 @@ function startSelectedLevel(e) {
     `;
     document.body.appendChild(fadeOverlay);
     
-    // Fade to black
+    // Fade to black (doubled duration to 0.8s)
     gsap.to(fadeOverlay, {
       opacity: 1,
-      duration: 0.4,
+      duration: 0.8,
+      onStart: () => {
+        // Show the level graphic while fading to black
+        const levelGraphic = document.getElementById(`l${selectedLevelInFreeplay}LargeGraphic`);
+        if (levelGraphic) {
+          gsap.fromTo(levelGraphic,
+            { opacity: 0, scale: 0 },
+            { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.7)' }
+          );
+        }
+      },
       onComplete: () => {
         // Start level while screen is black
         transitionToLevel(selectedLevelInFreeplay);
         isShowingLevelPopup = false;
         isRunning = true;
+        
+        // Re-display the high score after transition (in case it was reset)
+        const levelHighScore = highScoreArray[selectedLevelInFreeplay - 1];
+        const gameHiScore = document.getElementById('gameHiScore');
+        if (gameHiScore) {
+          gameHiScore.textContent = String(levelHighScore).padStart(4, '0');
+          console.log(`📊 High score restored for Level ${selectedLevelInFreeplay}: ${levelHighScore}`);
+        }
         
         // Restart spawn interval
         clearInterval(spawnIntervalId);
@@ -1614,10 +1632,21 @@ function startSelectedLevel(e) {
         spawnOneDuck();
         spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
         
-        // Fade from black
+        // Fade from black (doubled duration to 0.8s)
         gsap.to(fadeOverlay, {
           opacity: 0,
-          duration: 0.4,
+          duration: 0.8,
+          onStart: () => {
+            // Hide the level graphic as we fade back in
+            const levelGraphic = document.getElementById(`l${selectedLevelInFreeplay}LargeGraphic`);
+            if (levelGraphic) {
+              gsap.to(levelGraphic, {
+                opacity: 0,
+                scale: 0,
+                duration: 0.8
+              });
+            }
+          },
           onComplete: () => {
             fadeOverlay.remove();
           }
