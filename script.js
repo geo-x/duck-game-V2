@@ -531,16 +531,18 @@ if (levelButtonsArray && levelButtonsArray.length > 0) {
   levelButtonsArray.forEach((button, index) => {
     if (button) {
       const levelNum = index + 1;
-      button.addEventListener('click', () => {
-        selectLevelInFreeplay(levelNum);
+      button.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // Pass true to indicate this click came from the modal
+        selectLevelInFreeplay(levelNum, true);
       });
     }
   });
 }
 
-// Freeplay modal "QUACK ON" button handler
+// Freeplay modal "QUACK ON" button handler - just closes the modal
 if (freeplayButton) {
-  freeplayButton.addEventListener('click', startSelectedLevel);
+  freeplayButton.addEventListener('click', hideFreeplayModal);
 }
 
 // Prevent keyboard from triggering nextLevelButton
@@ -1525,7 +1527,7 @@ function hideFreeplayModal() {
   }
 }
 
-function selectLevelInFreeplay(levelNumber) {
+function selectLevelInFreeplay(levelNumber, fromModal = false) {
   console.log(`✅ Level ${levelNumber} selected in freeplay mode`);
   
   selectedLevelInFreeplay = levelNumber;
@@ -1547,14 +1549,28 @@ function selectLevelInFreeplay(levelNumber) {
     gameHiScore.textContent = String(levelHighScore).padStart(4, '0');
     console.log(`📊 High score loaded for Level ${levelNumber}: ${levelHighScore}`);
   }
+  
+  // If level button clicked from modal, directly start the game
+  if (fromModal) {
+    console.log(`🎮 Starting game directly from level button click`);
+    startSelectedLevel();
+  }
 }
 
-function startSelectedLevel() {
+function startSelectedLevel(e) {
+  if (e) e.stopPropagation();
+  
+  // Validate that a level is selected
+  if (!selectedLevelInFreeplay || selectedLevelInFreeplay < 1 || selectedLevelInFreeplay > 4) {
+    console.warn('⚠️ No valid level selected. Please click a level button first.');
+    return;
+  }
+  
   console.log(`🎮 Starting level ${selectedLevelInFreeplay} from freeplay selection`);
   
   // Clear duckArray to remove existing ducks from screen
   duckArray.splice(0);
-  console.log('🦆 Cleared duck array for freeplay');
+  console.log('🦆 Cleared duck array for freeplay');  
   
   // Check "don't show again" checkbox
   if (dontShowCheckbox && dontShowCheckbox.checked) {
@@ -1565,20 +1581,49 @@ function startSelectedLevel() {
   // Hide modal
   hideFreeplayModal();
   
-  // Transition to selected level
+  // Fade to black transition before starting game
   if (selectedLevelInFreeplay && selectedLevelInFreeplay >= 1 && selectedLevelInFreeplay <= 4) {
-    // Brief fade-to-black transition for level switch
-    setTimeout(() => {
-      transitionToLevel(selectedLevelInFreeplay);
-      isShowingLevelPopup = false;
-      isRunning = true;
-      
-      // Restart spawn interval
-      clearInterval(spawnIntervalId);
-      console.log(`🔄 Starting level ${selectedLevelInFreeplay}`);
-      spawnOneDuck();
-      spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
-    }, 300);
+    // Create temporary overlay for fade effect
+    const fadeOverlay = document.createElement('div');
+    fadeOverlay.style.cssText = `
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      opacity: 0;
+      z-index: 999;
+      pointer-events: none;
+    `;
+    document.body.appendChild(fadeOverlay);
+    
+    // Fade to black
+    gsap.to(fadeOverlay, {
+      opacity: 1,
+      duration: 0.4,
+      onComplete: () => {
+        // Start level while screen is black
+        transitionToLevel(selectedLevelInFreeplay);
+        isShowingLevelPopup = false;
+        isRunning = true;
+        
+        // Restart spawn interval
+        clearInterval(spawnIntervalId);
+        console.log(`🔄 Starting level ${selectedLevelInFreeplay}`);
+        spawnOneDuck();
+        spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
+        
+        // Fade from black
+        gsap.to(fadeOverlay, {
+          opacity: 0,
+          duration: 0.4,
+          onComplete: () => {
+            fadeOverlay.remove();
+          }
+        });
+      }
+    });
   }
 }
 
