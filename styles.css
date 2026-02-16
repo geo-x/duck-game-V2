@@ -1125,7 +1125,8 @@ button:active {
   font-weight: bold;
   color: white;
   background: linear-gradient(135deg, #ff6348 0%, #ff8c42 100%);
-  border: none;
+  border: black;
+  border-width: 2px;
   border-radius: 25px;
   cursor: pointer;
   z-index: 14;
@@ -1160,4 +1161,21 @@ button:active {
   cursor: pointer;
   width: 16px;
   height: 16px;
+}
+/*--------------large level graphics for freeplay mode--------------------------------------------------*/
+.largeLevelGraphics {
+  position: absolute;
+  top: 300px;
+  left: 735px;
+  height: 450px;
+  width: 450px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(101, 246, 110, 0.1);
+  padding: 0px;
+  background-color: transparent;
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  z-index: 13;
 }

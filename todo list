@@ -1,3 +1,4 @@
+import { startTransition } from "react";
 
 
 changed line 1088
@@ -23,4 +24,17 @@ const levelConfig = {
     3: { threshold: 50, spawnSpeed: 2000, duckVelocity: 2 },
     4: { threshold: Infinity, spawnSpeed: 1000, duckVelocity: 2 }
   };
+
+for 16/2/
+clear duck array when free play mode startTransition to prevent ducks from previous 
+levels from appearing in free play mode. 
+This ensures a fresh start for players entering free play mode and prevents any leftover ducks from interfering 
+with the new gameplay experience.
+
+remeber to store high scores for each level
+in an array so that they can be displayed in the level select screen during free play mode.
+
+code radio button behaviour for level select buttons in free play mode
+
+
 

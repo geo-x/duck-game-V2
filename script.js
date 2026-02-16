@@ -106,7 +106,7 @@ const freeplayModal = document.getElementById('freeplayModal');
 const freeplayButton = document.getElementById('freeplayButton'); // "QUACK ON" button
 const dontShowCheckbox = document.getElementById('dontShowCheckbox');
 
-// Victory sprite animation system
+// Victory duck sprite animation system
 const spriteAnimation = {
   spriteSheet: new Image(),
   isPlaying: false,
@@ -274,6 +274,12 @@ const musicLoop2 = new Howl({
   volume: 0.5,  
 });  
 
+const freeplayTheme = new Howl({
+  src:['sounds/music/ambiduckstrous main theme 1.mp3'],
+  volume: 0.5,
+  loop: false
+});
+
 //musicLoop1.play();
 
 
@@ -339,7 +345,7 @@ const fanfare4 = new Howl({
 });
 
 /*---------------------------------------------sound groups for slider control-------------------------------------------*/
-const musicGroup = [musicLoop1, musicLoop2];
+const musicGroup = [musicLoop1, musicLoop2, freeplayTheme];
 const sfxGroup = [gateHitSound, gameOverSound, playAgain, pop1, pop2, pop3, pop4, pop5, fanfare1, fanfare2, fanfare3, fanfare4];
 
 /*---------------------------------------------pop sound cycling function-------------------------------------------*/
@@ -852,6 +858,41 @@ let inning3Score = 0;
   // High scores tracking per level (index 0 = Level 1, etc.)
   let highScoreArray = [0, 0, 0, 0];
   
+  // Load high scores from localStorage on init
+  function loadHighScores() {
+    const stored = localStorage.getItem('duckHuntHighScores');
+    if (stored) {
+      try {
+        highScoreArray = JSON.parse(stored);
+        console.log('📂 High scores loaded from localStorage:', highScoreArray);
+      } catch (e) {
+        console.error('Failed to parse stored high scores:', e);
+      }
+    }
+  }
+  
+  // Save high scores to localStorage
+  function saveHighScores() {
+    localStorage.setItem('duckHuntHighScores', JSON.stringify(highScoreArray));
+    console.log('💾 High scores saved to localStorage:', highScoreArray);
+  }
+  
+  // Check and update high score for current level
+  function checkHighScore(level, currentScore) {
+    if (level < 1 || level > highScoreArray.length) return;
+    
+    if (currentScore > highScoreArray[level - 1]) {
+      highScoreArray[level - 1] = currentScore;
+      console.log(`🏆 new high score for Level ${level}= ${highScoreArray[level - 1]}`);
+      saveHighScores();
+      return true; // New high score
+    }
+    return false; // Not a new high score
+  }
+  
+  // Initialize on page load
+  loadHighScores();
+  
   // Level unlock tracking (only unlocked when first achieved)
   let levelUnlocked = [true, false, false, false]; // Level 1 starts unlocked
   
@@ -967,6 +1008,8 @@ function checkCollisions(duck, index) {
         // FAIL! Colors don't match - remove immediately
         handleCollision(duck.x, duck.y, duck.color);
         strikes++;
+        // Check high score after each strike
+        checkHighScore(currentLevel, score);
         console.log(`❌ WRONG COLOR! ${duck.color} duck hit ${collidedGate.color} gate!`);
         console.log(`Innings ${inning} - Score: ${score}`);
         console.log(`Strike ${strikes}/${maxStrikes}`);
@@ -1014,6 +1057,8 @@ function checkCollisions(duck, index) {
         // Check if game over
         if (strikes >= maxStrikes) {
           console.log('🏁 GAME OVER! Final Score: ' + score);
+          // Final high score check
+          checkHighScore(currentLevel, score);
           // You can add game over logic here ///////////////////////////////////////////////////////
           ///////////////////////////////////////////////////////////////////////////////////////////
 
@@ -1407,6 +1452,12 @@ function updateConfetti() {
 function showFreeplayModal() {
   console.log('📋 Showing freeplay modal');
   
+  // Play freeplay theme music
+  if (typeof freeplayTheme !== 'undefined' && freeplayTheme) {
+    freeplayTheme.play();
+    console.log('🎵 Playing freeplay theme music');
+  }
+  
   // Check if freeplay modal HTML element exists
   if (!freeplayModal) {
     console.warn('⚠️ Freeplay modal HTML element not found - add #freeplayModal to your index.html');
@@ -1488,10 +1539,22 @@ function selectLevelInFreeplay(levelNumber) {
       button.classList.remove('selected');
     }
   });
+  
+  // Load and display high score for selected level
+  const levelHighScore = highScoreArray[levelNumber - 1];
+  const gameHiScore = document.getElementById('gameHiScore');
+  if (gameHiScore) {
+    gameHiScore.textContent = String(levelHighScore).padStart(4, '0');
+    console.log(`📊 High score loaded for Level ${levelNumber}: ${levelHighScore}`);
+  }
 }
 
 function startSelectedLevel() {
   console.log(`🎮 Starting level ${selectedLevelInFreeplay} from freeplay selection`);
+  
+  // Clear duckArray to remove existing ducks from screen
+  duckArray.splice(0);
+  console.log('🦆 Cleared duck array for freeplay');
   
   // Check "don't show again" checkbox
   if (dontShowCheckbox && dontShowCheckbox.checked) {
@@ -1719,7 +1782,7 @@ function animate() {
   // Draw sprite animation overlay on level popup (playing or holding last frame)
   if (isShowingLevelPopup && (spriteAnimation.isPlaying || spriteAnimation.holdLastFrame) && spriteCtx) {
     spriteCtx.clearRect(0, 0, spriteCanvas.width, spriteCanvas.height);
-    spriteAnimation.draw(spriteCtx, 755, 390, 205, 272); // centered on popup
+    spriteAnimation.draw(spriteCtx, 855, 390, 205, 272); // centered on popup
   }
   
   // Update and render confetti AFTER sprite animation (so it draws on top)
