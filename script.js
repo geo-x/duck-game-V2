@@ -1070,6 +1070,12 @@ function checkCollisions(duck, index) {
           console.log('🏁 GAME OVER! Final Score: ' + score);
           // Final high score check
           checkHighScore(currentLevel, score);
+          
+          // Clear all remaining ducks so they don't render as strays during game over popup
+          duckArray.length = 0;
+          collisionParticles.length = 0;
+          console.log('🧹 Cleared all ducks and particles on game over');
+          
           // You can add game over logic here ///////////////////////////////////////////////////////
           ///////////////////////////////////////////////////////////////////////////////////////////
 
