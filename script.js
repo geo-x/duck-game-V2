@@ -497,6 +497,8 @@ function replay() {
     inning1Score = 0; // Reset inning scores
     inning2Score = 0;
     inning3Score = 0;
+    
+    inningStartScores = [0, 0, 0]; // Track score at START of each inning for accurate calculation
 
     inn1Score.textContent = String(0).padStart(4, '0'); //reset inning score displays
     inn2Score.textContent = String(0).padStart(4, '0');
@@ -848,6 +850,7 @@ const gateR= new Gate(1350, 1000,'black',150,20, false);
 let inning1Score = 0;
 let inning2Score = 0;
 let inning3Score = 0;
+let inningStartScores = [0, 0, 0]; // Track score at START of each inning [inn1, inn2, inn3]
  
   let hiScore = 0;
 
@@ -994,13 +997,15 @@ function checkCollisions(duck, index) {
         if (inning === 1) {
         inning1Score = score;
         inn1Score.textContent = String(score).padStart(4, '0');
+        inningStartScores[1] = score; // Store score at START of inning 2
         
         }else if (inning === 2) {
-        inning2Score = score - inning1Score;
+        inning2Score = score - inningStartScores[1];
         inn2Score.textContent = String(inning2Score).padStart(4, '0');
+        inningStartScores[2] = score; // Store score at START of inning 3
        
       }else{
-        inning3Score = score - (inning1Score + inning2Score);
+        inning3Score = score - inningStartScores[2];
         inn3Score.textContent = String(inning3Score).padStart(4, '0');
       }
 
