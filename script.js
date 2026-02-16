@@ -473,7 +473,20 @@ function replay() {
   isRunning = true;  
   // Animation loop is already running (animate() reschedules itself), don't call requestAnimationFrame again
   duckArray.length = 0;  
-  collisionParticles.length = 0;                             
+  collisionParticles.length = 0;
+  
+  // Clear keyboard tracking state to prevent gate color desync in freeplay
+  keysPressed.clear();
+  groupKeysPressed['1'].clear();
+  groupKeysPressed['2'].clear();
+  groupKeysPressed['3'].clear();
+  groupKeysPressed['4'].clear();
+  tripleSelected['1'] = false;
+  tripleSelected['2'] = false;
+  tripleSelected['3'] = false;
+  tripleSelected['4'] = false;
+  console.log('🎮 Cleared keyboard state tracking for fresh game');
+                             
   clearInterval(spawnIntervalId);
   console.log(`🔄 REPLAY FUNCTION: Setting spawnSpeed to ${spawnSpeed}ms (currentLevel: ${currentLevel})`);
   spawnOneDuck();
@@ -1562,7 +1575,19 @@ function startSelectedLevel(e) {
   
   // Clear duckArray to remove existing ducks from screen
   duckArray.splice(0);
-  console.log('🦆 Cleared duck array for freeplay');  
+  console.log('🦆 Cleared duck array for freeplay');
+  
+  // Clear keyboard tracking state to prevent gate color desync
+  keysPressed.clear();
+  groupKeysPressed['1'].clear();
+  groupKeysPressed['2'].clear();
+  groupKeysPressed['3'].clear();
+  groupKeysPressed['4'].clear();
+  tripleSelected['1'] = false;
+  tripleSelected['2'] = false;
+  tripleSelected['3'] = false;
+  tripleSelected['4'] = false;
+  console.log('🎮 Cleared keyboard state tracking for fresh level start');  
   
   // Check "don't show again" checkbox
   if (dontShowCheckbox && dontShowCheckbox.checked) {
