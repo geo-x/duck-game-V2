@@ -506,12 +506,16 @@ function replay() {
   // musicLoop1.stop();                                 //stop music
   // musicLoop1.play();                                        //play sound
   
-  // Reset freeplay mode and hide level select buttons
-  isInFreeplayMode = false;
-  nextLevelButton.textContent = 'NEXT LEVEL';
-  levelSelectText.style.visibility = 'hidden';
-  levelButtons.style.visibility = 'hidden';
-  levelButtonsArray.forEach(btn => btn.classList.remove('selected'));
+  // Reset freeplay mode and hide level select buttons (but keep them visible if IN freeplay mode)
+  if (!isInFreeplayMode) {
+    isInFreeplayMode = false;
+    nextLevelButton.textContent = 'NEXT LEVEL';
+    levelSelectText.style.visibility = 'hidden';
+    levelButtons.style.visibility = 'hidden';
+    levelButtonsArray.forEach(btn => btn.classList.remove('selected'));
+  } else {
+    console.log('🎮 Replaying in freeplay mode - keeping level buttons visible');
+  }
   stopConfetti();
   
   console.log(`xxxxxxxxxxx Hi Score is now: ${hiScore}`);
@@ -1202,7 +1206,7 @@ function showLevelPopup(levelNumber) {
     console.log(`Playing fanfare ${completedLevel} (for completing level ${completedLevel})`);
   }
   
-  // LEVEL 4 COMPLETION: Show confetti and level select buttons
+  // LEVEL 4 COMPLETION: Start confetti only
   if (isInFreeplayMode) {
     // Start confetti animation
     startConfetti();
@@ -1210,34 +1214,7 @@ function showLevelPopup(levelNumber) {
     // Change button text to "FREE PLAY MODE"
     nextLevelButton.textContent = 'FREE PLAY MODE';
     
-    // Show and fade in the level select buttons and text
-    levelSelectText.style.visibility = 'visible';
-    levelButtons.style.visibility = 'visible';
-    
-    if (window.gsap) {
-      gsap.set(levelSelectText, { opacity: 0 });
-      gsap.set(levelButtonsArray, { opacity: 0 });
-      
-      // Fade in level select text and buttons while popup is showing
-      gsap.to(levelSelectText, { 
-        duration: 1.2, 
-        opacity: 1, 
-        ease: 'power2.inOut', 
-        delay: 0.8
-      });
-      
-      levelButtonsArray.forEach((button, index) => {
-        gsap.to(button, { 
-          duration: 1.2, 
-          opacity: 1, 
-          ease: 'power2.inOut', 
-          delay: 0.8 + (index * 0.1)
-        });
-      });
-    } else {
-      levelSelectText.style.opacity = '1';
-      levelButtonsArray.forEach(button => button.style.opacity = '1');
-    }
+    // NOTE: Level buttons are shown in showFreeplayModal() after modal appears
   }
   
   // Animate popup in with GSAP (same as gameOverPopUp)
@@ -1474,6 +1451,10 @@ function showFreeplayModal() {
   
   isShowingLevelPopup = true;
   
+  // Show level select buttons and text when modal is ready to be shown
+  levelSelectText.style.visibility = 'visible';
+  levelButtons.style.visibility = 'visible';
+  
   // Show freeplay modal with animation
   if (window.gsap && freeplayModal) {
     gsap.set(freeplayModal, { scale: 0, opacity: 0, pointerEvents: 'none' });
@@ -1617,6 +1598,13 @@ function startSelectedLevel(e) {
         transitionToLevel(selectedLevelInFreeplay);
         isShowingLevelPopup = false;
         isRunning = true;
+        
+        // Reset pause button to running state (in case previous game was paused)
+        if (pauseButton) {
+          pauseButton.classList.remove('paused');
+          pauseButton.classList.add('running');
+          console.log('✅ Pause button reset to running state');
+        }
         
         // Re-display the high score after transition (in case it was reset)
         const levelHighScore = highScoreArray[selectedLevelInFreeplay - 1];
