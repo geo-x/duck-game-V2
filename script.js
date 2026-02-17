@@ -1576,6 +1576,24 @@ function selectLevelInFreeplay(levelNumber, fromModal = false) {
 function startSelectedLevel(e) {
   if (e) e.stopPropagation();
   
+  // Dismiss any active popups (game over, next level buttons) before starting new level
+  if (gameOverPopUp && gameOverPopUp.style.opacity !== '0') {
+    gsap.to(gameOverPopUp, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+      gameOverPopUp.style.pointerEvents = 'none';
+    }});
+  }
+  if (playAgainButton && playAgainButton.style.opacity !== '0') {
+    gsap.to(playAgainButton, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+      playAgainButton.style.pointerEvents = 'none';
+    }});
+  }
+  if (nextLevelButton && nextLevelButton.style.opacity !== '0') {
+    gsap.to(nextLevelButton, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+      nextLevelButton.style.pointerEvents = 'none';
+    }});
+  }
+  console.log('🧹 Dismissed any active popups before starting new level');
+  
   // Validate that a level is selected
   if (!selectedLevelInFreeplay || selectedLevelInFreeplay < 1 || selectedLevelInFreeplay > 4) {
     console.warn('⚠️ No valid level selected. Please click a level button first.');
