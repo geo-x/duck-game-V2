@@ -431,6 +431,13 @@ function toggleGlobalMute() {
 function replay() {  
   
   console.log('Replay button clicked');
+  
+  // Reload high score from localStorage for current level before checking
+  const storedHighScores = JSON.parse(localStorage.getItem('highScores')) || [0, 0, 0, 0];
+  highScoreArray = storedHighScores;
+  hiScore = highScoreArray[currentLevel - 1];
+  console.log(`📥 Loaded high score from localStorage: ${hiScore} for level ${currentLevel}`);
+  
               // Update hiScore if current score is higher
   if (window.gsap) {
     gsap.to(gameOverPopUp, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
@@ -766,16 +773,20 @@ class Duck {
   this.distanceAlongPath += this.velocity; // Assuming 'distanceAlongPath' is added to the constructor
   const distanceIncrease = this.distanceAlongPath - previousDistance;
   
-  // Sample log: log every 30 updates from first duck that exists
-  if (Math.random() < 0.03 && duckArray.length > 0) {
-    console.log(`🦆 Duck update - distance increase: ${distanceIncrease} (velocity: ${this.velocity})`, {
-      distanceAlongPath: this.distanceAlongPath,
-      velocity: this.velocity,
-      isRunning,
-      duckArrayLength: duckArray.length
-    });
-  }
 
+
+  ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Sample log: log every 30 updates from first duck that exists
+  // if (Math.random() < 0.03 && duckArray.length > 0) {
+  //   console.log(`🦆 Duck update - distance increase: ${distanceIncrease} (velocity: ${this.velocity})`, {
+  //     distanceAlongPath: this.distanceAlongPath,
+  //     velocity: this.velocity,
+  //     isRunning,
+  //     duckArrayLength: duckArray.length
+  //   });
+  // }
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// 
   // Get the point at the *current* distance
   const theSvgPath = new svgPathProperties(this.assignedPath);
   const point = theSvgPath.getPointAtLength(this.distanceAlongPath); // Loop path
@@ -1658,10 +1669,11 @@ function startSelectedLevel(e) {
         
         // Re-display the high score after transition (in case it was reset)
         const levelHighScore = highScoreArray[selectedLevelInFreeplay - 1];
+        hiScore = levelHighScore;  // Update hiScore variable, not just display
         const gameHiScore = document.getElementById('gameHiScore');
         if (gameHiScore) {
           gameHiScore.textContent = String(levelHighScore).padStart(4, '0');
-          console.log(`📊 High score restored for Level ${selectedLevelInFreeplay}: ${levelHighScore}`);
+          console.log(`📊 High score restored for Level ${selectedLevelInFreeplay}: ${levelHighScore} (hiScore var set to: ${hiScore})`);
         }
         
         // Restart spawn interval
@@ -1871,12 +1883,8 @@ function animate() {
         continue;
       }
 
-      // Check if duck has traveled beyond path length (prevents stray ducks from being visible)
-      const pathProps = new svgPathProperties(duck.assignedPath);
-      const totalPathLength = pathProps.getTotalLength();
-      
-      if (duck.y > canvas.height || duck.distanceAlongPath > totalPathLength) {
-        console.log('remove duck at index:', i, `(y: ${duck.y}, pathDist: ${duck.distanceAlongPath}, pathLen: ${totalPathLength})`);
+      if (duck.y > canvas.height) {
+        console.log('remove duck at index:', i);
         duckArray.splice(i, 1); //duckArray.splice(i, 1) removes one element at the current index i
         i--; //i-- decrements i to check the new element at the same index.
       }
