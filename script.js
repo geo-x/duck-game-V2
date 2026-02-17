@@ -1871,8 +1871,12 @@ function animate() {
         continue;
       }
 
-      if (duck.y > canvas.height) {
-        console.log('remove duck at index:', i);
+      // Check if duck has traveled beyond path length (prevents stray ducks from being visible)
+      const pathProps = new svgPathProperties(duck.assignedPath);
+      const totalPathLength = pathProps.getTotalLength();
+      
+      if (duck.y > canvas.height || duck.distanceAlongPath > totalPathLength) {
+        console.log('remove duck at index:', i, `(y: ${duck.y}, pathDist: ${duck.distanceAlongPath}, pathLen: ${totalPathLength})`);
         duckArray.splice(i, 1); //duckArray.splice(i, 1) removes one element at the current index i
         i--; //i-- decrements i to check the new element at the same index.
       }
