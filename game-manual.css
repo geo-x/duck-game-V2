@@ -1,0 +1,153 @@
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Clips anything outside the viewport */
+    background-color: #333; /* Dark color for the "letterbox" area */
+    box-sizing: border-box;
+}
+
+.game-canvas {
+    display: flex;
+    width: 1920px;
+    height: 1080px;
+    border: 2px solid rgb(234, 26, 26);
+    box-sizing: border-box;
+
+    /* Background stays inside this div's borders */
+    background-image: url("assets/gameOverviewAssets/tiled_bckGround1.png");  
+    background-size: cover;
+    background-repeat: no-repeat; 
+    background-clip: padding-box; 
+    background-color: #c2f2de;
+
+    /* Center the "canvas" if the screen is larger than 1920x1080 */
+    margin: 0 auto; 
+}
+
+.main-image {
+   width:980px;
+   height:650px;
+    
+}
+
+.box-1 {
+display: block;
+width: 470px;
+height: 1075px;
+/* border: 5px solid rgb(234, 26, 26);
+border-right: none; */
+
+}
+
+.type-logo {
+height: 50px;
+width: 200px; 
+margin-top: 30px;
+display: block;      /* Required to make margins work */
+margin-left: auto;   /* Distributes space evenly */
+margin-right: auto;
+}
+
+
+h1{
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.objective-header {
+    /* border:#333 solid 2px; */
+    display: flex;         /* Forces children to be side-by-side */
+    align-items: center;  /* Vertically aligns the duck with the text center */
+    gap: 10px;            /* Sets the specific distance between duck and text */
+}
+
+.duck-bulletPoint {
+    /* border:#333 solid 2px; */
+    width: 50px;
+    height: 50px;
+    margin: 5px; /* Center the image and add vertical spacing */
+    
+}
+
+.sub-heading {
+    /* border:#333 solid 2px; */
+    display: inline;
+    font-family: "Orbitron", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 3px;
+    text-align: left;
+    margin-left: 0px; 
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-style: dashed;
+    text-underline-offset: 10px; 
+}
+
+.text-general {
+    /* border:#333 solid 2px; */
+    font-family: "Orbitron", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 2px;
+    text-align: left;
+    margin-left: 20px; 
+}   
+
+.box-2 {
+display: block;
+width: 980px;
+height: 1075px;
+/* border: 5px solid rgb(234, 26, 26); */
+
+
+}
+
+span {
+    margin-left: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    width: 90px;height: 20px;
+    border:#333 solid 2px;
+    display: inline; /* Makes the span behave like a block element */
+    margin-bottom: 10px; /* Adds space below the span */
+    font-weight: 300;
+    color: #ffffff;
+    background-color: rgb(0, 0, 0);
+}
+
+.marine-duck { 
+
+    position: absolute; /* Allows precise positioning */
+    top: 700px; /* Centers vertically */
+    left: 150px; /* Centers horizontally */
+    display: block;
+  
+    opacity: 0.9; /* Slightly transparent for a subtle effect */
+    
+    width: 218px; /* Adjust the size as needed */
+    height: 297px; /* Maintain aspect ratio */
+    z-index: 10; /* Ensure it appears above other elements */
+}
+
+.box-3 {
+display: block;
+width: 470px;
+height: 1075px;
+/* border: 5px solid rgb(234, 26, 26);
+border-right: none; */
+
+}

@@ -1600,6 +1600,9 @@ function startSelectedLevel(e) {
     return;
   }
   
+  console.log(`🎮 USER SELECTED LEVEL: ${selectedLevelInFreeplay}`);
+  console.log(`📍 selectedLevelInFreeplay variable = ${selectedLevelInFreeplay}`);
+  
   console.log(`🎮 Starting level ${selectedLevelInFreeplay} from freeplay selection`);
   
   // Clear duckArray to remove existing ducks from screen
@@ -1780,6 +1783,7 @@ function transitionToLevel(newLevel) {
 
   // Update current level
   currentLevel = newLevel;
+  console.log(`✅ CURRENT LEVEL NOW SET TO: ${currentLevel}`);
   
   // Get level config
   const config = levelConfig[newLevel];
@@ -1787,7 +1791,10 @@ function transitionToLevel(newLevel) {
   // Swap background for Level 3+
   if (newLevel >= 3) {
     currentBackground = backgroundL2;
-    console.log('🌆 Background swapped to Level 2 background');
+    console.log(`🌆 Background swapped to Level 2 background (currently in Level ${currentLevel})`);
+  } else {
+    currentBackground = backgroundL1;  // Reset to Level 1 background for levels 1-2
+    console.log(`🌆 Level ${currentLevel} uses Level 1 background (currentBackground set to backgroundL1)`);
   }
   
   // Change spawn speed
@@ -1859,8 +1866,7 @@ function drawStaticElements() {
     ctx.drawImage(currentLevelGraphic, 730, 110, 110, 110);
     ctx.restore();
     
-    //ctx.drawImage(scoreBoardBck, 380, 0, 250*2.9, 100*2.9); //scoreboard background
-     //ctx.drawImage(scoreBoardBck, 440, 360, 200, 140); //hi score background
+  
 
     gateL.drawGate();
     gateLC.drawGate();
