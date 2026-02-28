@@ -132,14 +132,16 @@ span {
 .marine-duck { 
 
     position: absolute; /* Allows precise positioning */
-    top: 700px; /* Centers vertically */
-    left: 150px; /* Centers horizontally */
+    /* top: 700px;
+    left: 150px;  */
+     top: 790px; /* Centers vertically */
+    left: 1530px; /* Centers horizontally */
     display: block;
   
     opacity: 0.9; /* Slightly transparent for a subtle effect */
     
-    width: 218px; /* Adjust the size as needed */
-    height: 297px; /* Maintain aspect ratio */
+    width: 176px; /* Adjust the size as needed */
+    height: 240px; /* Maintain aspect ratio */
     z-index: 10; /* Ensure it appears above other elements */
 }
 
@@ -150,4 +152,17 @@ height: 1075px;
 /* border: 5px solid rgb(234, 26, 26);
 border-right: none; */
 
+}
+
+.general-duck{
+    position: absolute; /* Allows precise positioning */
+    top: 700px; /* Centers vertically */
+    left: 70px; /* Centers horizontally */
+    display: block;
+  
+    opacity: 0.9; /* Slightly transparent for a subtle effect */
+    
+    width: 396px; /* Adjust the size as needed */
+    height: 270px; /* Maintain aspect ratio */
+    z-index: 10; /* Ensure it appears above other elements */
 }
