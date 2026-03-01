@@ -544,13 +544,200 @@ function replay() {
   console.log(`xxxxxxxxxxxGame restarted. Score: ${score}, Strikes: ${strikes}, Inning: ${inning}`);
 }
 
+//GAME MANUAL FREEZE/UNFREEZE ///////////////////////////////////////////
 
+// Helper function to serialize duck array
+function serializeDuckArray() {
+  return duckArray.map(duck => ({
+    assignedPath: duck.assignedPath,
+    x: duck.x,
+    y: duck.y,
+    color: duck.color,
+    width: duck.width,
+    height: duck.height,
+    velocity: duck.velocity,
+    distanceAlongPath: duck.distanceAlongPath,
+    rotation: duck.rotation,
+    hasCollided: duck.hasCollided
+  }));
+}
+
+// Helper function to deserialize and reconstruct duck array
+function deserializeDuckArray(serializedDucks) {
+  duckArray = serializedDucks.map(duckData => {
+    const duck = new Duck(
+      duckData.assignedPath,
+      duckData.x,
+      duckData.y,
+      duckData.color,
+      duckData.width,
+      duckData.height,
+      duckData.velocity
+    );
+    // Restore exact state
+    duck.distanceAlongPath = duckData.distanceAlongPath;
+    duck.rotation = duckData.rotation;
+    duck.hasCollided = duckData.hasCollided;
+    return duck;
+  });
+}
+
+// Helper function to update score display on UI
+function updateScoreDisplay() {
+  const gameScore = document.getElementById('gameScore');
+  const gameHiScore = document.getElementById('gameHiScore');
+  const inn1Score = document.getElementById('inn1Score');
+  const inn2Score = document.getElementById('inn2Score');
+  const inn3Score = document.getElementById('inn3Score');
+  
+  if (gameScore) {
+    gameScore.textContent = String(score).padStart(4, '0');
+  }
+  if (gameHiScore) {
+    gameHiScore.textContent = String(hiScore).padStart(4, '0');
+  }
+  
+  // Update inning scores if they exist
+  if (inn1Score) {
+    inn1Score.textContent = String(inning).padStart(4, '0');
+  }
+  if (inn2Score) {
+    inn2Score.textContent = String(inning2Score).padStart(4, '0');
+  }
+  if (inn3Score) {
+    inn3Score.textContent = String(inning3Score).padStart(4, '0');
+  }
+}
+
+// Helper function to update strike display on UI
+function updateStrikeDisplay() {
+  if (strikes >= 1) {
+    strike1Image.style.opacity = '1';
+    strike1Image.style.pointerEvents = 'auto';
+  } else {
+    strike1Image.style.opacity = '0';
+    strike1Image.style.pointerEvents = 'none';
+  }
+  if (strikes >= 2) {
+    strike2Image.style.opacity = '1';
+    strike2Image.style.pointerEvents = 'auto';
+  } else {
+    strike2Image.style.opacity = '0';
+    strike2Image.style.pointerEvents = 'none';
+  }
+  if (strikes >= 3) {
+    strike3Image.style.opacity = '1';
+    strike3Image.style.pointerEvents = 'auto';
+  } else {
+    strike3Image.style.opacity = '0';
+    strike3Image.style.pointerEvents = 'none';
+  }
+}
+
+function freezeGameForManual() {
+  // Save complete game state to sessionStorage
+  const frozenState = {
+    gameFrozenForManual: true,
+    isRunning: isRunning,
+    spawnSpeed: spawnSpeed,
+    currentLevel: currentLevel,
+    score: score,
+    strikes: strikes,
+    inning: inning,
+    inning2Score: inning2Score,
+    inning3Score: inning3Score,
+    hiScore: hiScore,
+    duckArray: serializeDuckArray()
+  };
+  
+  sessionStorage.setItem('frozenGameState', JSON.stringify(frozenState));
+  
+  // Freeze the game
+  isRunning = false;
+  clearInterval(spawnIntervalId);
+  
+  // Pause GSAP animations
+  gsap.globalTimeline.pause();
+  
+  console.log('❄️  GAME FROZEN FOR MANUAL VIEW', frozenState);
+  
+  // Navigate to game manual
+  window.location.href = 'game-manual.html';
+}
+
+function resumeGameFromManual() {
+  // Check if returning from manual
+  const frozenStateJson = sessionStorage.getItem('frozenGameState');
+  
+  if (frozenStateJson) {
+    try {
+      const frozenState = JSON.parse(frozenStateJson);
+      
+      // Restore all game state variables
+      isRunning = frozenState.isRunning;
+      spawnSpeed = frozenState.spawnSpeed;
+      currentLevel = frozenState.currentLevel;
+      score = frozenState.score;
+      strikes = frozenState.strikes;
+      inning = frozenState.inning;
+      inning2Score = frozenState.inning2Score;
+      inning3Score = frozenState.inning3Score;
+      hiScore = frozenState.hiScore;
+      
+      // Restore duck array with exact positions and state
+      if (frozenState.duckArray && frozenState.duckArray.length > 0) {
+        deserializeDuckArray(frozenState.duckArray);
+      }
+      
+      // Clear the frozen state from storage
+      sessionStorage.removeItem('frozenGameState');
+      
+      // Resume GSAP animations
+      gsap.globalTimeline.resume();
+      
+      // Restart spawn interval if game was running
+      if (isRunning) {
+        clearInterval(spawnIntervalId);
+        spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
+      }
+      
+      // Update UI to reflect restored state
+      updateScoreDisplay();
+      updateStrikeDisplay();
+      
+      console.log('🔥 GAME RESUMED FROM MANUAL VIEW', {
+        currentLevel,
+        score,
+        strikes,
+        inning,
+        isRunning,
+        spawnSpeed,
+        duckCount: duckArray.length,
+        spawnIntervalId
+      });
+    } catch (error) {
+      console.error('❌ Error restoring game state:', error);
+    }
+  }
+}
+
+// Initialize: Check if returning from manual on page load
+window.addEventListener('load', () => {
+  resumeGameFromManual();
+});
 
 
 document.getElementById("pauseButton").addEventListener("click", togglePause);
 document.getElementById("playAgainButton").addEventListener("click", replay);
 document.getElementById("globalMute").addEventListener("click", toggleGlobalMute);
 document.getElementById("nextLevelButton").addEventListener("click", proceedToNextLevel);
+
+// Game manual button handler
+const gameManualButton = document.getElementById('game-manual');
+if (gameManualButton) {
+  gameManualButton.addEventListener('click', freezeGameForManual);
+  console.log('✅ Game manual button wired');
+}
 
 // Level select button handlers (freeplay mode)
 if (levelButtonsArray && levelButtonsArray.length > 0) {
