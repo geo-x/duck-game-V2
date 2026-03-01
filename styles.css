@@ -122,6 +122,26 @@ body {
   color: #ccc6c6; /* Dulled text */
 }
 
+#game-manual {
+  top: 470px;
+  left: 857px;
+
+  width: 130px; /* Example size for the child div */
+  height: 25px;
+  border-color: #000000;
+  background-color:  #31d031; /* Lime green */
+  color: #000000; /* Black text */
+
+  font-size: 12px;
+  font-weight: lighter;
+  padding: 0px;
+  box-sizing: border-box; /* Ensures padding is included in width/height */
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
 /*--------------score board group transforms right side display except for strikes which are gsap controlled----------------------*/
 .mainNumbers {
   position: absolute;

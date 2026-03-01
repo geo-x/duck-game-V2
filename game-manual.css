@@ -127,6 +127,7 @@ span {
     font-weight: 300;
     color: #ffffff;
     background-color: rgb(0, 0, 0);
+    border-radius: 5px;
 }
 
 .marine-duck { 
@@ -165,4 +166,32 @@ border-right: none; */
     width: 396px; /* Adjust the size as needed */
     height: 270px; /* Maintain aspect ratio */
     z-index: 10; /* Ensure it appears above other elements */
+}
+
+#game-return {
+  position: absolute; /* Allows precise positioning */
+  top: 930px;
+  left: 1690px;
+
+  width: 150px; /* Example size for the child div */
+  height: 35px;
+  border-color: #000000;
+  background-color:  #31d031; /* Lime green */
+  color: #000000; /* Black text */
+
+  font-size: 14px;
+  font-weight: lighter;
+  padding: 0px;
+  box-sizing: border-box; /* Ensures padding is included in width/height */
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+#game-return:hover {
+  background-color: #31d031; /* Brighten the background on hover */
+  color: #000000; /* Keep text color black on hover */
+ border: 3px solid yellow !important;
+  transform: translateY(2px);
 }
