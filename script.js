@@ -762,8 +762,16 @@ function resumeGameFromManual() {
   }
 }
 
-// Initialize: Check if returning from manual BEFORE animation loop starts
-resumeGameFromManual();
+// Initialize: Check if returning from manual BEFORE animation loop starts (but after variables exist)
+// This will be called right before animate()
+let deferredRestoration = false;
+
+function restoreIfNeeded() {
+  if (!deferredRestoration) {
+    deferredRestoration = true;
+    resumeGameFromManual();
+  }
+}
 
 document.getElementById("pauseButton").addEventListener("click", togglePause);
 document.getElementById("playAgainButton").addEventListener("click", replay);
@@ -2251,6 +2259,9 @@ drawStaticElements();
 //////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 spawnDucks();
+
+// Restore game state if returning from manual (after all variables are initialized)
+restoreIfNeeded();
 
 animate();
 
