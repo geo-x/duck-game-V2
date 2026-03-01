@@ -609,6 +609,21 @@ function updateScoreDisplay() {
   }
 }
 
+// Helper function to update level graphic based on current level
+function updateLevelGraphic() {
+  const graphicMap = {
+    1: level1Graphic,
+    2: level2Graphic,
+    3: level3Graphic,
+    4: level4Graphic
+  };
+  
+  if (graphicMap[currentLevel]) {
+    currentLevelGraphic = graphicMap[currentLevel];
+    console.log(`📊 Level graphic updated to level ${currentLevel}`);
+  }
+}
+
 // Helper function to update strike display on UI
 function updateStrikeDisplay() {
   if (strikes >= 1) {
@@ -737,6 +752,7 @@ function resumeGameFromManual() {
       // Update UI to reflect restored state
       updateScoreDisplay();
       updateStrikeDisplay();
+      updateLevelGraphic();
       
       console.log('🔥 GAME RESUMED FROM MANUAL VIEW', {
         currentLevel,
