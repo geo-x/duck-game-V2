@@ -2187,7 +2187,6 @@ function animate() {
       }
 
       if (duck.y > canvas.height) {
-        console.log('remove duck at index:', i);
         duckArray.splice(i, 1); //duckArray.splice(i, 1) removes one element at the current index i
         i--; //i-- decrements i to check the new element at the same index.
       }

@@ -7,9 +7,12 @@ html, body {
     padding: 0;
     width: 100%;
     height: 100%;
-    overflow: hidden; /* Clips anything outside the viewport */
-    background-color: #333; /* Dark color for the "letterbox" area */
+    overflow: hidden;
+    background-color: #333;
     box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .game-canvas {
@@ -26,8 +29,7 @@ html, body {
     background-clip: padding-box; 
     background-color: #c2f2de;
 
-    /* Center the "canvas" if the screen is larger than 1920x1080 */
-    margin: 0 auto; 
+   
 }
 
 .main-image {
@@ -40,6 +42,7 @@ html, body {
 display: block;
 width: 470px;
 height: 1075px;
+position: relative;
 /* border: 5px solid rgb(234, 26, 26);
 border-right: none; */
 
@@ -130,26 +133,12 @@ span {
     border-radius: 5px;
 }
 
-.marine-duck { 
-
-    position: absolute; /* Allows precise positioning */
-    /* top: 700px;
-    left: 150px;  */
-     top: 790px; /* Centers vertically */
-    left: 1530px; /* Centers horizontally */
-    display: block;
-  
-    opacity: 0.9; /* Slightly transparent for a subtle effect */
-    
-    width: 176px; /* Adjust the size as needed */
-    height: 240px; /* Maintain aspect ratio */
-    z-index: 10; /* Ensure it appears above other elements */
-}
 
 .box-3 {
 display: block;
 width: 470px;
 height: 1075px;
+position: relative;
 /* border: 5px solid rgb(234, 26, 26);
 border-right: none; */
 
@@ -158,7 +147,7 @@ border-right: none; */
 .general-duck{
     position: absolute; /* Allows precise positioning */
     top: 700px; /* Centers vertically */
-    left: 70px; /* Centers horizontally */
+    left: 45px; /* Centers horizontally */
     display: block;
   
     opacity: 0.9; /* Slightly transparent for a subtle effect */
@@ -168,18 +157,35 @@ border-right: none; */
     z-index: 10; /* Ensure it appears above other elements */
 }
 
+.marine-duck { 
+
+    position: absolute; /* Allows precise positioning */
+    /* top: 700px;
+    left: 150px;  */
+     top: 810px; /* Centers vertically */
+    left: 50px; /* Centers horizontally */
+    display: block;
+  
+    opacity: 0.9; /* Slightly transparent for a subtle effect */
+    
+    width: 176px; /* Adjust the size as needed */
+    height: 240px; /* Maintain aspect ratio */
+    z-index: 10; /* Ensure it appears above other elements */
+}
+
+
 #game-return {
   position: absolute; /* Allows precise positioning */
   top: 930px;
-  left: 1690px;
+  left: 220px;
 
-  width: 150px; /* Example size for the child div */
-  height: 35px;
+  width: 130px; /* Example size for the child div */
+  height: 25px;
   border-color: #000000;
   background-color:  #31d031; /* Lime green */
   color: #000000; /* Black text */
 
-  font-size: 14px;
+  font-size: 12px;
   font-weight: lighter;
   padding: 0px;
   box-sizing: border-box; /* Ensures padding is included in width/height */

@@ -6,13 +6,19 @@
   box-sizing: border-box;
 }
 
-body {
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Clips anything outside the viewport */
+    background-color: #333; /* Dark color for the "letterbox" area */
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
+
 
 #canvas1 {
   position: relative;
@@ -142,6 +148,14 @@ body {
   cursor: pointer;
 }
 
+#game-manual:hover {
+  background-color: #31d031; /* Brighten the background on hover */
+  color: #000000; /* Keep text color black on hover */
+ border: 3px solid yellow !important;
+  transform: translateY(2px);
+}
+
+
 /*--------------score board group transforms right side display except for strikes which are gsap controlled----------------------*/
 .mainNumbers {
   position: absolute;
@@ -219,7 +233,7 @@ body {
 
 #playerName {
   position: absolute;
-  top: 175px;
+  top: 178px;
   left: 465px;
   font-size: 22px;
   font-weight: bold;
