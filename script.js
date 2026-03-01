@@ -624,6 +624,34 @@ function updateLevelGraphic() {
   }
 }
 
+// Helper function to update pause button appearance
+function updatePauseButtonAppearance() {
+  if (isRunning) {
+    pauseButton.classList.remove('paused');
+    pauseButton.classList.add('running');
+    pauseButton.textContent = 'PAUSE';
+    console.log('⏯️ Pause button updated to PAUSE (running state)');
+  } else {
+    pauseButton.classList.remove('running');
+    pauseButton.classList.add('paused');
+    pauseButton.textContent = 'RESUME';
+    console.log('⏯️ Pause button updated to RESUME (paused state)');
+  }
+}
+
+// Helper function to update mute button appearance
+function updateMuteButtonAppearance() {
+  if (isMuted) {
+    globalMuteButton.classList.remove('unmuted');
+    globalMuteButton.classList.add('muted');
+    console.log('🔇 Mute button updated to MUTED state');
+  } else {
+    globalMuteButton.classList.remove('muted');
+    globalMuteButton.classList.add('unmuted');
+    console.log('🔊 Mute button updated to UNMUTED state');
+  }
+}
+
 // Helper function to update strike display on UI
 function updateStrikeDisplay() {
   if (strikes >= 1) {
@@ -657,6 +685,7 @@ function freezeGameForManual() {
     inning2Score: inning2Score,
     inning3Score: inning3Score,
     hiScore: hiScore,
+    isMuted: isMuted,
     duckArray: duckSerialized
   };
   
@@ -668,6 +697,7 @@ function freezeGameForManual() {
     inning,
     isRunning,
     spawnSpeed,
+    isMuted,
     duckCount: duckSerialized.length,
     hiScore
   });
@@ -716,6 +746,10 @@ function resumeGameFromManual() {
       inning2Score = frozenState.inning2Score;
       inning3Score = frozenState.inning3Score;
       hiScore = frozenState.hiScore;
+      isMuted = frozenState.isMuted || false;
+      
+      // Apply mute state to Howler
+      Howler.mute(isMuted);
       
       console.log('✅ Variables restored:', {
         currentLevel,
@@ -753,6 +787,8 @@ function resumeGameFromManual() {
       updateScoreDisplay();
       updateStrikeDisplay();
       updateLevelGraphic();
+      updatePauseButtonAppearance();
+      updateMuteButtonAppearance();
       
       console.log('🔥 GAME RESUMED FROM MANUAL VIEW', {
         currentLevel,
