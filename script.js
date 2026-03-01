@@ -564,11 +564,7 @@ function serializeDuckArray() {
 
 // Helper function to deserialize and reconstruct duck array
 function deserializeDuckArray(serializedDucks) {
-  // Clear existing ducks
-  duckArray.length = 0;
-  
-  // Reconstruct ducks and add to array
-  serializedDucks.forEach(duckData => {
+  duckArray = serializedDucks.map(duckData => {
     const duck = new Duck(
       duckData.assignedPath,
       duckData.x,
@@ -582,7 +578,7 @@ function deserializeDuckArray(serializedDucks) {
     duck.distanceAlongPath = duckData.distanceAlongPath;
     duck.rotation = duckData.rotation;
     duck.hasCollided = duckData.hasCollided;
-    duckArray.push(duck);
+    return duck;
   });
 }
 
@@ -1101,7 +1097,7 @@ const gateR= new Gate(1350, 1000,'black',150,20, false);
 
        
     // array to hold spawned ducks before creating them
-  const duckArray = [];
+  let duckArray = [];
 
   // Game state tracking
   let score = 0;
