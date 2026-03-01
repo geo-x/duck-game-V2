@@ -564,7 +564,11 @@ function serializeDuckArray() {
 
 // Helper function to deserialize and reconstruct duck array
 function deserializeDuckArray(serializedDucks) {
-  duckArray = serializedDucks.map(duckData => {
+  // Clear existing ducks
+  duckArray.length = 0;
+  
+  // Reconstruct ducks and add to array
+  serializedDucks.forEach(duckData => {
     const duck = new Duck(
       duckData.assignedPath,
       duckData.x,
@@ -578,7 +582,7 @@ function deserializeDuckArray(serializedDucks) {
     duck.distanceAlongPath = duckData.distanceAlongPath;
     duck.rotation = duckData.rotation;
     duck.hasCollided = duckData.hasCollided;
-    return duck;
+    duckArray.push(duck);
   });
 }
 
