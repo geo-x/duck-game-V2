@@ -636,6 +636,7 @@ function updateStrikeDisplay() {
 
 function freezeGameForManual() {
   // Save complete game state to sessionStorage
+  const duckSerialized = serializeDuckArray();
   const frozenState = {
     gameFrozenForManual: true,
     isRunning: isRunning,
@@ -647,21 +648,39 @@ function freezeGameForManual() {
     inning2Score: inning2Score,
     inning3Score: inning3Score,
     hiScore: hiScore,
-    duckArray: serializeDuckArray()
+    duckArray: duckSerialized
   };
   
-  sessionStorage.setItem('frozenGameState', JSON.stringify(frozenState));
+  console.log('❄️  FREEZING GAME FOR MANUAL VIEW');
+  console.log('📦 State being saved:', {
+    currentLevel,
+    score,
+    strikes,
+    inning,
+    isRunning,
+    spawnSpeed,
+    duckCount: duckSerialized.length,
+    hiScore
+  });
+  
+  try {
+    sessionStorage.setItem('frozenGameState', JSON.stringify(frozenState));
+    console.log('✅ Frozen state saved to sessionStorage');
+  } catch (error) {
+    console.error('❌ Error saving frozen state:', error);
+  }
   
   // Freeze the game
   isRunning = false;
   clearInterval(spawnIntervalId);
+  console.log('⏸️ Game logic paused, spawn interval cleared');
   
   // Pause GSAP animations
   gsap.globalTimeline.pause();
-  
-  console.log('❄️  GAME FROZEN FOR MANUAL VIEW', frozenState);
+  console.log('⏸️ GSAP timeline paused');
   
   // Navigate to game manual
+  console.log('→ Navigating to game-manual.html...');
   window.location.href = 'game-manual.html';
 }
 
@@ -669,9 +688,14 @@ function resumeGameFromManual() {
   // Check if returning from manual
   const frozenStateJson = sessionStorage.getItem('frozenGameState');
   
+  console.log('🔍 resumeGameFromManual() called - checking for frozen state...');
+  console.log('frozenGameState in storage:', frozenStateJson ? 'FOUND' : 'NOT FOUND');
+  
   if (frozenStateJson) {
     try {
       const frozenState = JSON.parse(frozenStateJson);
+      
+      console.log('📦 Frozen state data:', frozenState);
       
       // Restore all game state variables
       isRunning = frozenState.isRunning;
@@ -684,21 +708,36 @@ function resumeGameFromManual() {
       inning3Score = frozenState.inning3Score;
       hiScore = frozenState.hiScore;
       
+      console.log('✅ Variables restored:', {
+        currentLevel,
+        score,
+        strikes,
+        inning,
+        isRunning,
+        spawnSpeed
+      });
+      
       // Restore duck array with exact positions and state
       if (frozenState.duckArray && frozenState.duckArray.length > 0) {
         deserializeDuckArray(frozenState.duckArray);
+        console.log(`✅ ${frozenState.duckArray.length} ducks restored at exact positions`);
+      } else {
+        console.log('ℹ️ No ducks in frozen state');
       }
       
       // Clear the frozen state from storage
       sessionStorage.removeItem('frozenGameState');
+      console.log('🗑️ Frozen state cleared from sessionStorage');
       
       // Resume GSAP animations
       gsap.globalTimeline.resume();
+      console.log('▶️ GSAP timeline resumed');
       
       // Restart spawn interval if game was running
       if (isRunning) {
         clearInterval(spawnIntervalId);
         spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
+        console.log(`✅ Spawn interval restarted (${spawnSpeed}ms)`);
       }
       
       // Update UI to reflect restored state
@@ -718,14 +757,13 @@ function resumeGameFromManual() {
     } catch (error) {
       console.error('❌ Error restoring game state:', error);
     }
+  } else {
+    console.log('ℹ️ No frozen state found - starting fresh game');
   }
 }
 
-// Initialize: Check if returning from manual on page load
-window.addEventListener('load', () => {
-  resumeGameFromManual();
-});
-
+// Initialize: Check if returning from manual BEFORE animation loop starts
+resumeGameFromManual();
 
 document.getElementById("pauseButton").addEventListener("click", togglePause);
 document.getElementById("playAgainButton").addEventListener("click", replay);
