@@ -612,25 +612,19 @@ function updateScoreDisplay() {
 // Helper function to update strike display on UI
 function updateStrikeDisplay() {
   if (strikes >= 1) {
-    strike1Image.style.opacity = '1';
-    strike1Image.style.pointerEvents = 'auto';
+    gsap.set(strike1Image, { scale: 1, opacity: 1, pointerEvents: 'auto' });
   } else {
-    strike1Image.style.opacity = '0';
-    strike1Image.style.pointerEvents = 'none';
+    gsap.set(strike1Image, { scale: 0, opacity: 0, pointerEvents: 'none' });
   }
   if (strikes >= 2) {
-    strike2Image.style.opacity = '1';
-    strike2Image.style.pointerEvents = 'auto';
+    gsap.set(strike2Image, { scale: 1, opacity: 1, pointerEvents: 'auto' });
   } else {
-    strike2Image.style.opacity = '0';
-    strike2Image.style.pointerEvents = 'none';
+    gsap.set(strike2Image, { scale: 0, opacity: 0, pointerEvents: 'none' });
   }
   if (strikes >= 3) {
-    strike3Image.style.opacity = '1';
-    strike3Image.style.pointerEvents = 'auto';
+    gsap.set(strike3Image, { scale: 1, opacity: 1, pointerEvents: 'auto' });
   } else {
-    strike3Image.style.opacity = '0';
-    strike3Image.style.pointerEvents = 'none';
+    gsap.set(strike3Image, { scale: 0, opacity: 0, pointerEvents: 'none' });
   }
 }
 
