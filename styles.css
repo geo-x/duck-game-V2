@@ -193,8 +193,28 @@ html, body {
 #leaderBoardContainerSm,
 #leaderGameLevel,
 #leaderGameNumber,
-#leaderLevelBox {
-  transform: translateX(-0px) translateY(40px);
+#leaderLevelBox,
+#leaderRank1Box, 
+#leaderRank2Box,
+#leaderRank3Box,
+#leaderRank4Box,
+#leaderRank5Box,
+#leaderScoreLabel,
+#leaderPlayerLabel,
+#leader1PlayerName,
+#leader2PlayerName,
+#leader3PlayerName,
+#leader4PlayerName,
+#leader5PlayerName,
+#leader1ScoreNum,
+#leader2ScoreNum,
+#leader3ScoreNum,
+#leader4ScoreNum,
+#leader5ScoreNum
+
+
+{
+  transform: translateX(-0px) translateY(20px);
 }
 
 /*--------------right side score board  transforms ----------------------*/
@@ -216,7 +236,6 @@ html, body {
 #inn3Label {
   transform: translateX(30px) translateY(-40px);
 }
-
 
 
 
@@ -328,7 +347,7 @@ html, body {
 
 #leaderPlayerLabel {
   position: absolute;
-  top: 335px;
+  top: 265px;
   left: 460px;
   font-size: 15px;
   font-weight: bold;
@@ -338,7 +357,7 @@ html, body {
 
 #leaderScoreLabel {
   position: absolute;
-  top: 335px;
+  top: 265px;
   left: 570px;
   font-size: 15px;
   font-weight: bold;
@@ -348,35 +367,35 @@ html, body {
 
 #leaderRank1Box {
   position: absolute;
-  top: 360px;
+  top: 290px;
   left: 575px;
   width: 70px;
   height: 22px;
 }
 #leaderRank2Box {
   position: absolute;
-  top: 388px;
+  top: 318px;
   left: 575px;
   width: 70px;
   height: 22px;
 }
 #leaderRank3Box {
   position: absolute;
-  top: 416px;
+  top: 346px;
   left: 575px;
   width: 70px;
   height: 22px;
 }
 #leaderRank4Box {
   position: absolute;
-  top: 444px;
+  top: 374px;
   left: 575px;
   width: 70px;
   height: 22px;
 }
 #leaderRank5Box {
   position: absolute;
-  top: 472px;
+  top: 402px;
   left: 575px;
   width: 70px;
   height: 22px;
@@ -384,7 +403,7 @@ html, body {
 
 #leader1PlayerName {
   position: absolute;
-  top: 360px;
+  top: 290px;
   left: 450px;
   font-size: 15px;
   font-weight: bold;
@@ -393,7 +412,7 @@ html, body {
 }
 #leader2PlayerName {
   position: absolute;
-  top: 388px;
+  top: 318px;
   left: 450px;
   font-size: 15px;
   font-weight: bold;
@@ -403,7 +422,7 @@ html, body {
 
 #leader3PlayerName {
   position: absolute;
-  top: 416px;
+  top: 346px;
   left: 450px;
   font-size: 15px;
   font-weight: bold;
@@ -412,7 +431,7 @@ html, body {
 }
 #leader4PlayerName {
   position: absolute;
-  top: 444px;
+  top: 374px;
   left: 450px;
   font-size: 15px;
   font-weight: bold;
@@ -422,7 +441,7 @@ html, body {
 
 #leader5PlayerName {
   position: absolute;
-  top: 472px;
+  top: 402px;
   left: 450px;
   font-size: 15px;
   font-weight: bold;
@@ -471,7 +490,7 @@ html, body {
 
 #leader1ScoreNum {
   position: absolute;
-  top: 363px;
+  top: 293px;
   left: 580px;
   font-size: 15px;
   font-weight: bold;
@@ -481,7 +500,7 @@ html, body {
 
 #leader2ScoreNum {
   position: absolute;
-  top: 391px;
+  top: 321px;
   left: 580px;
   font-size: 15px;
   font-weight: bold;
@@ -491,7 +510,7 @@ html, body {
 
 #leader3ScoreNum {
   position: absolute;
-  top: 419px;
+  top: 349px;
   left: 580px;
   font-size: 15px;
   font-weight: bold;
@@ -501,7 +520,7 @@ html, body {
 
 #leader4ScoreNum {
   position: absolute;
-  top: 447px;
+  top: 377px;
   left: 580px;
   font-size: 15px;
   font-weight: bold;
@@ -511,7 +530,7 @@ html, body {
 
 #leader5ScoreNum {
   position: absolute;
-  top: 475px;
+  top: 405px;
   left: 580px;
   font-size: 15px;
   font-weight: bold;
