@@ -129,8 +129,9 @@ html, body {
 }
 
 #game-manual {
-  top: 470px;
-  left: 857px;
+  position: absolute; /* Allows precise positioning */
+  top: 15px;
+  left: 680px;
 
   width: 130px; /* Example size for the child div */
   height: 25px;
@@ -156,6 +157,15 @@ html, body {
 }
 
 
+#playerAvatar {
+   position: absolute; /* Allows precise positioning */
+  top: 130px;
+  left: 355px;
+
+  width: 60px; /* Example size for the child div */
+  height: 60px;
+
+}
 /*--------------score board group transforms right side display except for strikes which are gsap controlled----------------------*/
 .mainNumbers {
   position: absolute;
@@ -206,6 +216,9 @@ html, body {
 #inn3Label {
   transform: translateX(30px) translateY(-40px);
 }
+
+
+
 
 #playerLabel {
   position: absolute;
@@ -428,7 +441,7 @@ html, body {
 }
 #gameHiScore {
   position: absolute;
-  top: 140px;
+  top: 130px;
   left: 642px;
   font-size: 26px;
   color: rgb(238, 243, 236);
@@ -525,7 +538,7 @@ html, body {
 
 #hiScoreLabel {
   position: absolute;
-  top: 145px;
+  top: 135px;
   left: 460px;
   font-size: 18px;
 }
@@ -582,7 +595,7 @@ html, body {
 
 #hiScoreBox {
   position: absolute;
-  top: 135px;
+  top: 125px;
   left: 620px;
   width: 120px;
   height: 40px;
