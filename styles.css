@@ -67,20 +67,24 @@ html, body {
 
 #musicSliderLabel {
   position: absolute;
-  top: 435px;
+  top: 405px;
   left: 1155px;
-  font-size: 10px;
+  font-family: "Orbitron", sans-serif;
+  font-size: 12px;
   font-weight: bold;
+  letter-spacing: 2px;
   color: #000000;
   text-align: center;
 }
 
 #sfxSliderLabel {
   position: absolute;
-  top: 465px;
+  top: 435px;
   left: 1175px;
-  font-size: 10px;
+  font-family: "Orbitron", sans-serif;
+  font-size: 12px;
   font-weight: bold;
+  letter-spacing: 2px;
   color: #000000;
   text-align: center;
 }
@@ -130,13 +134,13 @@ html, body {
 
 #game-manual {
   position: absolute; /* Allows precise positioning */
-  top: 15px;
-  left: 680px;
+  top: 470px;
+  left: 470px;
 
   width: 130px; /* Example size for the child div */
-  height: 25px;
+  height: 35px;
   border-color: #000000;
-  background-color:  #31d031; /* Lime green */
+  background-color:  #1df21d; /* Lime green */
   color: #000000; /* Black text */
 
   font-size: 12px;
@@ -156,6 +160,63 @@ html, body {
   transform: translateY(2px);
 }
 
+#account-button {
+  position: absolute; /* Allows precise positioning */
+  top: 265px;
+  left: 940px;
+
+  width: 130px; /* Example size for the child div */
+  height: 35px;
+  border-color: #000000;
+  background-color:  #1df21d; /* Lime green */
+  color: #000000; /* Black text */
+
+  font-size: 12px;
+  font-weight: lighter;
+  padding: 0px;
+  box-sizing: border-box; /* Ensures padding is included in width/height */
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+#account-button:hover {
+  background-color: #31d031; /* Brighten the background on hover */
+  color: #000000; /* Keep text color black on hover */
+ border: 3px solid yellow !important;
+  transform: translateY(2px);
+}
+
+#logout-button {
+  position: absolute; /* Allows precise positioning */
+  top: 310px;
+  left: 940px;
+
+  width: 130px; /* Example size for the child div */
+  height: 35px;
+  border-color: #000000;
+  background-color:  #1df21d; /* Lime green */
+  color: #000000; /* Black text */
+
+  font-size: 12px;
+  font-weight: lighter;
+  padding: 0px;
+  box-sizing: border-box; /* Ensures padding is included in width/height */
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+#logout-button:hover {
+  background-color: #31d031; /* Brighten the background on hover */
+  color: #000000; /* Keep text color black on hover */
+ border: 3px solid yellow !important;
+  transform: translateY(2px);
+}
+
+
 
 #playerAvatar {
    position: absolute; /* Allows precise positioning */
@@ -172,12 +233,7 @@ html, body {
   font-family: "DSEG7 Modern Mini", sans-serif;
 }
 
-.mainNumbers,
-.scoreBoardLabels,
-.boxes,
-.duckHead {
-  transform: translateY(-30px);
-}
+
 /*--------------Hi Score transforms ----------------------*/
 #hiScoreLabel,
 #hiScoreBox,
@@ -241,7 +297,7 @@ html, body {
 
 #playerLabel {
   position: absolute;
-  top: 150px;
+  top: 120px;
   left: 410px;
   font-size: 18px;
   font-weight: bold;
@@ -251,7 +307,7 @@ html, body {
 
 #playerNameBox {
   position: absolute;
-  top: 175px;
+  top: 145px;
   left: 410px;
   width: 250px;
   height: 30px;
@@ -265,7 +321,7 @@ html, body {
 
 #playerName {
   position: absolute;
-  top: 178px;
+  top: 148px;
   left: 465px;
   font-size: 22px;
   font-weight: bold;
