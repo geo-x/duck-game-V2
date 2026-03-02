@@ -1,4 +1,158 @@
+
+
+:root {
+  --primColor: #0eef1a;
+  --secoColor: #0c0c0c;
+  --cornerRad: 4px;
+}
+/* body {
+  background-color: var(--primColor);
+  font-family: "Orbitron", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 2px;
+} */
+details {
+  margin: 40px;
+}
+summary {
+  writing-mode: vertical-lr;
+  text-align: center;
+  padding: 12px 10px;
+  width: 23px;
+  height: 17px;
+  background-color: var(--primColor);
+  border: 2px solid var(--secoColor);
+  border-radius: var(--cornerRad);
+  color: var(--secoColor);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: transform 200ms ease-in-out 0s;
+}
+summary::before,
+summary::after {
+  position: absolute;
+  top: 47px;
+  left: 39px;
+}
+summary::before {
+  content: "";
+}
+summary::after {
+  font-family: "Orbitron", sans-serif;
+  font-size:20px;
+  content: "III";
+  font-weight: 400;
+  letter-spacing: 1px;
+
+
+}
+summary:hover {
+  /* transform: scale(1.1); */
+  border-width: 3px;
+  border-color: yellow;
+  
+}
+summary::marker {
+  font-size: 0;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .menu {
+  animation-name: menuAnim;
+}
+details[open] summary::before {
+  content: "X";
+  position: absolute;
+  top: 48px;
+  left: 44px;
+}
+details[open] summary::after {
+  content: "";
+}
+.menu {
+  height: 0;
+  width: fit-content;
+  border-radius: var(--cornerRad);
+  background-color: var(--primColor);
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.2);
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  animation: closeMenu 300ms ease-in-out forwards;
+}
+.menu a {
+  padding: 12px 24px;
+  margin: 0 16px;
+  color: var(--secoColor);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+  text-align: center;
+  transition: filter 200ms linear 0s;
+}
+.menu a:nth-of-type(1) {
+  padding-top: 24px;
+}
+.menu a:nth-last-of-type(1) {
+  border-bottom: none;
+}
+.menu a:hover {
+  filter: brightness(200%);
+}
+details::before {
+  content: "EXTRAS";
+  color: var(--secoColor);
+  position: absolute;
+  margin-left: 20px;
+  padding: 5px 10px;
+  opacity: 1;
+}
+details[open]::before {
+  animation: fadeMe 300ms linear forwards;
+}
+@keyframes menuAnim {
+  0% {
+    height: 0;
+  }
+  100% {
+    height: 312px;
+  }
+}
+@keyframes fadeMe {
+  0% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+  
+#hamburger-menu {
+  position: absolute;
+  top: 200px;
+  left: 700px;
+ 
+    /* background-color: var(--primColor); */
+  font-family: "Orbitron", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 2px;
+
+}
+/*-----------------------------------------------general styles--------------------------------------------------*/
+
+
+
+
+
+
+
 @import url("https://cdn.jsdelivr.net/gh/dejan/DSEG7@master/dist/DSEG7ClassicMini-BoldFont.css");
+
 
 * {
   margin: 0;
