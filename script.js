@@ -752,6 +752,11 @@ function freezeGameForManual() {
   clearInterval(spawnIntervalId);
   console.log('⏸️ Game logic paused, spawn interval cleared');
   
+  // Pause all music while viewing manual
+  musicGroup.forEach(sound => sound.pause());
+  sfxGroup.forEach(sound => sound.pause());
+  console.log('⏸️ All music paused for manual view');
+  
   // Pause GSAP animations
   gsap.globalTimeline.pause();
   console.log('⏸️ GSAP timeline paused');
@@ -813,6 +818,29 @@ function resumeGameFromManual() {
       // Resume GSAP animations
       gsap.globalTimeline.resume();
       console.log('▶️ GSAP timeline resumed');
+      
+      // Restore pause state for music
+      if (!isRunning) {
+        // Game was paused - re-pause all music and restore the pause tracking
+        musicGroup.forEach(sound => sound.pause());
+        sfxGroup.forEach(sound => sound.pause());
+        // Populate soundsPlayingBeforePause with the appropriate music so unpause will work
+        // Assume the current music was what was playing before pause
+        if (isInFreeplayMode) {
+          soundsPlayingBeforePause = [freeplayTheme];
+        } else {
+          soundsPlayingBeforePause = [musicLoop1];
+        }
+        console.log('⏸️ Music paused to match saved pause state, preserved for resume');
+      } else {
+        // Game was running - ensure music is playing and track it
+        musicGroup.forEach(sound => {
+          if (!sound.playing()) sound.play();
+        });
+        // Populate soundsPlayingBeforePause with currently playing music so pause/resume works correctly
+        soundsPlayingBeforePause = musicGroup.filter(sound => sound.playing());
+        console.log('▶️ Music resumed to match running state, tracking replay list');
+      }
       
       // Restart spawn interval if game was running
       if (isRunning) {
