@@ -271,7 +271,8 @@ const musicLoop1 = new Howl({
 });  
 const musicLoop2 = new Howl({
   src:['sounds/music/ambiduckstrous loop2.mp3'],
-  volume: 0.5,  
+  volume: 0.5,
+  loop: true  
 });  
 
 const freeplayTheme = new Howl({
@@ -280,7 +281,7 @@ const freeplayTheme = new Howl({
   loop: false
 });
 
-//musicLoop1.play();
+musicLoop1.play();
 
 
 
@@ -372,6 +373,9 @@ const pauseButton = document.getElementById('pauseButton');
 const globalMuteButton = document.getElementById('globalMute');
 let isMuted = false;
 
+// Track which sounds were playing before pause
+let soundsPlayingBeforePause = [];
+
 function togglePause() {
   isRunning = !isRunning; // Toggle the state
   
@@ -380,6 +384,11 @@ function togglePause() {
     pauseButton.classList.remove('paused');
     pauseButton.classList.add('running');
     pauseButton.textContent = 'PAUSE';
+    
+    // Resume only sounds that were playing before pause
+    soundsPlayingBeforePause.forEach(sound => sound.play());
+    soundsPlayingBeforePause = []; // Clear the tracking array
+    
     console.log(`▶️  RESUMING GAME`, {
       isRunning,
       spawnSpeed,
@@ -397,12 +406,29 @@ function togglePause() {
     pauseButton.classList.remove('running');
     pauseButton.classList.add('paused');
     pauseButton.textContent = 'RESUME';
+    
+    // Track and pause all currently playing sounds
+    soundsPlayingBeforePause = [];
+    musicGroup.forEach(sound => {
+      if (sound.playing()) {
+        soundsPlayingBeforePause.push(sound);
+        sound.pause();
+      }
+    });
+    sfxGroup.forEach(sound => {
+      if (sound.playing()) {
+        soundsPlayingBeforePause.push(sound);
+        sound.pause();
+      }
+    });
+    
     console.log(`⏸️  PAUSING GAME`, {
       isRunning,
       spawnSpeed,
       duckVelocity,
       duckArrayLength: duckArray.length,
-      spawnIntervalId
+      spawnIntervalId,
+      soundsPaused: soundsPlayingBeforePause.length
     });
     // Clear spawn interval when pausing to prevent invisible duck spawning
     clearInterval(spawnIntervalId);
@@ -525,6 +551,18 @@ function replay() {
     inn3Score.textContent = String(0).padStart(4, '0');
 
   playAgain.play(); 
+  
+  // Restart music - stop fade and restart the appropriate music loop
+  musicLoop1.stop();
+  musicLoop2.stop();
+  freeplayTheme.stop();
+  
+  if (isInFreeplayMode) {
+    freeplayTheme.volume(0.5).play();
+  } else {
+    musicLoop1.volume(0.5).play();
+  }
+  
   // musicLoop1.stop();                                 //stop music
   // musicLoop1.play();                                        //play sound
   
@@ -2221,10 +2259,10 @@ function animate() {
 
 // setup background
 const backgroundL1 = new Image();
-backgroundL1.src = "assets/backgroundL1b.png"; // background base layer
+backgroundL1.src = "assets/backgroundL1c.png"; // background base layer
 
 const backgroundL2 = new Image();
-backgroundL2.src = "assets/backgroundL2b.png"; // background base layer
+backgroundL2.src = "assets/backgroundL2c.png"; // background base layer
 
 
 //setup left bridge
