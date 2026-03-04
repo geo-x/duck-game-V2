@@ -315,34 +315,8 @@ html, body {
   transform: translateY(2px);
 }
 
-#account-button {
-  position: absolute; /* Allows precise positioning */
-  top: 265px;
-  left: 940px;
 
-  width: 130px; /* Example size for the child div */
-  height: 35px;
-  border-color: #000000;
-  background-color:  #1df21d; /* Lime green */
-  color: #000000; /* Black text */
-
-  font-size: 12px;
-  font-weight: lighter;
-  padding: 0px;
-  box-sizing: border-box; /* Ensures padding is included in width/height */
-  text-align: center;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-  cursor: pointer;
-}
-
-#account-button:hover {
-  background-color: #31d031; /* Brighten the background on hover */
-  color: #000000; /* Keep text color black on hover */
- border: 3px solid yellow !important;
-  transform: translateY(2px);
-}
-
+/*--------------logout button----------------------*/
 #logout-button {
   position: absolute; /* Allows precise positioning */
   top: 310px;
@@ -371,15 +345,44 @@ html, body {
   transform: translateY(2px);
 }
 
+/*--------------restart button----------------------*/
+#restartGame-button {
+  position: absolute; /* Allows precise positioning */
+  top: 260px;
+  left: 940px;
+
+  width: 130px; /* Example size for the child div */
+  height: 35px;
+  border-color: #000000;
+  background-color:  #1df21d; /* Lime green */
+  color: #000000; /* Black text */
+
+  font-size: 12px;
+  font-weight: lighter;
+  padding: 0px;
+  box-sizing: border-box; /* Ensures padding is included in width/height */
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+#restartGame-button:hover {
+  background-color: #31d031; /* Brighten the background on hover */
+  color: #000000; /* Keep text color black on hover */
+ border: 3px solid yellow !important;
+  transform: translateY(2px);
+}
+
 
 
 #playerAvatar {
    position: absolute; /* Allows precise positioning */
-  top: 130px;
-  left: 355px;
+  top: 120px;
+  left: 335px;
 
-  width: 60px; /* Example size for the child div */
-  height: 60px;
+  width: 80px; /* Example size for the child div */
+  height: 80px;
 
 }
 /*--------------score board group transforms right side display except for strikes which are gsap controlled----------------------*/
@@ -402,9 +405,6 @@ html, body {
 #leaderLevelLabel,
 #leaderBoardContainer,
 #leaderBoardContainerSm,
-#leaderGameLevel,
-#leaderGameNumber,
-#leaderLevelBox,
 #leaderRank1Box, 
 #leaderRank2Box,
 #leaderRank3Box,
@@ -532,29 +532,7 @@ html, body {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
-#leaderGameLevel {
-  position: absolute;
-  top: 495px;
-  left: 610px;
-  font-size: 80px;
-  color: rgb(0, 0, 0);
-}
 
-#leaderLevelBox {
-  position: absolute;
-  top: 438px;
-  left: 590px;
-  width: 30px;
-  height: 30px;
-}
-
-#leaderGameNumber {
-  position: absolute;
-  top: 438px;
-  left: 590px;
-  font-size: 26px;
-  color: rgb(255, 255, 255);
-}
 
 #leaderPlayerLabel {
   position: absolute;
