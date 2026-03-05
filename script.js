@@ -1730,7 +1730,10 @@ function proceedToNextLevel() {
   const musicSlider = document.getElementById('volumeMusic');
   const musicVolume = musicSlider ? parseInt(musicSlider.value) / 100 : 0.5;
   if (musicVolume > 0) {
-    musicLoop1.volume(musicVolume).play();
+    // Stop musicLoop1 first to clear any previous fades/states, then restart fresh
+    musicLoop1.stop();
+    musicLoop1.volume(musicVolume);
+    musicLoop1.play();
     console.log(`▶️ Music restarted for next level at volume: ${musicVolume}`);
   }
   
@@ -1837,10 +1840,20 @@ function updateConfetti() {
 function showFreeplayModal() {
   console.log('📋 Showing freeplay modal');
   
-  // Play freeplay theme music
+  // Play freeplay theme music (respecting slider volume)
   if (typeof freeplayTheme !== 'undefined' && freeplayTheme) {
-    freeplayTheme.play();
-    console.log('🎵 Playing freeplay theme music');
+    // Stop and reset freeplay theme first, then play with current volume
+    freeplayTheme.stop();
+    
+    const musicSlider = document.getElementById('volumeMusic');
+    const musicVolume = musicSlider ? parseInt(musicSlider.value) / 100 : 0.5;
+    
+    if (musicVolume > 0) {
+      freeplayTheme.volume(musicVolume).play();
+      console.log('🎵 Playing freeplay theme music at volume:', musicVolume);
+    } else {
+      console.log('🔇 Freeplay theme muted (slider at 0)');
+    }
   }
   
   // Check if freeplay modal HTML element exists
