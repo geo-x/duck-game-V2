@@ -134,8 +134,8 @@ details[open]::before {
   
 #hamburger-menu {
   position: absolute;
-  top: 200px;
-  left: 700px;
+  top: 330px;
+  left: 1370px;
  
     /* background-color: var(--primColor); */
   font-family: "Orbitron", sans-serif;
@@ -204,10 +204,11 @@ html, body {
   position: absolute;
 
   /* Position it at the very top-left corner of its parent */
-  top: 370px;
-  left: 1250px;
-  width: 90px; /* Example size for the child div */
-  height: 20px;
+  top: 260px;
+  left: 1410px;
+  width: 130px; 
+  height: 35px;
+  background-color:  rgb(29, 242, 29); /* Lime green */
   border-color: #000000;
   font-size: 12px;
   font-weight: lighter;
@@ -245,7 +246,7 @@ html, body {
 }
 
 #pauseButton.running {
-  background-color: #31d031; /* Lime green */
+  background-color:  rgb(29, 242, 29); /* Lime green */
   color: #000000; /* Black text */
 }
 
@@ -258,11 +259,11 @@ html, body {
 }
 
 #globalMute {
-  top: 470px;
-  left: 1250px;
+  top: 310px;
+  left: 1410px;
 
-  width: 90px; /* Example size for the child div */
-  height: 20px;
+  width: 130px; /* Example size for the child div */
+  height: 35px;
   border-color: #000000;
   font-size: 12px;
   font-weight: lighter;
@@ -278,7 +279,7 @@ html, body {
 }
 
 #globalMute.unmuted {
-  background-color: #31d031; /* Lime green */
+  background-color: #1df21d; /* Lime green */
   color: #000000; /* Black text */
 }
 
@@ -289,16 +290,16 @@ html, body {
 
 #game-manual {
   position: absolute; /* Allows precise positioning */
-  top: 470px;
-  left: 470px;
+  top: 260px;
+  left: 1240px;
 
   width: 130px; /* Example size for the child div */
-  height: 35px;
+  height: 55px;
   border-color: #000000;
   background-color:  #1df21d; /* Lime green */
   color: #000000; /* Black text */
 
-  font-size: 12px;
+  font-size: 15px;
   font-weight: lighter;
   padding: 0px;
   box-sizing: border-box; /* Ensures padding is included in width/height */
@@ -1304,11 +1305,7 @@ button:active {
 }
 
 /*------------------------------------volume slider styling------------------------------------------*/
-/* .musicSlider {
-  position: absolute;
-  top: 390px;
-  left: 1250px;
-} */
+
 
 .music-pos {
   position: absolute;
