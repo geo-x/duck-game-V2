@@ -552,15 +552,21 @@ function replay() {
 
   playAgain.play(); 
   
-  // Restart music - stop fade and restart the appropriate music loop
+  // Restart music - respect slider volume setting
+  const musicSlider = document.getElementById('volumeMusic');
+  const musicVolume = musicSlider ? parseInt(musicSlider.value) / 100 : 0.5;
+  
   musicLoop1.stop();
   musicLoop2.stop();
   freeplayTheme.stop();
   
-  if (isInFreeplayMode) {
-    freeplayTheme.volume(0.5).play();
-  } else {
-    musicLoop1.volume(0.5).play();
+  // Only play if slider is not muted
+  if (musicVolume > 0) {
+    if (isInFreeplayMode) {
+      freeplayTheme.volume(musicVolume).play();
+    } else {
+      musicLoop1.volume(musicVolume).play();
+    }
   }
   
   // musicLoop1.stop();                                 //stop music
@@ -1483,7 +1489,15 @@ function checkCollisions(duck, index) {
 
         
          gameOverSound.play(); //test sound
-          musicLoop1.fade(1, 0, 3000)
+         
+          // Only fade music if it's not muted (slider > 0)
+          const musicSlider = document.getElementById('volumeMusic');
+          if (musicSlider && parseInt(musicSlider.value) > 0) {
+            // Fade from current slider value to 0
+            const currentSliderVolume = parseInt(musicSlider.value) / 100;
+            musicLoop1.fade(currentSliderVolume, 0, 3000);
+          }
+          
           clearInterval(spawnIntervalId);
           
           
@@ -1558,6 +1572,10 @@ function showLevelPopup(levelNumber) {
   console.log(`🎉 Showing Level ${levelNumber} popup (isInFreeplayMode: ${isInFreeplayMode})`);
   isShowingLevelPopup = true;
   isRunning = false; // Pause the game
+  
+  // Stop music to avoid clashing with fanfare (no fade, just stop)
+  musicGroup.forEach(sound => sound.stop());
+  console.log('⏸️ Music stopped for level up fanfare');
   
   // Clear spawn interval to prevent ducks from spawning during popup
   clearInterval(spawnIntervalId);
@@ -1706,6 +1724,14 @@ function proceedToNextLevel() {
     levelUpText.style.opacity = '0';
     nextLevelButton.style.pointerEvents = 'none';
     levelUpPopUp.style.pointerEvents = 'none';
+  }
+  
+  // Restart music before transitioning to next level
+  const musicSlider = document.getElementById('volumeMusic');
+  const musicVolume = musicSlider ? parseInt(musicSlider.value) / 100 : 0.5;
+  if (musicVolume > 0) {
+    musicLoop1.volume(musicVolume).play();
+    console.log(`▶️ Music restarted for next level at volume: ${musicVolume}`);
   }
   
   // Transition to next level
@@ -2097,6 +2123,24 @@ function checkLevelUp() {
 function transitionToLevel(newLevel) {
   console.log(`🎮 LEVEL UP! Transitioning to Level ${newLevel}`);
   const previousLevel = currentLevel;
+  
+  // Check music slider and sync volume
+  const musicSlider = document.getElementById('volumeMusic');
+  const musicVolume = musicSlider ? parseInt(musicSlider.value) / 100 : 0.5;
+  
+  // If slider is muted, pause music; otherwise ensure it's at correct volume
+  if (musicVolume > 0) {
+    musicGroup.forEach(sound => {
+      if (sound.playing()) {
+        sound.volume(musicVolume);
+      }
+    });
+    console.log(`🎵 Music volume synced to slider: ${musicVolume}`);
+  } else {
+    // Muted - pause all music
+    musicGroup.forEach(sound => sound.pause());
+    console.log('🔇 Music muted - pausing all music');
+  }
   
   // Clear ducks and particles for fresh start
   duckArray.length = 0;
