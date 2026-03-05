@@ -563,9 +563,12 @@ function replay() {
   // Only play if slider is not muted
   if (musicVolume > 0) {
     if (isInFreeplayMode) {
-      freeplayTheme.volume(musicVolume).play();
+      // In freeplay mode, use musicLoop2 for gameplay
+      musicLoop2.volume(musicVolume).play();
+      console.log(`▶️ Freeplay replay: musicLoop2 restarted at volume ${musicVolume}`);
     } else {
       musicLoop1.volume(musicVolume).play();
+      console.log(`▶️ Normal replay: musicLoop1 restarted at volume ${musicVolume}`);
     }
   }
   
@@ -1495,7 +1498,9 @@ function checkCollisions(duck, index) {
           if (musicSlider && parseInt(musicSlider.value) > 0) {
             // Fade from current slider value to 0
             const currentSliderVolume = parseInt(musicSlider.value) / 100;
-            musicLoop1.fade(currentSliderVolume, 0, 3000);
+            // Fade the appropriate music loop depending on game mode
+            const musicLoopToFade = isInFreeplayMode ? musicLoop2 : musicLoop1;
+            musicLoopToFade.fade(currentSliderVolume, 0, 3000);
           }
           
           clearInterval(spawnIntervalId);
@@ -1730,11 +1735,19 @@ function proceedToNextLevel() {
   const musicSlider = document.getElementById('volumeMusic');
   const musicVolume = musicSlider ? parseInt(musicSlider.value) / 100 : 0.5;
   if (musicVolume > 0) {
-    // Stop musicLoop1 first to clear any previous fades/states, then restart fresh
-    musicLoop1.stop();
-    musicLoop1.volume(musicVolume);
-    musicLoop1.play();
-    console.log(`▶️ Music restarted for next level at volume: ${musicVolume}`);
+    if (isInFreeplayMode) {
+      // In freeplay mode, use musicLoop2
+      musicLoop2.stop();
+      musicLoop2.volume(musicVolume);
+      musicLoop2.play();
+      console.log(`▶️ Freeplay: musicLoop2 restarted for next level at volume: ${musicVolume}`);
+    } else {
+      // In normal mode, use musicLoop1
+      musicLoop1.stop();
+      musicLoop1.volume(musicVolume);
+      musicLoop1.play();
+      console.log(`▶️ Normal: musicLoop1 restarted for next level at volume: ${musicVolume}`);
+    }
   }
   
   // Transition to next level
@@ -2141,18 +2154,23 @@ function transitionToLevel(newLevel) {
   const musicSlider = document.getElementById('volumeMusic');
   const musicVolume = musicSlider ? parseInt(musicSlider.value) / 100 : 0.5;
   
-  // If slider is muted, pause music; otherwise ensure it's at correct volume
+  // Stop all music loops first
+  musicLoop1.stop();
+  musicLoop2.stop();
+  
+  // If slider is muted, skip music; otherwise start appropriate music
   if (musicVolume > 0) {
-    musicGroup.forEach(sound => {
-      if (sound.playing()) {
-        sound.volume(musicVolume);
-      }
-    });
-    console.log(`🎵 Music volume synced to slider: ${musicVolume}`);
+    if (isInFreeplayMode) {
+      // In freeplay mode, use musicLoop2
+      musicLoop2.volume(musicVolume).play();
+      console.log(`🎵 Freeplay mode: musicLoop2 started at volume ${musicVolume}`);
+    } else {
+      // In normal mode, use musicLoop1
+      musicLoop1.volume(musicVolume).play();
+      console.log(`🎵 Normal mode: musicLoop1 started at volume ${musicVolume}`);
+    }
   } else {
-    // Muted - pause all music
-    musicGroup.forEach(sound => sound.pause());
-    console.log('🔇 Music muted - pausing all music');
+    console.log('🔇 Music muted - no music playing');
   }
   
   // Clear ducks and particles for fresh start

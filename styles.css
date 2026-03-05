@@ -1229,7 +1229,7 @@ button:active {
   opacity: 1; /* for now*/
 }
 
-/* IDs to ONLY handle coordinates */
+/* IDs to ONLY handle coordinates  small level select buttons*/
 #level1Graphic {
   top: 260px;
   left: 680px;
