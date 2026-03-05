@@ -2082,8 +2082,13 @@ function startSelectedLevel(e) {
         if (pauseButton) {
           pauseButton.classList.remove('paused');
           pauseButton.classList.add('running');
+          pauseButton.textContent = 'PAUSE';
           console.log('✅ Pause button reset to running state');
         }
+        
+        // Update button appearances to sync with new game state
+        updatePauseButtonAppearance();
+        updateMuteButtonAppearance();
         
         // Re-display the high score after transition (in case it was reset)
         const levelHighScore = highScoreArray[selectedLevelInFreeplay - 1];
