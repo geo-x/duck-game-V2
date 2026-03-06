@@ -465,7 +465,7 @@ html, body {
   position: absolute;
   top: 145px;
   left: 410px;
-  width: 250px;
+  width: 270px;
   height: 30px;
   background-color: #0000009a; /* Orange color */ /*#9b90909a;*/
   padding: 10px;
@@ -509,8 +509,8 @@ html, body {
   position: absolute;
   top: 230px;
   left: 410px;
-  width: 250px;
-  height: 200px;
+  width: 270px;
+  height: 210px;
   background-color: #aba8a89a; /* Orange color */ /*#9b90909a;*/
   padding: 10px;
   box-sizing: border-box; /* Ensures padding is included in width/height */
@@ -523,7 +523,7 @@ html, body {
   position: absolute;
   top: 230px;
   left: 410px;
-  width: 250px;
+  width: 270px;
   height: 30px;
   background-color: #0000009a; /* Orange color */ /*#9b90909a;*/
   padding: 10px;
@@ -548,7 +548,7 @@ html, body {
 #leaderScoreLabel {
   position: absolute;
   top: 265px;
-  left: 570px;
+  left: 590px;
   font-size: 15px;
   font-weight: bold;
   color: rgb(1, 1, 1);
@@ -557,53 +557,53 @@ html, body {
 
 #leaderRank1Box {
   position: absolute;
-  top: 290px;
-  left: 575px;
+  top: 291px;
+  left: 595px;
   width: 70px;
   height: 22px;
 }
 #leaderRank2Box {
   position: absolute;
-  top: 318px;
-  left: 575px;
+  top: 321px;
+  left: 595px;
   width: 70px;
   height: 22px;
 }
 #leaderRank3Box {
   position: absolute;
-  top: 346px;
-  left: 575px;
+  top: 351px;
+  left: 595px;
   width: 70px;
   height: 22px;
 }
 #leaderRank4Box {
   position: absolute;
-  top: 374px;
-  left: 575px;
+  top: 382px;
+  left: 595px;
   width: 70px;
   height: 22px;
 }
 #leaderRank5Box {
   position: absolute;
-  top: 402px;
-  left: 575px;
+  top: 412px;
+  left: 595px;
   width: 70px;
   height: 22px;
 }
 
 #leader1PlayerName {
   position: absolute;
-  top: 290px;
-  left: 450px;
+  top: 293px;
+  left: 442px;
   font-size: 15px;
   font-weight: bold;
-  color: rgb(1, 1, 1);
+  color: #e5ff00f7;
   letter-spacing: 4px;
 }
 #leader2PlayerName {
   position: absolute;
-  top: 318px;
-  left: 450px;
+  top: 323px;
+  left: 442px;
   font-size: 15px;
   font-weight: bold;
   color: rgb(1, 1, 1);
@@ -612,8 +612,8 @@ html, body {
 
 #leader3PlayerName {
   position: absolute;
-  top: 346px;
-  left: 450px;
+  top: 353px;
+  left: 442px;
   font-size: 15px;
   font-weight: bold;
   color: rgb(1, 1, 1);
@@ -621,8 +621,8 @@ html, body {
 }
 #leader4PlayerName {
   position: absolute;
-  top: 374px;
-  left: 450px;
+  top: 384px;
+  left: 442px;
   font-size: 15px;
   font-weight: bold;
   color: rgb(1, 1, 1);
@@ -631,8 +631,8 @@ html, body {
 
 #leader5PlayerName {
   position: absolute;
-  top: 402px;
-  left: 450px;
+  top: 414px;
+  left: 442px;
   font-size: 15px;
   font-weight: bold;
   color: rgb(1, 1, 1);
@@ -651,7 +651,7 @@ html, body {
 #gameHiScore {
   position: absolute;
   top: 130px;
-  left: 642px;
+  left: 652px;
   font-size: 26px;
   color: rgb(238, 243, 236);
 }
@@ -680,8 +680,8 @@ html, body {
 
 #leader1ScoreNum {
   position: absolute;
-  top: 293px;
-  left: 580px;
+  top: 294px;
+  left: 600px;
   font-size: 15px;
   font-weight: bold;
   color: rgb(255, 255, 255);
@@ -690,8 +690,8 @@ html, body {
 
 #leader2ScoreNum {
   position: absolute;
-  top: 321px;
-  left: 580px;
+  top: 324px;
+  left: 600px;
   font-size: 15px;
   font-weight: bold;
   color: rgb(255, 255, 255);
@@ -700,8 +700,8 @@ html, body {
 
 #leader3ScoreNum {
   position: absolute;
-  top: 349px;
-  left: 580px;
+  top: 354px;
+  left: 600px;
   font-size: 15px;
   font-weight: bold;
   color: rgb(255, 255, 255);
@@ -710,8 +710,8 @@ html, body {
 
 #leader4ScoreNum {
   position: absolute;
-  top: 377px;
-  left: 580px;
+  top: 385px;
+  left: 600px;
   font-size: 15px;
   font-weight: bold;
   color: rgb(255, 255, 255);
@@ -720,13 +720,61 @@ html, body {
 
 #leader5ScoreNum {
   position: absolute;
-  top: 405px;
-  left: 580px;
+  top: 415px;
+  left: 600px;
   font-size: 15px;
   font-weight: bold;
   color: rgb(255, 255, 255);
   letter-spacing: 4px;
 }
+
+
+#leader1Avatar {
+  position: absolute;
+  top: 300px;
+  left: 397px;
+  width: 35px;
+  height: 35px;
+  border-radius: 15px;
+  
+}
+#leader2Avatar {
+  position: absolute;
+  top: 330px;
+  left: 397px;
+  width: 35px;
+  height: 35px;
+  border-radius: 15px;
+}
+#leader3Avatar {
+  position: absolute;
+  top: 360px;
+  left: 397px;
+  width: 35px;
+  height: 35px;
+  border-radius: 15px;
+}
+#leader4Avatar {
+  position: absolute;
+  top: 390px;    
+  left: 397px;
+  width: 35px;
+  height: 35px;
+  border-radius: 15px;
+}   
+#leader5Avatar {
+  position: absolute;
+  top: 421px;
+  left: 397px;
+  width: 35px;
+  height: 35px;
+  border-radius: 15px;
+}
+
+
+
+
+
 
 /*--------------score board labels--------------------------------------------------------------------------*/
 .scoreBoardLabels {
@@ -748,7 +796,7 @@ html, body {
 #hiScoreLabel {
   position: absolute;
   top: 135px;
-  left: 460px;
+  left: 470px;
   font-size: 18px;
 }
 
@@ -806,7 +854,7 @@ html, body {
   position: absolute;
   top: 125px;
   left: 620px;
-  width: 120px;
+  width: 140px;
   height: 40px;
 }
 
