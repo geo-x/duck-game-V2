@@ -454,7 +454,7 @@ html, body {
 #playerLabel {
   position: absolute;
   top: 120px;
-  left: 410px;
+  left: 420px;
   font-size: 18px;
   font-weight: bold;
   color: rgb(0, 0, 0);
@@ -477,17 +477,20 @@ html, body {
 
 #playerName {
   position: absolute;
-  top: 148px;
-  left: 465px;
+  top: 146px;
+  left: 460px;
+  width: 200px;
+  text-align: left;
   font-size: 22px;
   font-weight: bold;
   color: rgb(226, 216, 216);
   letter-spacing: 4px;
+   /* border: 3px solid yellow !important;  */
 }
 /*--------------leader board labels and boxes----------------------*/
 #leaderBoardLabel {
   position: absolute;
-  top: 235px;
+  top: 225px;
   left: 440px;
   font-size: 16px;
   font-weight: bold;
@@ -495,7 +498,7 @@ html, body {
   letter-spacing: 4px;
 }
 
-#leaderLevelLabel {
+/* #leaderLevelLabel {
   position: absolute;
   top: 443px;
   left: 432px;
@@ -503,14 +506,14 @@ html, body {
   font-weight: bold;
   color: rgb(1, 1, 1);
   letter-spacing: 4px;
-}
+} */
 
 #leaderBoardContainer {
   position: absolute;
-  top: 230px;
+  top: 220px;
   left: 410px;
   width: 270px;
-  height: 210px;
+  height: 240px;
   background-color: #aba8a89a; /* Orange color */ /*#9b90909a;*/
   padding: 10px;
   box-sizing: border-box; /* Ensures padding is included in width/height */
@@ -521,7 +524,7 @@ html, body {
 
 #leaderBoardContainerSm {
   position: absolute;
-  top: 230px;
+  top: 220px;
   left: 410px;
   width: 270px;
   height: 30px;
@@ -537,17 +540,18 @@ html, body {
 
 #leaderPlayerLabel {
   position: absolute;
-  top: 265px;
-  left: 460px;
+  top: 255px;
+  left: 470px;
   font-size: 15px;
   font-weight: bold;
   color: rgb(1, 1, 1);
   letter-spacing: 4px;
+  
 }
 
 #leaderScoreLabel {
   position: absolute;
-  top: 265px;
+  top: 255px;
   left: 590px;
   font-size: 15px;
   font-weight: bold;
@@ -557,35 +561,35 @@ html, body {
 
 #leaderRank1Box {
   position: absolute;
-  top: 291px;
+  top: 281px;
   left: 595px;
   width: 70px;
   height: 22px;
 }
 #leaderRank2Box {
   position: absolute;
-  top: 321px;
+  top: 317px;
   left: 595px;
   width: 70px;
   height: 22px;
 }
 #leaderRank3Box {
   position: absolute;
-  top: 351px;
+  top: 353px;
   left: 595px;
   width: 70px;
   height: 22px;
 }
 #leaderRank4Box {
   position: absolute;
-  top: 382px;
+  top: 389px;
   left: 595px;
   width: 70px;
   height: 22px;
 }
 #leaderRank5Box {
   position: absolute;
-  top: 412px;
+  top: 425px;
   left: 595px;
   width: 70px;
   height: 22px;
@@ -593,50 +597,66 @@ html, body {
 
 #leader1PlayerName {
   position: absolute;
-  top: 293px;
+  top: 280px;
   left: 442px;
-  font-size: 15px;
-  font-weight: bold;
-  color: #e5ff00f7;
-  letter-spacing: 4px;
-}
-#leader2PlayerName {
-  position: absolute;
-  top: 323px;
-  left: 442px;
+   width: 150px;
+   text-align: right;
   font-size: 15px;
   font-weight: bold;
   color: rgb(1, 1, 1);
   letter-spacing: 4px;
+  /* border: 3px solid yellow !important;  */
+}
+#leader2PlayerName {
+  position: absolute;
+  top: 316px;
+  left: 442px;
+   width: 150px;
+   text-align: right;
+  font-size: 15px;
+  font-weight: bold;
+  color: rgb(1, 1, 1);
+  letter-spacing: 4px;
+ 
+ 
 }
 
 #leader3PlayerName {
   position: absolute;
-  top: 353px;
+  top: 352px;
   left: 442px;
+   width: 150px;
+   text-align: right;
   font-size: 15px;
   font-weight: bold;
   color: rgb(1, 1, 1);
   letter-spacing: 4px;
+   /* border: 3px solid yellow !important;  */
 }
 #leader4PlayerName {
   position: absolute;
-  top: 384px;
+  top: 388px;
   left: 442px;
+   width: 150px;
+   text-align: right;
   font-size: 15px;
   font-weight: bold;
   color: rgb(1, 1, 1);
   letter-spacing: 4px;
+  
 }
 
 #leader5PlayerName {
   position: absolute;
-  top: 414px;
+  top: 424px;
   left: 442px;
+   width: 150px;
+   text-align: right;
   font-size: 15px;
   font-weight: bold;
   color: rgb(1, 1, 1);
   letter-spacing: 4px;
+
 }
 
 /*--------------score board numbers--------------------------------------------------------------------------*/
@@ -650,7 +670,7 @@ html, body {
 }
 #gameHiScore {
   position: absolute;
-  top: 130px;
+  top: 120px;
   left: 652px;
   font-size: 26px;
   color: rgb(238, 243, 236);
@@ -680,7 +700,7 @@ html, body {
 
 #leader1ScoreNum {
   position: absolute;
-  top: 294px;
+  top: 285px;
   left: 600px;
   font-size: 15px;
   font-weight: bold;
@@ -690,7 +710,7 @@ html, body {
 
 #leader2ScoreNum {
   position: absolute;
-  top: 324px;
+  top: 321px;
   left: 600px;
   font-size: 15px;
   font-weight: bold;
@@ -700,7 +720,7 @@ html, body {
 
 #leader3ScoreNum {
   position: absolute;
-  top: 354px;
+  top: 357px;
   left: 600px;
   font-size: 15px;
   font-weight: bold;
@@ -710,7 +730,7 @@ html, body {
 
 #leader4ScoreNum {
   position: absolute;
-  top: 385px;
+  top: 393px;
   left: 600px;
   font-size: 15px;
   font-weight: bold;
@@ -720,7 +740,7 @@ html, body {
 
 #leader5ScoreNum {
   position: absolute;
-  top: 415px;
+  top: 429px;
   left: 600px;
   font-size: 15px;
   font-weight: bold;
@@ -731,43 +751,43 @@ html, body {
 
 #leader1Avatar {
   position: absolute;
-  top: 300px;
-  left: 397px;
-  width: 35px;
-  height: 35px;
+  top: 290px;
+  left: 405px;
+  width: 40px;
+  height: 40px;
   border-radius: 15px;
   
 }
 #leader2Avatar {
   position: absolute;
-  top: 330px;
-  left: 397px;
-  width: 35px;
-  height: 35px;
+  top: 326px;
+  left: 405px;
+  width: 40px;
+  height: 40px;
   border-radius: 15px;
 }
 #leader3Avatar {
   position: absolute;
-  top: 360px;
-  left: 397px;
-  width: 35px;
-  height: 35px;
+  top: 362px;
+  left: 405px;
+  width: 40px;
+  height: 40px;
   border-radius: 15px;
 }
 #leader4Avatar {
   position: absolute;
-  top: 390px;    
-  left: 397px;
-  width: 35px;
-  height: 35px;
+  top: 398px;    
+  left: 405px;
+  width: 40px;
+  height: 40px;
   border-radius: 15px;
 }   
 #leader5Avatar {
   position: absolute;
-  top: 421px;
-  left: 397px;
-  width: 35px;
-  height: 35px;
+  top: 434px;
+  left: 405px;
+  width: 40px;
+  height: 40px;
   border-radius: 15px;
 }
 
@@ -795,7 +815,7 @@ html, body {
 
 #hiScoreLabel {
   position: absolute;
-  top: 135px;
+  top: 125px;
   left: 470px;
   font-size: 18px;
 }
@@ -852,7 +872,7 @@ html, body {
 
 #hiScoreBox {
   position: absolute;
-  top: 125px;
+  top: 115px;
   left: 620px;
   width: 140px;
   height: 40px;
