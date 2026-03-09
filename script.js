@@ -261,6 +261,62 @@ if (window.gsap) {
   }
 }
 
+//////////////////////////////////////////////////////////////////////////
+// PROHIBITED ICON - Shows when clicking disabled buttons ///////////////
+//////////////////////////////////////////////////////////////////////////
+
+function showProhibitedIcon(button) {
+  // Create prohibited icon (circle with slash) - SVG-based
+  const prohibitedIcon = document.createElement('div');
+  prohibitedIcon.innerHTML = `
+    <svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="30" r="28" fill="rgba(255, 50, 50, 0.8)" stroke="white" stroke-width="2"/>
+      <line x1="12" y1="48" x2="48" y2="12" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  `;
+  
+  prohibitedIcon.style.cssText = `
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.5));
+  `;
+  
+  // Position icon at button center
+  const rect = button.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  
+  prohibitedIcon.style.left = (centerX - 30) + 'px';
+  prohibitedIcon.style.top = (centerY - 30) + 'px';
+  
+  document.body.appendChild(prohibitedIcon);
+  
+  // Animate in and out
+  gsap.fromTo(prohibitedIcon, 
+    { scale: 0.5, opacity: 0 },
+    { 
+      scale: 1, 
+      opacity: 1, 
+      duration: 0.15,
+      ease: 'back.out(2)',
+      onComplete: () => {
+        // Hold for a moment then fade out
+        gsap.to(prohibitedIcon, {
+          delay: 0.3,
+          opacity: 0,
+          scale: 0.7,
+          duration: 0.2,
+          ease: 'power2.in',
+          onComplete: () => {
+            prohibitedIcon.remove();
+          }
+        });
+      }
+    }
+  );
+}
+
 /*---------------------------------------------sounds-------------------------------------------------*/
 
 /*-------------music-----------------------------------------------------------------------------------*/
@@ -532,6 +588,15 @@ function replay() {
   gameManualButton.style.cursor = 'pointer';
   console.log('🔓 Game manual button re-enabled after game over modal');
   
+  // Re-enable restart button when game over modal closes
+  const restartGameButton6 = document.getElementById('restartGame-button');
+  if (restartGameButton6) {
+    restartGameButton6.disabled = false;
+    restartGameButton6.style.opacity = '1';
+    restartGameButton6.style.cursor = 'pointer';
+    console.log('🔓 Restart button re-enabled after game over modal');
+  }
+  
   // Animation loop is already running (animate() reschedules itself), don't call requestAnimationFrame again
   duckArray.length = 0;  
   collisionParticles.length = 0;
@@ -617,6 +682,107 @@ function replay() {
   
   console.log(`xxxxxxxxxxx Hi Score is now: ${hiScore}`);
   console.log(`xxxxxxxxxxxGame restarted. Score: ${score}, Strikes: ${strikes}, Inning: ${inning}`);
+}
+
+// Restart current game (reset score/strikes without changing level)
+function restartGame() {
+  // Don't allow restarting while a modal is showing
+  if (isShowingLevelPopup) {
+    console.log('⚠️ Restart disabled while level modal is showing');
+    return;
+  }
+  
+  // Don't allow restarting while game over modal is showing
+  if (gameOverPopUp && gameOverPopUp.style.opacity !== '0' && gameOverPopUp.style.opacity !== '') {
+    console.log('⚠️ Restart disabled while game over modal is showing');
+    return;
+  }
+  
+  console.log(`🔄 Restarting Level ${currentLevel}`);
+  
+  // Reset score and strikes for fresh start
+  score = 0;
+  strikes = 0;
+  inning = 1;
+  inning1Score = 0;
+  inning2Score = 0;
+  inning3Score = 0;
+  inningStartScores = [0, 0, 0];
+  
+  // Update scoreboard displays
+  gameScore.textContent = String(score).padStart(4, '0');
+  inn1Score.textContent = String(0).padStart(4, '0');
+  inn2Score.textContent = String(0).padStart(4, '0');
+  inn3Score.textContent = String(0).padStart(4, '0');
+  console.log('🎯 Score and strikes reset to 0');
+  
+  // Hide all strike images
+  gsap.to(strike1Image, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+    strike1Image.style.pointerEvents = 'none';
+  }});
+  gsap.to(strike2Image, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+    strike2Image.style.pointerEvents = 'none';
+  }});
+  gsap.to(strike3Image, { duration: 0.2, scale: 0, opacity: 0, ease: 'power2.in', onComplete: () => {
+    strike3Image.style.pointerEvents = 'none';
+  }});
+  console.log('🧹 Strike images hidden');
+  
+  // Clear all ducks and particles
+  duckArray.length = 0;
+  collisionParticles.length = 0;
+  console.log('🦆 Cleared all ducks and particles');
+  
+  // Clear keyboard tracking state
+  keysPressed.clear();
+  groupKeysPressed['1'].clear();
+  groupKeysPressed['2'].clear();
+  groupKeysPressed['3'].clear();
+  groupKeysPressed['4'].clear();
+  tripleSelected['1'] = false;
+  tripleSelected['2'] = false;
+  tripleSelected['3'] = false;
+  tripleSelected['4'] = false;
+  console.log('🎮 Cleared keyboard state tracking');
+  
+  // Set game as running
+  isRunning = true;
+  
+  // Update pause button to running state
+  pauseButton.disabled = false;
+  pauseButton.style.opacity = '1';
+  pauseButton.style.cursor = 'pointer';
+  pauseButton.classList.remove('paused');
+  pauseButton.classList.add('running');
+  pauseButton.textContent = 'PAUSE';
+  console.log('⏯️ Pause button synced to running state');
+  
+  // Clear and restart spawn interval
+  clearInterval(spawnIntervalId);
+  console.log(`🔄 Restart: Restarting spawn with spawnSpeed: ${spawnSpeed}ms`);
+  spawnOneDuck();
+  spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
+  console.log(`✅ Spawn interval restarted with spawnSpeed: ${spawnSpeed}ms`);
+  
+  // Restart music - respect slider volume setting
+  const musicSlider = document.getElementById('volumeMusic');
+  const musicVolume = musicSlider ? parseInt(musicSlider.value) / 100 : 0.5;
+  
+  if (musicVolume > 0) {
+    if (isInFreeplayMode) {
+      musicLoop2.stop();
+      musicLoop2.volume(musicVolume);
+      musicLoop2.play();
+      console.log(`▶️ Freeplay: musicLoop2 restarted at volume: ${musicVolume}`);
+    } else {
+      musicLoop1.stop();
+      musicLoop1.volume(musicVolume);
+      musicLoop1.play();
+      console.log(`▶️ Normal: musicLoop1 restarted at volume: ${musicVolume}`);
+    }
+  }
+  
+  console.log(`✅ Game restarted. Level: ${currentLevel}, Score: ${score}, Strikes: ${strikes}`);
 }
 
 //GAME MANUAL FREEZE/UNFREEZE ///////////////////////////////////////////
@@ -952,6 +1118,13 @@ if (gameManualButton) {
   console.log('✅ Game manual button wired');
 }
 
+// Restart game button handler
+const restartGameButton = document.getElementById('restartGame-button');
+if (restartGameButton) {
+  restartGameButton.addEventListener('click', restartGame);
+  console.log('✅ Restart game button wired');
+}
+
 // Level select button handlers (freeplay mode)
 if (levelButtonsArray && levelButtonsArray.length > 0) {
   levelButtonsArray.forEach((button, index) => {
@@ -982,6 +1155,39 @@ nextLevelButton.addEventListener('keydown', (e) => {
 // Initialize pause button styling on page load
 pauseButton.classList.add('running');
 globalMuteButton.classList.add('unmuted');
+
+// Attach prohibited icon to buttons that get disabled
+function attachProhibitedIconToAllButtons() {
+  const pauseBtn = document.getElementById('pauseButton');
+  const manualBtn = document.getElementById('game-manual');
+  const restartBtn = document.getElementById('restartGame-button');
+  
+  [pauseBtn, manualBtn, restartBtn].forEach(button => {
+    if (button) {
+      // Use mousedown instead of click, as disabled buttons don't fire click events
+      button.addEventListener('mousedown', (e) => {
+        if (button.disabled) {
+          e.preventDefault();
+          e.stopPropagation();
+          showProhibitedIcon(button);
+        }
+      }, true); // Use capture phase to ensure we catch it
+      
+      // Also catch pointer events for touch devices
+      button.addEventListener('pointerdown', (e) => {
+        if (button.disabled) {
+          e.preventDefault();
+          e.stopPropagation();
+          showProhibitedIcon(button);
+        }
+      }, true);
+    }
+  });
+  console.log('✅ Prohibited icon behavior attached to all buttons');
+}
+
+// Call the function to attach prohibited icon listeners
+attachProhibitedIconToAllButtons();
 
 // Initialize level select buttons (hidden until level 4 completion)
 levelSelectText.style.visibility = 'hidden';
@@ -1519,6 +1725,15 @@ function checkCollisions(duck, index) {
             gameManualButton.style.cursor = 'not-allowed';
             console.log('🔒 Game manual button disabled during game over modal');
             
+            // Disable restart button during game over modal
+            const restartGameButton5 = document.getElementById('restartGame-button');
+            if (restartGameButton5) {
+              restartGameButton5.disabled = true;
+              restartGameButton5.style.opacity = '0.5';
+              restartGameButton5.style.cursor = 'not-allowed';
+              console.log('🔒 Restart button disabled during game over modal');
+            }
+            
             gsap.to(gameOverPopUp, { duration: 0.5, scale: 1, opacity: 1, ease: 'back.out(1.7)', onStart: () => {
               gameOverPopUp.style.pointerEvents = 'auto';
             }});
@@ -1648,6 +1863,15 @@ function showLevelPopup(levelNumber) {
   gameManualButton.style.opacity = '0.5';
   gameManualButton.style.cursor = 'not-allowed';
   console.log('🔒 Game manual button disabled during level popup');
+  
+  // Disable restart button while modal is showing
+  const restartGameButton = document.getElementById('restartGame-button');
+  if (restartGameButton) {
+    restartGameButton.disabled = true;
+    restartGameButton.style.opacity = '0.5';
+    restartGameButton.style.cursor = 'not-allowed';
+    console.log('🔒 Restart button disabled during level popup');
+  }
   
   // Stop music to avoid clashing with fanfare (no fade, just stop)
   musicGroup.forEach(sound => sound.stop());
@@ -1842,6 +2066,15 @@ function proceedToNextLevel() {
   gameManualButton.style.cursor = 'pointer';
   console.log('🔓 Game manual button re-enabled');
   
+  // Re-enable restart button when modal closes
+  const restartGameButton2 = document.getElementById('restartGame-button');
+  if (restartGameButton2) {
+    restartGameButton2.disabled = false;
+    restartGameButton2.style.opacity = '1';
+    restartGameButton2.style.cursor = 'pointer';
+    console.log('🔓 Restart button re-enabled');
+  }
+  
   // Restart spawn interval
   clearInterval(spawnIntervalId);
   console.log(`🔄 proceedToNextLevel: Restarting spawn with spawnSpeed: ${spawnSpeed}ms`);
@@ -1980,6 +2213,15 @@ function showFreeplayModal() {
   gameManualButton.style.opacity = '0.5';
   gameManualButton.style.cursor = 'not-allowed';
   console.log('🔒 Game manual button disabled during freeplay modal');
+  
+  // Disable restart button while freeplay modal is showing
+  const restartGameButton3 = document.getElementById('restartGame-button');
+  if (restartGameButton3) {
+    restartGameButton3.disabled = true;
+    restartGameButton3.style.opacity = '0.5';
+    restartGameButton3.style.cursor = 'not-allowed';
+    console.log('🔒 Restart button disabled during freeplay modal');
+  }
   
   // Show level select buttons and text when modal is ready to be shown
   levelSelectText.style.visibility = 'visible';
@@ -2187,6 +2429,15 @@ function startSelectedLevel(e) {
         gameManualButton.style.opacity = '1';
         gameManualButton.style.cursor = 'pointer';
         console.log('🔓 Game manual button re-enabled after freeplay modal');
+        
+        // Re-enable restart button when freeplay modal closes and game starts
+        const restartGameButton4 = document.getElementById('restartGame-button');
+        if (restartGameButton4) {
+          restartGameButton4.disabled = false;
+          restartGameButton4.style.opacity = '1';
+          restartGameButton4.style.cursor = 'pointer';
+          console.log('🔓 Restart button re-enabled after freeplay modal');
+        }
         
         // Reset pause button to running state (in case previous game was paused)
         if (pauseButton) {
