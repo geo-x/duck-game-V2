@@ -851,11 +851,17 @@ function resumeGameFromManual() {
         console.log('▶️ Music resumed to match running state, tracking replay list');
       }
       
+      // Always clear any existing spawn interval to prevent duplicates
+      // (spawnDucks was already called on page load, creating an interval)
+      clearInterval(spawnIntervalId);
+      console.log('🧹 Cleared spawn interval from initial page load');
+      
       // Restart spawn interval if game was running
       if (isRunning) {
-        clearInterval(spawnIntervalId);
         spawnIntervalId = setInterval(spawnOneDuck, spawnSpeed);
-        console.log(`✅ Spawn interval restarted (${spawnSpeed}ms)`);
+        console.log(`✅ Spawn interval restarted for running game (${spawnSpeed}ms)`);
+      } else {
+        console.log('⏸️ Game paused - spawn interval will start when game resumes');
       }
       
       // Update UI to reflect restored state

@@ -83,11 +83,11 @@ const newPlayer = new Player({
     avatar: "knight_icon.png"
   },
   settings: {
-    musicLevel: 80,
+    musicLevel: 50,
     sfxLevel: 50
   },
   progress: {
-    level: 5
+    level: 1
   }
 });
 
