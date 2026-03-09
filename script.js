@@ -104,7 +104,7 @@ const level4Button = document.getElementById('level4Graphic');
 const levelButtonsArray = [level1Button, level2Button, level3Button, level4Button];
 const freeplayModal = document.getElementById('freeplayModal');
 const freeplayButton = document.getElementById('freeplayButton'); // "QUACK ON" button
-const dontShowCheckbox = document.getElementById('dontShowCheckbox');
+// const dontShowCheckbox = document.getElementById('dontShowCheckbox'); // Disabled: not needed for freeplay mode
 
 // Victory duck sprite animation system
 const spriteAnimation = {
@@ -1540,7 +1540,7 @@ let inningStartScores = [0, 0, 0]; // Track score at START of each inning [inn1,
   
   // Freeplay mode variables
   let isInFreeplayMode = false;
-  let freeplayModalShown = false; // Track if "don't show again" for freeplay info
+  // let freeplayModalShown = false; // Disabled: not needed for freeplay mode
   let selectedLevelInFreeplay = null; // Track which level was selected in freeplay
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -2195,10 +2195,11 @@ function showFreeplayModal() {
   }
   
   // Check if user has seen this before (don't show again)
-  if (freeplayModalShown) {
-    console.log('ℹ️ Freeplay modal already shown, skipping');
-    return;
-  }
+  // Disabled: always show freeplay modal
+  // if (freeplayModalShown) {
+  //   console.log('ℹ️ Freeplay modal already shown, skipping');
+  //   return;
+  // }
   
   isShowingLevelPopup = true;
   
@@ -2373,10 +2374,11 @@ function startSelectedLevel(e) {
   console.log('🎮 Cleared keyboard state tracking for fresh level start');  
   
   // Check "don't show again" checkbox
-  if (dontShowCheckbox && dontShowCheckbox.checked) {
-    freeplayModalShown = true;
-    console.log(`✔️ "Don't show again" checked - freeplay modal will not appear on next level 4 completion`);
-  }
+  // Disabled: always show freeplay modal
+  // if (dontShowCheckbox && dontShowCheckbox.checked) {
+  //   freeplayModalShown = true;
+  //   console.log(`✔️ "Don't show again" checked - freeplay modal will not appear on next level 4 completion`);
+  // }
   
   // Hide modal
   hideFreeplayModal();

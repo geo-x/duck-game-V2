@@ -1464,7 +1464,7 @@ button:active {
   transform: translateX(-50%) scale(0.95);
 }
 
-.dontShowAgain {
+/* .dontShowAgain {
   position: absolute;
   bottom: 25px;
   right: 30px;
@@ -1481,7 +1481,7 @@ button:active {
   cursor: pointer;
   width: 16px;
   height: 16px;
-}
+} */
 /*--------------large level graphics for freeplay mode--------------------------------------------------*/
 .largeLevelGraphics {
   position: absolute;
