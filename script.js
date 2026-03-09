@@ -377,6 +377,18 @@ let isMuted = false;
 let soundsPlayingBeforePause = [];
 
 function togglePause() {
+  // Don't allow pausing while a modal is showing
+  if (isShowingLevelPopup) {
+    console.log('⚠️ Pause button disabled while level modal is showing');
+    return;
+  }
+  
+  // Don't allow pausing while game over modal is showing
+  if (gameOverPopUp && gameOverPopUp.style.opacity !== '0' && gameOverPopUp.style.opacity !== '') {
+    console.log('⚠️ Pause button disabled while game over modal is showing');
+    return;
+  }
+  
   isRunning = !isRunning; // Toggle the state
   
   // Update button appearance
@@ -503,7 +515,23 @@ function replay() {
     strike3Image.style.pointerEvents = 'none';
   }
                                             
-  isRunning = true;  
+  isRunning = true;
+  
+  // Re-enable pause button when game over modal closes
+  pauseButton.disabled = false;
+  pauseButton.style.opacity = '1';
+  pauseButton.style.cursor = 'pointer';
+  pauseButton.classList.remove('paused');
+  pauseButton.classList.add('running');
+  pauseButton.textContent = 'PAUSE';
+  console.log('🔓 Pause button re-enabled after game over modal');
+  
+  // Re-enable game manual button when game over modal closes
+  gameManualButton.disabled = false;
+  gameManualButton.style.opacity = '1';
+  gameManualButton.style.cursor = 'pointer';
+  console.log('🔓 Game manual button re-enabled after game over modal');
+  
   // Animation loop is already running (animate() reschedules itself), don't call requestAnimationFrame again
   duckArray.length = 0;  
   collisionParticles.length = 0;
@@ -719,6 +747,18 @@ function updateStrikeDisplay() {
 }
 
 function freezeGameForManual() {
+  // Don't allow opening manual while a modal is showing (force dismissing modals first)
+  if (isShowingLevelPopup) {
+    console.log('⚠️ Game manual disabled while level modal is showing - dismiss the modal first');
+    return;
+  }
+  
+  // Don't allow opening manual while game over modal is showing
+  if (gameOverPopUp && gameOverPopUp.style.opacity !== '0' && gameOverPopUp.style.opacity !== '') {
+    console.log('⚠️ Game manual disabled while game over modal is showing - dismiss the modal first');
+    return;
+  }
+  
   // Save complete game state to sessionStorage
   const duckSerialized = serializeDuckArray();
   const frozenState = {
@@ -1466,6 +1506,19 @@ function checkCollisions(duck, index) {
           if (window.gsap) {
             gsap.set(gameOverPopUp, { scale: 0, opacity: 0, pointerEvents: 'none' });
             gsap.set(playAgainButton, { scale: 0, opacity: 0, pointerEvents: 'none' });
+            
+            // Disable pause button during game over modal
+            pauseButton.disabled = true;
+            pauseButton.style.opacity = '0.5';
+            pauseButton.style.cursor = 'not-allowed';
+            console.log('🔒 Pause button disabled during game over modal');
+            
+            // Disable game manual button during game over modal
+            gameManualButton.disabled = true;
+            gameManualButton.style.opacity = '0.5';
+            gameManualButton.style.cursor = 'not-allowed';
+            console.log('🔒 Game manual button disabled during game over modal');
+            
             gsap.to(gameOverPopUp, { duration: 0.5, scale: 1, opacity: 1, ease: 'back.out(1.7)', onStart: () => {
               gameOverPopUp.style.pointerEvents = 'auto';
             }});
@@ -1583,6 +1636,18 @@ function showLevelPopup(levelNumber) {
   console.log(`🎉 Showing Level ${levelNumber} popup (isInFreeplayMode: ${isInFreeplayMode})`);
   isShowingLevelPopup = true;
   isRunning = false; // Pause the game
+  
+  // Disable pause button while modal is showing (prevent accidental clicks)
+  pauseButton.disabled = true;
+  pauseButton.style.opacity = '0.5';
+  pauseButton.style.cursor = 'not-allowed';
+  console.log('🔒 Pause button disabled during level popup');
+  
+  // Disable game manual button while modal is showing (force dismissing modal first)
+  gameManualButton.disabled = true;
+  gameManualButton.style.opacity = '0.5';
+  gameManualButton.style.cursor = 'not-allowed';
+  console.log('🔒 Game manual button disabled during level popup');
   
   // Stop music to avoid clashing with fanfare (no fade, just stop)
   musicGroup.forEach(sound => sound.stop());
@@ -1762,6 +1827,21 @@ function proceedToNextLevel() {
   isShowingLevelPopup = false;
   isRunning = true;
   
+  // Re-enable pause button when modal closes
+  pauseButton.disabled = false;
+  pauseButton.style.opacity = '1';
+  pauseButton.style.cursor = 'pointer';
+  pauseButton.classList.remove('paused');
+  pauseButton.classList.add('running');
+  pauseButton.textContent = 'PAUSE';
+  console.log('🔓 Pause button re-enabled and synced to running state');
+  
+  // Re-enable game manual button when modal closes
+  gameManualButton.disabled = false;
+  gameManualButton.style.opacity = '1';
+  gameManualButton.style.cursor = 'pointer';
+  console.log('🔓 Game manual button re-enabled');
+  
   // Restart spawn interval
   clearInterval(spawnIntervalId);
   console.log(`🔄 proceedToNextLevel: Restarting spawn with spawnSpeed: ${spawnSpeed}ms`);
@@ -1888,6 +1968,18 @@ function showFreeplayModal() {
   }
   
   isShowingLevelPopup = true;
+  
+  // Disable pause button while freeplay modal is showing
+  pauseButton.disabled = true;
+  pauseButton.style.opacity = '0.5';
+  pauseButton.style.cursor = 'not-allowed';
+  console.log('🔒 Pause button disabled during freeplay modal');
+  
+  // Disable game manual button while freeplay modal is showing
+  gameManualButton.disabled = true;
+  gameManualButton.style.opacity = '0.5';
+  gameManualButton.style.cursor = 'not-allowed';
+  console.log('🔒 Game manual button disabled during freeplay modal');
   
   // Show level select buttons and text when modal is ready to be shown
   levelSelectText.style.visibility = 'visible';
@@ -2083,6 +2175,18 @@ function startSelectedLevel(e) {
         transitionToLevel(selectedLevelInFreeplay);
         isShowingLevelPopup = false;
         isRunning = true;
+        
+        // Re-enable pause button when freeplay modal closes and game starts
+        pauseButton.disabled = false;
+        pauseButton.style.opacity = '1';
+        pauseButton.style.cursor = 'pointer';
+        console.log('🔓 Pause button re-enabled after freeplay modal');
+        
+        // Re-enable game manual button when freeplay modal closes and game starts
+        gameManualButton.disabled = false;
+        gameManualButton.style.opacity = '1';
+        gameManualButton.style.cursor = 'pointer';
+        console.log('🔓 Game manual button re-enabled after freeplay modal');
         
         // Reset pause button to running state (in case previous game was paused)
         if (pauseButton) {
